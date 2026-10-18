@@ -43,14 +43,10 @@ HAS_TEXT_VALUE = CCO.ont00001765     # has text value
 HAS_DATETIME_VALUE = CCO.ont00001767 # has datetime value
 
 
-# Which quantity kind a given (normalized) unit label belongs to. Used to
-# check, via SHACL shape #6, that a MICE's unit matches the kind of SDC it
-# measures, without requiring every reading of a given SDC to share the
-# exact same unit (e.g. a temperature may legitimately be reported in both
-# "C" and "F" across sources).
+# Quantity kind of each normalized SI unit label; SHACL shape #6 checks that
+# a MICE's unit has the same kind as the SDC it measures.
 UNIT_KIND = {
-    "C": "temperature",
-    "F": "temperature",
+    "K": "temperature",
     "Pa": "pressure",
     "V": "voltage",
     "ohm": "resistance",

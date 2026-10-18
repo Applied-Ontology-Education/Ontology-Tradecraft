@@ -2,7 +2,7 @@
 
 `src/scripts/measure_rdflib.py` builds `src/measure_cco.ttl` from `src/data/readings_normalized.csv`. Each CSV row becomes one Measurement Information Content Entity (MICE), following the CCO Measurement Design Pattern in `src/cco_measurement_design_pattern.pptx`.
 
-With sensors A, B, and C loaded, the graph has 9 artifacts, 11 SDCs, 15 MICE, 5 measurement units, and 132 triples.
+With sensors A, B, and C loaded, the graph has 9 artifacts, 11 SDCs, 15 MICE, 4 measurement units (K, Pa, V, ohm), and 129 triples.
 
 ## The pattern
 
@@ -45,16 +45,10 @@ flowchart LR
   classDef lit fill:#f1f5f9,stroke:#64748b,color:#0f172a
 ```
 
-The graph reuses instances where it can:
-
-- **One artifact** per distinct `artifact_id`.
-- **One SDC** per (artifact, kind) pair. Each artifact's temperature, for example, is a single quality that persists while it is measured several times.
-- **One measurement unit** per distinct unit label.
-- **One MICE** per reading.
 
 ## Example: Boiler-07
 
-This slice of the actual output omits `rdf:type` edges. Boiler-07 reports temperature in °F in sensor A and in °C in sensor B. Both readings measure the same temperature SDC.
+This slice of the actual output omits `rdf:type` edges. Boiler-07 reports temperature in °F in sensor A and in °C in sensor B. After conversion to kelvin, both readings share one unit, and both measure the same temperature SDC.
 
 ```mermaid
 flowchart LR
@@ -68,12 +62,11 @@ flowchart LR
   M1(["ex:mice_Boiler-07_pressure_1"]):::inst
   M3(["ex:mice_Boiler-07_pressure_3"]):::inst
 
-  UF(["ex:unit_F"]):::inst
-  UC(["ex:unit_C"]):::inst
+  UK(["ex:unit_K"]):::inst
   UP(["ex:unit_Pa"]):::inst
 
-  V0["212.0<br/>2024-03-17T19:03:00Z"]:::lit
-  V2["100.0<br/>2024-03-17T23:03:00Z"]:::lit
+  V0["373.15 (from 212 °F)<br/>2024-03-17T19:03:00Z"]:::lit
+  V2["373.15 (from 100 °C)<br/>2024-03-17T23:03:00Z"]:::lit
   V1["101352.93 (from 14.7 psi)<br/>2024-03-17T19:04:00Z"]:::lit
   V3["101325.0 (from 101.325 kPa)<br/>2024-03-17T23:04:00Z"]:::lit
 
@@ -85,8 +78,8 @@ flowchart LR
   M1 -->|is a measurement of| SP
   M3 -->|is a measurement of| SP
 
-  M0 -->|uses measurement unit| UF
-  M2 -->|uses measurement unit| UC
+  M0 -->|uses measurement unit| UK
+  M2 -->|uses measurement unit| UK
   M1 -->|uses measurement unit| UP
   M3 -->|uses measurement unit| UP
 
@@ -99,20 +92,8 @@ flowchart LR
   classDef lit fill:#f1f5f9,stroke:#64748b,color:#0f172a
 ```
 
-## Modeling notes
+## Model notes
 
-- **Pressure is stored in pascals.** The ETL converts psi (× 6894.757) and kPa (× 1000) to Pa. As a result, Boiler-07's two atmospheric-pressure readings land within 0.03% of each other. Temperature keeps its reported scale (C or F) and only has its spelling normalized.
-- **Quantity kind** (`skos:altLabel` on SDCs and units) is what SHACL shape 6 checks. It requires a MICE's unit to be the same kind as the SDC it measures, so a temperature SDC can use C or F but not V.
-- **`Chiller 3` and `Chiller-3` are separate artifacts.** They come from different sources, and nothing in the data says they are the same device. Merging them would be a guess, so they stay distinct.
-
-## Running the pipeline
-
-From `projects/project-4/assignment`:
-
-```bash
-pip install -r requirements.txt
-python src/scripts/normalize_readings.py   # src/data/* -> src/data/readings_normalized.csv
-python src/scripts/measure_rdflib.py       # -> src/measure_cco.ttl
-python src/scripts/run_sparql_qc.py        # 8 queries in src/sparql/, each should return 0 rows
-python src/scripts/run_shacl_validate.py   # src/cco_shapes.ttl, should report Conforms: True
-```
+- ETL adheres to SI and so converts psi (× 6894.757) and kPa (× 1000) to Pa. Temperature is converted to kelvin (K = °C + 273.15; K = (°F − 32) × 5/9 + 273.15). V and ohm are already SI.
+- Chiller 3 and Chiller-3 are assumed to be discrete from ecah other, because i have 0 chill and this is where SME consultation is required
+- 

@@ -11,6 +11,9 @@ import datetime as _dt
 SCRIPT_DIR = Path(__file__).resolve().parent          # .../src/scripts
 SRC_DIR    = SCRIPT_DIR.parent                         # .../src
 DATA_DIR   = SRC_DIR / "data"                          # .../src/data
+IN_A       = DATA_DIR / "sensor_A.csv"
+IN_B       = DATA_DIR / "sensor_B.json"
+IN_C       = DATA_DIR / "sensor_C.csv"
 OUT        = DATA_DIR / "readings_normalized.csv"
 
 CANON = ["artifact_id", "sdc_kind", "unit_label", "value", "timestamp"]
@@ -66,49 +69,55 @@ def _norm_kind(k: Any) -> str | None:
     return s
 
 
+CELSIUS    = {"celsius", "°c", "c"}
+FAHRENHEIT = {"fahrenheit", "°f", "f"}
+KELVIN     = {"kelvin", "k"}
+PSI        = {"psi"}
+KILOPASCAL = {"kpa", "kilopascal", "kilopascals"}
+PASCAL     = {"pa", "pascal", "pascals"}
+VOLT       = {"v", "volt", "volts"}
+OHM        = {"ohm", "ohms", "Ω", "ω"}
+
+
 def _norm_unit(u: Any) -> str | None:
-    """Normalize unit spelling/abbrev. Pressure units are unified to Pa (see _pressure_to_pa_factor)."""
+    """Map a raw unit to its SI unit label (values are converted to match in _to_si_value)."""
     if u is None:
         return None
     s = str(u).strip()
     if not s:
         return None
     low = s.lower()
-    # temperature
-    if low in {"celsius", "°c", "c"}:
-        return "C"
-    if low in {"fahrenheit", "°f", "f"}:
-        return "F"
-    # pressure (value is converted to match, see _pressure_to_pa_factor)
-    if low == "psi":
+    if low in CELSIUS | FAHRENHEIT | KELVIN:
+        return "K"
+    if low in PSI | KILOPASCAL | PASCAL:
         return "Pa"
-    if low in {"kpa", "kilopascal", "kilopascals"}:
-        return "Pa"
-    # electrical
-    if low in {"v", "volt", "volts"}:
+    if low in VOLT:
         return "V"
-    if low in {"ohm", "ohms", "Ω", "ω"}:
+    if low in OHM:
         return "ohm"
-    # pass through otherwise
     return s
 
 
-def _pressure_to_pa_factor(u: Any) -> float | None:
-    """Return the multiplier that converts a raw pressure unit to Pascals, or None if not pressure."""
-    if u is None:
+def _to_si_value(value: float | None, u: Any) -> float | None:
+    """Convert a reading from its raw unit to the SI unit chosen by _norm_unit."""
+    if value is None or pd.isna(value):
         return None
     low = str(u).strip().lower()
-    if low == "psi":
-        return 6894.757293168
-    if low in {"kpa", "kilopascal", "kilopascals"}:
-        return 1000.0
-    return None
+    if low in CELSIUS:
+        return value + 273.15
+    if low in FAHRENHEIT:
+        return (value - 32.0) * 5.0 / 9.0 + 273.15
+    if low in PSI:
+        return value * 6894.757293168
+    if low in KILOPASCAL:
+        return value * 1000.0
+    return value
 
 
 # ---------- Loaders for each source ----------
 def load_sensor_a(path: Path) -> pd.DataFrame:
     """
-    CSV columns (exact): Device Name, Reading Type, Reading Value, Units, Time (Local)
+    CSV columns (exact): Device Name, Reading Type, Reading Value, Units, Time (Local, ugh)
     Maps to canonical columns.
     """
     if not path.exists():
@@ -170,11 +179,8 @@ def normalize_and_clean(df: pd.DataFrame) -> pd.DataFrame:
     # Coerce value before unit relabeling overwrites the raw unit string
     df["value"] = df["value"].apply(_to_float)
 
-    # Convert pressure readings (psi, kPa) to a single SI unit (Pa) so the
-    # normalized data uses one consistent unit per quantity kind.
-    pa_factor = df["unit_label"].apply(_pressure_to_pa_factor)
-    is_pressure = pa_factor.notna()
-    df.loc[is_pressure, "value"] = df.loc[is_pressure, "value"] * pa_factor[is_pressure]
+    # Convert every reading to SI (K, Pa, V, ohm) so each quantity kind has one unit.
+    df["value"] = [_to_si_value(v, u) for v, u in zip(df["value"], df["unit_label"])]
 
     # Normalize labels
     df["sdc_kind"] = df["sdc_kind"].apply(_norm_kind)
@@ -206,26 +212,19 @@ def normalize_and_clean(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def discover_inputs() -> List[Path]:
-    """Every dataset in src/data/ (CSV in the sensor_A layout, JSON in the sensor_B layout), minus our own output."""
-    return sorted(
-        p for p in DATA_DIR.iterdir()
-        if p.suffix.lower() in {".csv", ".json"} and p.resolve() != OUT.resolve()
-    )
-
-
 def main():
-    inputs = discover_inputs()
-    if not inputs:
-        raise FileNotFoundError(f"No input datasets found in {DATA_DIR}")
+    print("[paths] A:", IN_A)
+    print("[paths] B:", IN_B)
+    print("[paths] C:", IN_C)
+    df_a = load_sensor_a(IN_A)
+    df_b = load_sensor_b(IN_B)
+    df_c = load_sensor_a(IN_C)  # sensor_C.csv shares sensor_A's CSV layout
 
-    frames = []
-    for path in inputs:
-        df = load_sensor_b(path) if path.suffix.lower() == ".json" else load_sensor_a(path)
-        print(f"[normalize_readings] Input {path.name}: {len(df)} rows")
-        frames.append(df)
+    print(f"[normalize_readings] Input A rows: {len(df_a)}")
+    print(f"[normalize_readings] Input B rows: {len(df_b)}")
+    print(f"[normalize_readings] Input C rows: {len(df_c)}")
 
-    combined = pd.concat(frames, ignore_index=True)
+    combined = pd.concat([df_a, df_b, df_c], ignore_index=True)
     cleaned = normalize_and_clean(combined)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
