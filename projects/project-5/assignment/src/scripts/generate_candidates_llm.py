@@ -30,6 +30,16 @@ except ImportError:
     sys.exit(1)
 
 
+def response_text_of(message) -> str:
+    """Return the text of a Claude response, skipping any thinking blocks."""
+    if message.stop_reason == "refusal":
+        raise RuntimeError("Claude declined the request (stop_reason=refusal)")
+    for block in message.content:
+        if block.type == "text":
+            return block.text.strip()
+    raise RuntimeError(f"No text in response (stop_reason={message.stop_reason})")
+
+
 # Define namespaces
 CCO = Namespace("https://www.commoncoreontologies.org/")
 CCO_ONT = Namespace("https://www.commoncoreontologies.org/ont")
@@ -49,7 +59,7 @@ class OWL2ELAxiomGenerator:
         self.client = anthropic.Anthropic(
             api_key=api_key or os.getenv("ANTHROPIC_API_KEY")
         )
-        self.model = "claude-sonnet-4-20250514"
+        self.model = "claude-sonnet-5-5"
         
         # Known parent class mappings (from CCO)
         self.parent_class_map = {
@@ -144,14 +154,13 @@ Rules:
         try:
             message = self.client.messages.create(
                 model=self.model,
-                max_tokens=500,
-                temperature=0.2,
+                max_tokens=8000,  # room for thinking before the JSON
                 messages=[
                     {"role": "user", "content": prompt}
                 ]
             )
             
-            response_text = message.content[0].text.strip()
+            response_text = response_text_of(message)
             
             # Remove markdown code blocks if present
             response_text = re.sub(r'^```json\s*', '', response_text)

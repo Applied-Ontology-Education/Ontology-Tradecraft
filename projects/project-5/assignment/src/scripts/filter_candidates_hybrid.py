@@ -14,7 +14,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import List, Tuple, Dict
+from typing import List, Tuple, Dict, Optional
 import argparse
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s')
@@ -33,6 +33,16 @@ try:
 except ImportError:
     ANTHROPIC_AVAILABLE = False
     logger.warning("anthropic package not installed. Install with: pip install anthropic")
+
+
+def response_text(message) -> str:
+    """Return the text of a Claude response, skipping any thinking blocks."""
+    if message.stop_reason == "refusal":
+        raise RuntimeError("Claude declined the request (stop_reason=refusal)")
+    for block in message.content:
+        if block.type == "text":
+            return block.text.strip()
+    raise RuntimeError(f"No text in response (stop_reason={message.stop_reason})")
 
 import os
 
@@ -208,8 +218,12 @@ def compute_cosine_similarity(sub_iri: str, sup_iri: str, embeddings: np.ndarray
 
 
 def query_llm_plausibility(subclass_label: str, superclass_label: str, 
-                           client: anthropic.Anthropic) -> float:
-    """Query Claude to rate semantic plausibility of subclass relationship."""
+                           client: anthropic.Anthropic) -> Optional[float]:
+    """Query Claude to rate semantic plausibility of subclass relationship.
+
+    Returns None when the call fails, so failures are counted instead of
+    silently scored as a neutral 0.5.
+    """
     
     prompt = f"""You are evaluating an ontology axiom for semantic plausibility.
 
@@ -230,16 +244,15 @@ Respond with ONLY a single number between 0.0 and 1.0, nothing else."""
 
     try:
         message = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=50,
-            temperature=0.3,
+            model="claude-sonnet-5-5",
+            max_tokens=2000,  # room for thinking before the number
             messages=[
                 {"role": "user", "content": prompt}
             ]
         )
-        
+
         # Extract score
-        score_text = message.content[0].text.strip()
+        score_text = response_text(message)
         
         # Parse the number
         try:
@@ -249,12 +262,12 @@ Respond with ONLY a single number between 0.0 and 1.0, nothing else."""
             return score
         except ValueError:
             logger.warning(f"Could not parse Claude response: {score_text}")
-            return 0.5  # Default to neutral
-            
+            return None
+
     except Exception as e:
         logger.error(f"Claude query failed: {e}")
         logger.error(f"Error details: {type(e).__name__}")
-        return 0.5  # Default to neutral on error
+        return None
 
 
 def hybrid_filter_candidates(
@@ -291,7 +304,8 @@ def hybrid_filter_candidates(
     logger.info(f"Threshold: {threshold:.2f}")
     
     accepted = []
-    
+    llm_failures = 0
+
     for i, (sub_iri, sup_iri) in enumerate(candidates):
         # Get labels
         sub_label = class_labels.get(sub_iri, sub_iri.split('/')[-1])
@@ -303,8 +317,12 @@ def hybrid_filter_candidates(
         # Query LLM for semantic plausibility
         logger.info(f"[{i+1}/{len(candidates)}] Evaluating: {sub_label} ⊑ {sup_label}")
         llm_score = query_llm_plausibility(sub_label, sup_label, client)
-        
-        # Combine scores
+
+        # Combine scores. A failed LLM call is rejected, not given a neutral score.
+        if llm_score is None:
+            llm_failures += 1
+            logger.warning("  LLM call failed; candidate rejected")
+            continue
         combined_score = cosine_weight * cosine_sim + llm_weight * llm_score
         
         logger.info(f"  Cosine: {cosine_sim:.4f}, LLM: {llm_score:.4f}, Combined: {combined_score:.4f}")
@@ -327,6 +345,9 @@ def hybrid_filter_candidates(
         # No artificial delay needed - Anthropic has generous rate limits
         
     logger.info(f"\nAccepted {len(accepted)} / {len(candidates)} axioms")
+    logger.info(f"LLM calls failed: {llm_failures} / {len(candidates)}")
+    if candidates and llm_failures == len(candidates):
+        raise RuntimeError("Every LLM plausibility call failed; check ANTHROPIC_API_KEY and the model ID.")
     return accepted
 
 

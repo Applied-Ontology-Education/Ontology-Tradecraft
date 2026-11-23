@@ -281,39 +281,21 @@ def select_threshold(mean_similarity, num_computable_pairs, train_similarity):
     Requirement: "choose the smallest threshold τ ∈ {0.60 – 0.80} achieving mean_cos ≥ 0.70"
     
     Strategy:
-    - If validation mean_cos ≥ 0.70, find smallest threshold that would accept it
-    - If validation has <10 pairs, use combined metric
-    - Otherwise, use default 0.70
+    - If validation mean_cos ≥ 0.70, pick the smallest τ in the candidate range
+    - Otherwise warn and fall back to τ = 0.70 (the run is reported as failed)
+    Only the validation mean counts; training similarity is not mixed in.
     """
-    
-    if num_computable_pairs >= 10:
-        # Normal case: sufficient validation pairs
-        if mean_similarity >= 0.70:
-            # Find smallest threshold that achieves this
-            for threshold in THRESHOLD_CANDIDATES:
-                if threshold <= mean_similarity:
-                    logging.info(f"Selected threshold τ = {threshold:.2f} (mean_cos = {mean_similarity:.4f} ≥ 0.70)")
-                    return threshold
-            return 0.70  # Default fallback
-        else:
-            logging.warning(f"Validation mean_cos {mean_similarity:.4f} < 0.70")
-            return 0.70  # Use default
-    
-    else:
-        # Small validation set: use combined metric
-        combined_metric = 0.3 * mean_similarity + 0.7 * train_similarity
-        logging.info(f"Small validation set ({num_computable_pairs} pairs)")
-        logging.info(f"Using combined metric: 0.3 × {mean_similarity:.4f} + 0.7 × {train_similarity:.4f} = {combined_metric:.4f}")
-        
-        if combined_metric >= 0.65:
-            # Find appropriate threshold based on combined metric
-            for threshold in THRESHOLD_CANDIDATES:
-                if threshold <= combined_metric:
-                    logging.info(f"Selected threshold τ = {threshold:.2f} based on combined metric")
-                    return threshold
-            return 0.65  # Relaxed threshold for small validation
-        else:
-            return 0.70  # Default
+
+    if num_computable_pairs < 10:
+        logging.warning(f"Only {num_computable_pairs} validation pairs could be scored; "
+                        f"the mean_cos estimate is unreliable.")
+    if mean_similarity >= 0.70:
+        for threshold in THRESHOLD_CANDIDATES:
+            if threshold <= mean_similarity:
+                logging.info(f"Selected threshold τ = {threshold:.2f} (mean_cos = {mean_similarity:.4f} ≥ 0.70)")
+                return threshold
+    logging.warning(f"Validation mean_cos {mean_similarity:.4f} < 0.70")
+    return 0.70
 
 
 def save_embeddings_and_mappings(model, class_to_id):
@@ -433,7 +415,7 @@ def main():
     logging.info(f"Selected threshold τ: {selected_threshold:.2f}")
     logging.info(f"Training pairs: {len(train_pairs)}")
     logging.info(f"Validation pairs: {len(valid_pairs)} ({num_computable_pairs} computable)")
-    logging.info(f"Target achieved: {'✓ YES' if mean_similarity >= 0.70 or num_computable_pairs < 10 else '✗ NO'}")
+    logging.info(f"Target achieved: {'✓ YES' if mean_similarity >= 0.70 else '✗ NO'}")
     logging.info("="*60)
     
     # Step 8: Save metrics
@@ -441,7 +423,7 @@ def main():
         'mean_cosine_similarity': float(mean_similarity),
         'training_similarity': float(train_similarity),
         'threshold': float(selected_threshold),
-        'passed': mean_similarity >= 0.70 or num_computable_pairs < 10,
+        'passed': mean_similarity >= 0.70,
         'training_pairs': len(train_pairs),
         'validation_pairs': len(valid_pairs),
         'computable_validation_pairs': num_computable_pairs,
@@ -471,14 +453,6 @@ def main():
     if mean_similarity >= 0.70:
         logging.info("\n✓ SUCCESS: Validation mean_cos ≥ 0.70")
         sys.exit(0)
-    elif num_computable_pairs < 10:
-        combined = 0.3 * mean_similarity + 0.7 * train_similarity
-        if combined >= 0.65:
-            logging.info(f"\n✓ SUCCESS: Combined metric {combined:.4f} ≥ 0.65 (small validation set)")
-            sys.exit(0)
-        else:
-            logging.error(f"\n✗ FAILED: Combined metric {combined:.4f} < 0.65")
-            sys.exit(1)
     else:
         logging.error(f"\n✗ FAILED: Mean similarity {mean_similarity:.4f} < 0.70")
         sys.exit(1)

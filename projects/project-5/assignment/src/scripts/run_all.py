@@ -91,191 +91,118 @@ def main():
     print(f"Start time: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     
     start_time = time.time()
-    
-    # Step 1: Extract definitions (skip if already done)
+    resume = "--resume" in sys.argv[1:]
+    if resume:
+        print("Mode: --resume (steps whose output already exists are skipped)")
+    else:
+        print("Mode: full run (every step re-runs; pass --resume to skip finished steps)")
+
+    def should_skip(step_num, *outputs):
+        if resume and all(o.exists() for o in outputs):
+            print(f"\nStep {step_num}: SKIPPED (--resume, output already exists)")
+            return True
+        return False
+
+    module_file = src_dir / 'FacilityOntology.ttl'
     definitions_file = src_dir / 'data' / 'definitions.csv'
-    if definitions_file.exists():
-        print("\nStep 1: SKIPPED (definitions.csv already exists)")
-    else:
-        step1_script = scripts_dir / "extract_definitions.py"
-        if step1_script.exists():
-            run_step(1, "Extract definitions", step1_script)
-    
-    # Step 2: Preprocess with LLM (skip if already done)
     enriched_file = src_dir / 'data' / 'definitions_enriched.csv'
-    if enriched_file.exists():
-        print("\nStep 2: SKIPPED (definitions_enriched.csv already exists)")
-    else:
-        step2_script = scripts_dir / "preprocess_definitions_llm.py"
-        if step2_script.exists():
-            run_step(2, "Preprocess definitions (LLM)", step2_script)
-    
-    # Step 3: Generate candidates (skip if already done)
     candidates_file = generated_dir / 'candidate_el.ttl'
-    if candidates_file.exists():
-        print("\nStep 3: SKIPPED (candidate_el.ttl already exists)")
-    else:
-        if not run_step(
-            3, "Generate candidate axioms (LLM)",
-            scripts_dir / "generate_candidates_llm.py"
-        ):
-            print("\n✗ CRITICAL: Failed to generate candidates")
-            return 1
-    
-    # Step 4: Split axioms (skip if already done)
     train_file = src_dir / 'train.ttl'
     valid_file = src_dir / 'valid.ttl'
-    if train_file.exists() and valid_file.exists():
-        print("\nStep 4: SKIPPED (train.ttl and valid.ttl already exist)")
-    else:
-        if not run_step(
-            4, "Split into train/validation",
-            scripts_dir / "split_axioms.py"
-        ):
-            print("\n✗ CRITICAL: Failed to split axioms")
-            return 1
-    
-    # Step 5: Train MOWL (skip if already done and good results)
     metrics_file = reports_dir / 'mowl_metrics.json'
-    skip_mowl = False
-    
-    if not skip_mowl:
-        if not run_step(
-            5, "Train MOWL embeddings",
-            scripts_dir / "train_mowl.py"
-        ):
-            print("\n✗ CRITICAL: Failed to train MOWL")
-            return 1
-        
-        # Small delay to ensure metrics file is flushed to disk
-        time.sleep(0.5)
-    
-    # Step 6: Hybrid filtering (skip if already done)
     accepted_file = generated_dir / 'accepted_el.ttl'
-    if accepted_file.exists():
-        with open(accepted_file) as f:
-            n_existing = f.read().count('rdfs:subClassOf')
-        if n_existing > 0:
-            print(f"\nStep 6: SKIPPED (accepted_el.ttl already exists with {n_existing} axioms)")
-        else:
-            # Re-run if file exists but is empty
-            if not run_step(
-                6, "Hybrid filtering (MOWL + LLM)",
-                scripts_dir / "filter_candidates_hybrid.py"
-            ):
-                print("\n✗ CRITICAL: Failed hybrid filtering")
+    output_file = src_dir / 'module_augmented.ttl'
+
+    critical = [
+        (1, "Extract definitions", "extract_definitions.py", [definitions_file]),
+        (2, "Preprocess definitions (LLM)", "preprocess_definitions_llm.py", [enriched_file]),
+        (3, "Generate candidate axioms (LLM)", "generate_candidates_llm.py", [candidates_file]),
+        (4, "Split into train/validation", "split_axioms.py", [train_file, valid_file]),
+    ]
+    for num, desc, script, outputs in critical:
+        if not should_skip(num, *outputs):
+            if not run_step(num, desc, scripts_dir / script):
+                print(f"\n✗ CRITICAL: step {num} failed")
                 return 1
-    else:
-        if not run_step(
-            6, "Hybrid filtering (MOWL + LLM)",
-            scripts_dir / "filter_candidates_hybrid.py"
-        ):
+
+    # Step 5 exits non-zero when mean_cos < 0.70. That is a grading failure,
+    # not a crash, so keep going and report it in the summary.
+    mowl_ok = True
+    if not should_skip(5, metrics_file):
+        mowl_ok = run_step(5, "Train MOWL embeddings", scripts_dir / "train_mowl.py")
+        if not mowl_ok and not metrics_file.exists():
+            print("\n✗ CRITICAL: MOWL training produced no metrics")
+            return 1
+
+    if not should_skip(6, accepted_file):
+        if not run_step(6, "Hybrid filtering (MOWL + LLM)", scripts_dir / "filter_candidates_hybrid.py"):
             print("\n✗ CRITICAL: Failed hybrid filtering")
             return 1
-    
-    # Step 7: Merge and reason (skip if already done)
-    output_file = src_dir / 'module_augmented.ttl'
-    if output_file.exists():
-        print(f"\nStep 7: SKIPPED (module_augmented.ttl already exists)")
+
+    # merge_and_reason.py exits non-zero when ROBOT/ELK fails, which includes
+    # an inconsistent ontology, so the step result is the consistency check.
+    consistent = None
+    if should_skip(7, output_file):
+        consistent = None
     else:
-        if not run_step(
-            7, "Merge and reason (ROBOT + ELK)",
-            scripts_dir / "merge_and_reason.py"
-        ):
-            print("\n⚠️  WARNING: Merge and reason failed")
-            print("   Check that ROBOT is installed")
-            print("   Download: https://github.com/ontodev/robot/releases/latest/download/robot.jar")
-    
+        consistent = run_step(7, "Merge and reason (ROBOT + ELK)", scripts_dir / "merge_and_reason.py")
+
     elapsed = time.time() - start_time
-    
-    # Generate summary report (assignment requirement)
     print_header(f"SUMMARY (execution time: {elapsed/60:.1f} min)")
-    
-    # IMPORTANT: Re-load MOWL metrics to get fresh values (not cached)
-    metrics_file = reports_dir / 'mowl_metrics.json'
-    mean_cos = 0.0
-    threshold = 0.70
-    computable = 999
-    train_sim = 0.99
-    
+
+    # MOWL metrics
+    mean_cos, threshold = 0.0, 0.70
     if metrics_file.exists():
         try:
-            # Force fresh read from disk (important after Step 5)
-            with open(str(metrics_file), 'r') as f:
-                metrics = json.load(f)
-            
-            # Get mean_cosine_similarity (not all_similarities.mean)
+            metrics = json.loads(metrics_file.read_text(encoding="utf-8"))
             mean_cos = float(metrics.get('mean_cosine_similarity', 0.0))
             threshold = float(metrics.get('threshold', 0.70))
-            computable = int(metrics.get('computable_validation_pairs', 999))
-            train_sim = float(metrics.get('training_similarity', 0.99))
-        except (json.JSONDecodeError, ValueError, KeyError) as e:
+            computable = metrics.get('computable_validation_pairs')
+            total = metrics.get('validation_pairs')
+            print(f"mean_cos: {mean_cos:.4f}  ({computable}/{total} validation pairs scored)"
+                  f"  {'✓' if mean_cos >= 0.70 else '✗ below 0.70'}")
+        except (json.JSONDecodeError, ValueError) as e:
             print(f"⚠️  Error reading metrics: {e}")
-            mean_cos = 0.0
-        
-        print(f"mean_cos: {mean_cos:.4f}")
-        print(f"chosen τ: {threshold:.2f}")
-        
-        # Show combined metric for small validation sets
-        if computable < 10:
-            combined = 0.3 * mean_cos + 0.7 * train_sim
-            print(f"combined metric: {combined:.4f} (validation: {computable} pairs)")
     else:
         print("⚠️  MOWL metrics not found")
-    
-    
-    # Count accepted axioms and calculate LLM contribution
-    accepted_file = generated_dir / 'accepted_el.ttl'
-    candidates_file = generated_dir / 'candidate_el.ttl'
-    n_accepted = 0
-    n_candidates = 0
-    llm_contribution = 0.0
-    
+    print(f"chosen τ: {threshold:.2f}")
+
+    # Accepted axioms: count only ones that are new relative to the input module
+    n_accepted = n_new = 0
+    llm_shares = []
     if accepted_file.exists():
-        with open(accepted_file) as f:
-            n_accepted = f.read().count('rdfs:subClassOf')
-    
-    if candidates_file.exists():
-        with open(candidates_file) as f:
-            n_candidates = f.read().count('rdfs:subClassOf')
-    
-    # LLM contribution rate: percentage of candidates that passed hybrid filtering
-    # (where LLM plausibility had 30% weight in the decision)
-    if n_candidates > 0:
-        llm_contribution = (n_accepted / n_candidates) * 100
-    
-    print(f"accepted axioms: {n_accepted}/{n_candidates}")
-    print(f"LLM contribution rate: {llm_contribution:.1f}% (30% weight in hybrid filter)")
-    
-    # Check consistency (from merge_and_reason output)
-    output_file = src_dir / 'module_augmented.ttl'
-    if output_file.exists():
-        size_kb = output_file.stat().st_size / 1024
-        print(f"consistency: ✓ PASS (ELK verified, {size_kb:.1f} KB)")
+        from rdflib import Graph, RDFS
+        import re
+        original = Graph(); original.parse(str(module_file), format="turtle")
+        accepted = Graph(); accepted.parse(str(accepted_file), format="turtle")
+        pairs = [(s, o) for s, _, o in accepted.triples((None, RDFS.subClassOf, None))]
+        n_accepted = len(pairs)
+        n_new = sum(1 for s, o in pairs
+                    if s != o and (s, RDFS.subClassOf, o) not in original)
+        # Share of each accepted axiom's combined score that came from the LLM term
+        for llm, comb in re.findall(r"LLM: ([0-9.]+), Combined: ([0-9.]+)",
+                                    accepted_file.read_text(encoding="utf-8")):
+            if float(comb) > 0:
+                llm_shares.append(0.3 * float(llm) / float(comb))
+    print(f"accepted axioms: {n_accepted} ({n_new} new, not already in the module)")
+    if llm_shares:
+        print(f"LLM contribution rate: {100 * sum(llm_shares) / len(llm_shares):.1f}% "
+              f"of the combined score, averaged over accepted axioms")
     else:
-        print(f"consistency: ⚠️  ontology not created")
-    
-    
-    # Final status
+        print("LLM contribution rate: n/a (no LLM scores found)")
+
+    if consistent is True:
+        print("consistency: ✓ consistent (ROBOT + ELK succeeded)")
+    elif consistent is False:
+        print("consistency: ✗ merge/reasoning failed (inconsistent or ROBOT error)")
+    else:
+        print("consistency: not re-checked (--resume skipped step 7)")
+
     print(f"{'='*70}")
-    
-    # Determine if MOWL passed
-    passed_mowl = False
-    if mean_cos >= 0.70:
-        passed_mowl = True
-    elif computable < 10:
-        combined = 0.3 * mean_cos + 0.7 * train_sim
-        passed_mowl = (combined >= 0.65)
-    
-    # Overall result
-    if passed_mowl and n_accepted > 0 and output_file.exists():
-        print("✓ PIPELINE COMPLETE")
-    else:
-        print("⚠️  PIPELINE COMPLETE (review issues above)")
-    
+    ok = mean_cos >= 0.70 and n_new > 0 and consistent is not False
+    print("✓ PIPELINE COMPLETE" if ok else "⚠️  PIPELINE COMPLETE (requirements not met; see above)")
     print(f"{'='*70}\n")
-    
-    return 0
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

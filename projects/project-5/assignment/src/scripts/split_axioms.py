@@ -140,11 +140,29 @@ class OntologySplitter:
         # Shuffle axioms randomly
         shuffled = axioms.copy()
         random.shuffle(shuffled)
-        
-        # Simple split
-        split_point = int(len(shuffled) * self.train_ratio)
-        train_axioms = shuffled[:split_point]
-        valid_axioms = shuffled[split_point:]
+
+        # Vocabulary-preserving split: move an axiom to validation only if both
+        # of its classes still occur in some remaining training axiom. Otherwise
+        # the validation pair has no trained embedding and cannot be scored.
+        target_valid = len(shuffled) - int(len(shuffled) * self.train_ratio)
+        usage = {}
+        for s, p, o in shuffled:
+            usage[str(s)] = usage.get(str(s), 0) + 1
+            usage[str(o)] = usage.get(str(o), 0) + 1
+
+        train_axioms, valid_axioms = [], []
+        for s, p, o in shuffled:
+            if (len(valid_axioms) < target_valid
+                    and usage[str(s)] > 1 and usage[str(o)] > 1):
+                valid_axioms.append((s, p, o))
+                usage[str(s)] -= 1
+                usage[str(o)] -= 1
+            else:
+                train_axioms.append((s, p, o))
+
+        if len(valid_axioms) < target_valid:
+            print(f"  Note: only {len(valid_axioms)} axioms could be held out without "
+                  f"dropping a class from training (target was {target_valid}).")
         
         # Collect vocabularies
         train_classes = set()

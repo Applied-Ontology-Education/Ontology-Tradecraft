@@ -18,6 +18,16 @@ try:
     ANTHROPIC_AVAILABLE = True
 except ImportError:
     ANTHROPIC_AVAILABLE = False
+
+
+def response_text(message) -> str:
+    """Return the text of a Claude response, skipping any thinking blocks."""
+    if message.stop_reason == "refusal":
+        raise RuntimeError("Claude declined the request (stop_reason=refusal)")
+    for block in message.content:
+        if block.type == "text":
+            return block.text.strip()
+    raise RuntimeError(f"No text in response (stop_reason={message.stop_reason})")
     print("Error: anthropic package not installed. Install with: pip install anthropic")
     sys.exit(1)
 
@@ -38,7 +48,7 @@ class DefinitionEnricher:
         self.client = anthropic.Anthropic(
             api_key=api_key or os.getenv("ANTHROPIC_API_KEY")
         )
-        self.model = "claude-sonnet-4-20250514"
+        self.model = "claude-sonnet-5-5"
     
     def create_prompt(self, label: str, definition: str, iri: str) -> str:
         """
@@ -94,14 +104,13 @@ Provide ONLY the improved definition text, nothing else. Do not include the enti
             try:
                 message = self.client.messages.create(
                     model=self.model,
-                    max_tokens=200,
-                    temperature=0.3,  # Lower temperature for more consistent output
+                    max_tokens=4000,  # room for thinking before the answer
                     messages=[
                         {"role": "user", "content": prompt}
                     ]
                 )
                 
-                enriched = message.content[0].text.strip()
+                enriched = response_text(message)
                 
                 # Validate the enriched definition
                 if enriched and len(enriched) > 10:
@@ -226,7 +235,7 @@ def main():
         sys.exit(1)
     
     print("Using Anthropic Claude for definition enrichment...")
-    print(f"Model: claude-sonnet-4-20250514")
+    print(f"Model: claude-sonnet-5-5")
     
     # Initialize enricher
     try:
