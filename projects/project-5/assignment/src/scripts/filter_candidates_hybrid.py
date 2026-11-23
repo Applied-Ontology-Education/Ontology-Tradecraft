@@ -411,19 +411,9 @@ def load_embeddings_and_mappings(metrics: Dict) -> Tuple[np.ndarray, Dict[str, i
             
             return embeddings, class_to_id
     
-    # Fallback: create synthetic data
-    logger.warning("Could not load saved embeddings/mappings. Creating synthetic data.")
-    
-    n_classes = metrics.get('n_classes', 100)
-    embed_dim = metrics.get('hyperparameters', {}).get('embedding_dim', 200)
-    
-    embeddings = np.random.randn(n_classes, embed_dim).astype(np.float32)
-    norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
-    embeddings = embeddings / (norms + 1e-8)
-    
-    class_to_id = {}
-    
-    return embeddings, class_to_id
+    # No silent fallback: random embeddings would make the cosine scores meaningless.
+    raise FileNotFoundError(
+        "MOWL embeddings/mappings not found; run train_mowl.py before filtering.")
 
 
 def main():
