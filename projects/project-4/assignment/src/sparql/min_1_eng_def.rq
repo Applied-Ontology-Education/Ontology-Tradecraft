@@ -5,3 +5,16 @@
 # Severity:
 #     Warning
 
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?entity WHERE {
+    VALUES ?type { owl:Class owl:ObjectProperty }
+    ?entity a ?type .
+    FILTER( !isBlank(?entity) )
+    FILTER NOT EXISTS {
+        ?entity skos:definition ?def .
+        FILTER ( LANG(?def) = "en" && STRLEN(STR(?def)) > 0)
+    }
+}
+
