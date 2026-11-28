@@ -6,6 +6,7 @@ import json
 import pandas as pd
 from dateutil import parser as dateparser
 import datetime as _dt
+from zoneinfo import ZoneInfo
 
 # ---------- Paths resolved relative to this script ----------
 SCRIPT_DIR = Path(__file__).resolve().parent          # .../src/scripts
@@ -30,8 +31,9 @@ def _to_iso_utc(x: Any) -> str | None:
         dt = dateparser.parse(s)
         if dt is None:
             return None
+##updated time zone instructions - the assumption that unlabeled timezones are UTC is likely to cause an incorrect assumption and corrupt the data. For this purpose, the evidence points to the sources being from Buffalo, NY. Added rule to assume unlabeled tz as NY time and then convert to UTC.##
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=_dt.timezone.utc)
+            dt = dt.replace(tzinfo=ZoneInfo("America/New_York"))
         return dt.astimezone(_dt.timezone.utc).isoformat().replace("+00:00", "Z")
     except Exception:
         return None
@@ -157,6 +159,9 @@ def normalize_and_clean(df: pd.DataFrame) -> pd.DataFrame:
     # Trim strings
     for col in ["artifact_id", "sdc_kind", "unit_label", "timestamp"]:
         df[col] = df[col].astype(str).str.strip()
+
+    # Device names: replace spaces with hyphens (matches sensor B's convention; IRIs can't contain spaces)
+    df["artifact_id"] = df["artifact_id"].str.replace(" ", "-", regex=False)
 
     # Normalize labels
     df["sdc_kind"] = df["sdc_kind"].apply(_norm_kind)
