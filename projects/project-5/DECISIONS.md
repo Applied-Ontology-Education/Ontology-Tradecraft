@@ -22,7 +22,7 @@ entailed), so no new axioms are added. That is correct: new axioms are the LLM's
 3. `python scripts/run_all.py`. The summary shows `llm_mode: claude`, the number of accepted axioms, the
    LLM contribution rate, and the consistency status.
 
-The LLM steps use `claude-opus-5` with JSON-schema structured outputs, in batches of 20–30 classes per
+The LLM steps use `claude-opus-5-5` (effort `high`) with JSON-schema structured outputs, in batches of 20–30 classes per
 request (about 15 requests for a 100-class module), with server-side refusal fallbacks (`fallbacks:
 "default"`). Override the model with `P5_MODEL`.
 

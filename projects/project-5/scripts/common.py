@@ -2,7 +2,7 @@
 
 LLM access
 ----------
-The scripts call Claude through the Anthropic Python SDK (model claude-opus-5, structured JSON output,
+The scripts call Claude through the Anthropic Python SDK (model claude-opus-5-5 at effort high, structured JSON output,
 server-side refusal fallbacks). Credentials come from the environment (ANTHROPIC_API_KEY, or an
 `ant auth login` profile).
 
@@ -27,7 +27,7 @@ MODULE = SRC / "cco-module.ttl"
 for _d in (DATA, GEN, REPORTS):
     _d.mkdir(exist_ok=True)
 
-MODEL = os.environ.get("P5_MODEL", "claude-opus-5")
+MODEL = os.environ.get("P5_MODEL", "claude-opus-5-5")
 SEED = 42
 
 
@@ -105,7 +105,7 @@ class LLM:
                 fallbacks="default",
                 system=system,
                 messages=[{"role": "user", "content": user}],
-                output_config={"format": {"type": "json_schema", "schema": schema}},
+                output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},
             )
         except anthropic.RateLimitError as e:
             raise SystemExit(f"[llm] rate limited ({e.status_code}); rerun later") from e
