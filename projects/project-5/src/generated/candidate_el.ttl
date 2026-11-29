@@ -1,0 +1,315 @@
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+<https://www.commoncoreontologies.org/ont00000061> rdfs:label "Measurement Unit of Flow" .
+<https://www.commoncoreontologies.org/ont00000061> owl:equivalentClass [ a owl:Restriction ;
+                                                                   owl:onProperty cco:isQuantity ;
+                                                                   owl:someValuesFrom [ a owl:Restriction ;
+                                                                                        owl:onProperty cco:isRateOfFlow ;
+                                                                                        owl:someValuesFrom [ a owl:Restriction ;
+                                                                                                         owl:onProperty cco:perUnitOfTime ;
+                                                                                                         owl:someValuesFrom [ a owl:Class ] ] ] ] .
+https://www.commoncoreontologies.org/ont00000074 rdfs:label "Measurement Unit of Acceleration" .
+https://www.commoncoreontologies.org/ont00000074 owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty cco:represents ;
+    owl:someValuesFrom [
+        a owl:Restriction ;
+        owl:onProperty cco:rateOfChangeOf ;
+        owl:someValuesFrom [
+            a owl:Restriction ;
+            owl:onProperty cco:velocity ;
+            owl:allValuesFrom [
+                a owl:Restriction ;
+                owl:onProperty cco:perUnitOf ;
+                owl:someValuesFrom cco:time
+            ]
+        ]
+    ]
+] .
+cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty cco:usedAsStandardForMeasurement ;
+    owl:someValuesFrom [
+        a owl:Restriction ;
+        owl:onProperty cco:quantitativeUnit ;
+        owl:someValuesFrom cco:QuantitativeUnit
+    ]
+] .
+=https://www.commoncoreontologies.org/ont00000198 cco:MeasurementUnitOfSoundLevel ;
+    owl:equivalentClass [
+        owl:intersectionOf (
+            [
+                a owl:Restriction ;
+                owl:onProperty cco:Quantity ;
+                owl:someValuesFrom [
+                    a owl:Restriction ;
+                    owl:onProperty cco:measurementUnit ;
+                    owl:hasValue "Decibel"
+                ]
+            ]
+            [
+                a owl:Restriction ;
+                owl:onProperty cco:measurementOf ;
+                owl:someValuesFrom cco:Loudness
+            ]
+        )
+    ] .
+<https://www.commoncoreontologies.org/ont00000217> rdfs:label "Measurement Unit of Area" .
+<https://www.commoncoreontologies.org/ont00000217> owl:equivalentClass [ a owl:Restriction ;
+    owl:onProperty cco:measurementDimension ;
+    owl:someValuesFrom [ a owl:Restriction ;
+        owl:onProperty cco:twoDimensionalRegion ;
+        owl:allValuesFrom [ a owl:Class ] ] ] .
+[https://www.commoncoreontologies.org/ont00000229]subclassof[https://www.commoncoreontologies.org/ont00000228]
+=https://www.commoncoreontologies.org/ont00000239 rdfs:label "Measurement Unit of Mass" .
+=https://www.commoncoreontologies.org/ont00000239 owl:equivalentClass [ a owl:Restriction ;
+    owl:onProperty cco:unitsOfMeasurementFor ;
+    owl:someValuesFrom [ a owl:Restriction ;
+        owl:onProperty cco:forceAndMass ;
+        owl:someValuesFrom [ a owl:Restriction ;
+            owl:onProperty cco:resistanceToAcceleration ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                owl:onProperty cco:standardForMeasuring ;
+                owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty cco:appliedForce ;
+                        owl:hasValue "force" ]
+                    [ a owl:Restriction ;
+                        owl:onProperty cco:appliedTo ;
+                        owl:hasValue "mass" ] ) ]
+            ] ]
+        ]
+    ]
+] .
+[https://www.commoncoreontologies.org/ont00000374] SubClassOf [https://www.w3.org/2006/owl#QuantitativeUnit]
+
+[https://www.commoncoreontologies.org/ont00000374] SubClassOf [https://www.commoncoreontologies.org/ont00000373]
+
+[https://www.commoncoreontologies.org/ont00000373] EquivalentClasses [https://www.commoncoreontologies.org/ont00000374]
+
+[https://www.commoncoreontologies.org/ont00000373] SubClassOf [https://www.commoncoreontologies.org/ont00000372]
+
+[https://www.commoncoreontologies.org/ont00000372] EquivalentClasses [https://www.w3.org/2006/owl#Rate]
+
+[https://www.commoncoreontologies.org/ont00000372] SubClassOf [https://www.w3.org/2006/owl#Measure]
+
+[https://www.commoncoreontologies.org/ont00000372] SubObjectPropertyOf [https://www.w3.org/2006/owl#hasUnit]
+@prefix cco: <https://www.commoncoreontologies.org/> .
+
+cco:MeasurementUnitOfEnergy SubClassOf cco:WorkMeasurementUnit .
+
+cco:WorkMeasurementUnit EquivalentClasses [ ObjectSomeValuesFrom cco:QuantitativeValue [ ObjectHasValue "Standard for measuring the Amount of work that is available in an object" ] ] .
+https://www.commoncoreontologies.org/ont00000497 rdfs:label "Measurement Unit of Force" .
+
+https://www.commoncoreontologies.org/ont00000497 owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty cco:standardForMeasurement ;
+    owl:someValuesFrom [
+        a owl:Restriction ;
+        owl:onProperty cco:motionOrVelocityChange ;
+        owl:allValuesFrom [
+            a owl:Restriction ;
+            owl:onProperty cco:opposedInteraction ;
+            owl:negatedRestriction [
+                a owl:Restriction ;
+                owl:onProperty cco:opposedInteraction ;
+            ]
+        ]
+    ]
+] .
+<https://www.commoncoreontologies.org/ont00000502> rdfs:label "Measurement Unit of Area Moment of Inertia" .
+
+<https://www.commoncoreontologies.org/ont00000502> owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty <https://www.w3.org/2002/07/owl#hasProperty> ;
+    owl:someValuesFrom <https://www.commoncoreontologies.org/ont00000502#QuantitativeUnit> ;
+] .
+
+<https://www.commoncoreontologies.org/ont00000502#QuantitativeUnit> rdfs:label "Quantitative Unit" .
+
+<https://www.commoncoreontologies.org/ont00000502#QuantitativeUnit> owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty <https://www.w3.org/2002/07/owl#hasProperty> ;
+    owl:someValuesFrom <https://www.commoncoreontologies.org/ont00000502#MeasurementOfMassDistribution> ;
+] .
+
+<https://www.commoncoreontologies.org/ont00000502#MeasurementOfMassDistribution> rdfs:label "Measurement of Mass Distribution" .
+
+<https://www.commoncoreontologies.org/ont00000502#MeasurementOfMassDistribution> owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty <https://www.w3.org/2002/07/owl#hasProperty> ;
+    owl:someValuesFrom <https://www.commoncoreontologies.org/ont00000502#WithRespectToAxis> ;
+] .
+
+<https://www.commoncoreontologies.org/ont00000502#WithRespectToAxis> rdfs:label "With Respect To Axis" .
+cco:MeasurementUnitOfRotationalInertia SubClassOf [
+    ObjectSomeValuesFrom cco:PhysicalQuantity
+] .
+
+cco:MeasurementUnitOfRotationalInertia EquivalentClasses [
+    ObjectSomeValuesFrom [
+        ObjectHasValue cco:RotationAxis
+        ObjectHasValue [
+            ObjectHasValue cco:DistributionOfMass
+            ObjectHasValue cco:AxisOfRotation
+        ]
+    ]
+] .
+https://www.commoncoreontologies.org/ont00000659 rdfs:subClassOf owl:Thing .
+
+https://www.commoncoreontologies.org/ont00000659 rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty cco:measurementOf ;
+    owl:someValuesFrom [
+        a owl:Class ;
+        rdfs:label "Rate of Change of Angular Momentum" ;
+    ] ;
+] .
+```turtle
+cco:MeasurementUnitOfAngle rdfs:subClassOf cco:MeasurementUnit.
+cco:MeasurementUnit rdfs:subClassOf owl:Thing.
+```
+
+```turtle
+cco:MeasurementUnitOfAngle owl:equivalentClass ObjectIntersectionOf(
+    cco:Standard
+    ObjectSomeValuesFrom(rdfs:label "angle between two lines or planes, relative to a vertex" rdfs:label)
+).
+```
+https://www.commoncoreontologies.org/ont00000770 rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty cco:measuresMass ;
+    owl:someValuesFrom [
+        a owl:Restriction ;
+        owl:onProperty cco:perUnitOf ;
+        owl:someValuesFrom [
+            a owl:Restriction ;
+            owl:onProperty cco:totalVolume ;
+            owl:someValuesFrom [
+                a owl:Class ;
+            ]
+        ]
+    ]
+].
+<https://www.commoncoreontologies.org/ont00000844> owl:equivalentClass [ a owl:Class ;
+                                                            rdfs:label "Measurement Unit of Temperature" ;
+                                                            owl:intersectionOf ( <https://www.commoncoreontologies.org/ont00000844> <https://www.w3.org/2002/07/owl#Thing> ) ] .
+
+<https://www.commoncoreontologies.org/ont00000844> rdfs:subClassOf [ a owl:Restriction ;
+                                                                    owl:onProperty <https://www.commoncoreontologies.org/ont00000844#usedAsStandardForMeasurement> ;
+                                                                    owl:someValuesFrom <https://www.commoncoreontologies.org/ont00000844#StandardThermalEnergyUnit> ] .
+https://www.commoncoreontologies.org/ont00000852 rdfs:label "Measurement Unit of Work" .
+https://www.commoncoreontologies.org/ont00000852 owl:equivalentClass [ a owl:Restriction ;
+                                                                   owl:onProperty cco:standardForMeasurement ;
+                                                                   owl:someValuesFrom [ a owl:Class ;
+                                                                                        rdfs:label "displacements of points to which Forces have been applied" ] ] .
+https://www.commoncoreontologies.org/ont00000940 rdfs:label "Measurement Unit of Momentum" .
+https://www.commoncoreontologies.org/ont00000940 owl:equivalentClass [ a owl:Restriction ;
+                                            owl:onProperty cco:mearsures ;
+                                            owl:someValuesFrom [ a owl:Restriction ;
+                                                                  owl:onProperty cco:momentum ;
+                                                                  owl:allValuesFrom [ a owl:Class ] ] ] .
+[https://www.commoncoreontologies.org/ont00000959] SubClassOf [https://www.w3.org/2002/07/owl#Thing]
+
+[https://www.commoncoreontologies.org/ont00000959] SubClassOf [https://www.commoncoreontologies.org/ont00000958] And [https://www.commoncoreontologies.org/ont00000960]
+
+[https://www.commoncoreontologies.org/ont00000960] ObjectSomeValuesFrom [https://www.w3.org/2002/07/owl#Thing] [https://www.commoncoreontologies.org/ont00000957]
+<https://www.commoncoreontologies.org/ont00000969> rdfs:label "Measurement Unit of Speed" .
+
+<https://www.commoncoreontologies.org/ont00000969> owl:equivalentClass [
+    a owl:Class ;
+    rdfs:label "Unit of Measurement" ;
+    owl:intersectionOf (
+        <https://www.commoncoreontologies.org/ont00000969>
+        [
+            a owl:Restriction ;
+            owl:onProperty cco:usedAsStandard ;
+            owl:someValuesFrom [ a owl:Class ; rdfs:label "Standard Measurement Unit" ]
+        ]
+    )
+] .
+cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf [ a owl:Restriction ;
+                                        owl:onProperty cco:isUnitOf ;
+                                        owl:allValuesFrom [ a owl:Class ;
+                                                            rdfs:subClassOf cco:StandardUnitOfForce ] ] .
+
+cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf [ a owl:Restriction ;
+                                        owl:onProperty cco:measures ;
+                                        owl:allValuesFrom [ a owl:Class ;
+                                                            rdfs:subClassOf cco:ElectromagneticForce ] ] .
+https://www.commoncoreontologies.org/ont00001090 rdfs:label "Measurement Unit of Pressure" .
+https://www.commoncoreontologies.org/ont00001090 owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty cco:measures ;
+    owl:someValuesFrom [
+        a cco:Force ;
+        rdfs:label "Force" ;
+    ]
+] .
+https://www.commoncoreontologies.org/ont00001090 owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty cco:appliedPerpendicularTo ;
+    owl:someValuesFrom [
+        a owl:Thing ;
+    ]
+] .
+https://www.commoncoreontologies.org/ont00001090 owl:equivalentClass [
+    a owl:Restriction ;
+    owl:onProperty cco:perUnitArea ;
+    owl:someValuesFrom [
+        a owl:Thing ;
+    ]
+] .
+```turtle
+cco:MeasurementUnitOfLength SubClassOf cco:MeasurementUnit, cco:StandardForMeasuringOneDimensionalOrGeospatialRegions .
+```
+https://www.commoncoreontologies.org/ont00001307 rdfs:label "Measurement Unit of Mass Flow Rate" .
+https://www.commoncoreontologies.org/ont00001307 owl:equivalentClass [ a owl:Class ;
+                                                                rdfs:label "Measurement Unit of Mass Flow Rate" ;
+                                                                owl:intersectionOf ( [ a owl:Class ;
+                                                                                       rdfs:label "Unit of Flow" ] [ a owl:Class ;
+                                                                                                                     rdfs:label "Quantity" ] [ a owl:Class ;
+                                                                                                                                                    rdfs:label "Rate of Change of Mass" ] [ a owl:Class ;
+                                                                                                                                                       rdfs:label "substance" ] ) ] .
+https://www.commoncoreontologies.org/ont00001317 rdf:type owl:Class .
+https://www.commoncoreontologies.org/ont00001317 rdfs:label "Measurement Unit of Volume" .
+https://www.commoncoreontologies.org/ont00001317 owl:equivalentClass [ owl:intersectionOf ( [ owl:complementOf [ rdf:type owl:Class ; rdfs:label "Spatial Region" ] ] [ owl:oneOf ( https://www.commoncoreontologies.org/ont00001317 ) ] ) ] .
+https://www.commoncoreontologies.org/ont00001345 rdfs:subClassOf owl:Restriction
+    owl:onProperty cco:measuresIntegralOfForce
+    owl:someValuesFrom cco:Force
+    .
+https://www.commoncoreontologies.org/ont00001345 rdfs:subClassOf owl:Restriction
+    owl:onProperty cco:overTemporalInterval
+    owl:someValuesFrom cco:TemporalInterval
+    .
+<https://www.commoncoreontologies.org/ont00001357> owl:equivalentClass [  
+    a owl:Restriction ;  
+    owl:onProperty cco:standardFor ;  
+    owl:someValuesFrom [  
+        a <https://www.commoncoreontologies.org/ont00001354> ;  # Temporal Region  
+    ]  
+] .  
+
+<https://www.commoncoreontologies.org/ont00001357> rdfs:subClassOf <https://www.commoncoreontologies.org/ont00001353> .  # Assuming ont00001353 is the class for Standard
+https://www.commoncoreontologies.org/ont00001738 rdfs:label "SI unit label" .
+https://www.commoncoreontologies.org/ont00001738 SubClassOf cco:Quantity .
+
+https://www.commoncoreontologies.org/ont00001738 DisjointWith cco:Non_SI_Unit .
+<https://www.commoncoreontologies.org/ont00001740> rdfs:label "SI unit symbol" .
+<https://www.commoncoreontologies.org/ont00001740> a owl:Class .
+<https://www.commoncoreontologies.org/ont00001740> owl:equivalentClass [ a owl:Restriction ;
+                                                                      owl:onProperty <https://www.commoncoreontologies.org/ont00000420> ;
+                                                                      owl:someValuesFrom [ a owl:Restriction ;
+                                                                                           owl:onProperty <https://www.commoncoreontologies.org/ont00000422> ;
+                                                                                           owl:allValuesFrom [ a owl:Restriction ;
+                                                                                                              owl:onProperty <https://www.commoncoreontologies.org/ont00000424> ;
+                                                                                                              owl:allValuesFrom [ a owl:Restriction ;
+                                                                                                                                 owl:onProperty <https://www.commoncoreontologies.org/ont00000426> ;
+                                                                                                                                 owl:allValuesFrom [ a owl:Restriction ;
+                                                                                                                                 owl:onProperty <https://www.commoncoreontologies.org/ont00000428> ;
+                                                                                                                                 owl:allValuesFrom [ a owl:Restriction ;
+                                                                                                                                                owl:onProperty <https://www.commoncoreontologies.org/ont00000430> ;
+                                                                                                                                                owl:hasValue <https://www.commoncoreontologies.org/ont00000432> ] ] ] ] ] ] .

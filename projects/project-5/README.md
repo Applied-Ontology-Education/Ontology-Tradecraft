@@ -44,7 +44,7 @@ Each student will:
      - `filter_candidates_hybrid.py` → `generated/accepted_el.ttl`
      - Merge + reason → `src/module_augmented.ttl`
     The script should print a concise report summarizing: mean_cos, chosen τ, number of accepted axioms, LLM contribution rate, and consistency status.
-  9. Submit the repository with all outputs so the main course repository. 
+  9. Submit the repository with all outputs to the main course repository. 
 
 ## Grading Criteria
 
