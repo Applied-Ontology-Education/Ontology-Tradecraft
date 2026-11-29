@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Enrich CCO definitions with Google Gemini into src/data/definitions_enriched.csv."""
+"""Enrich CCO definitions with a local Ollama model into src/data/definitions_enriched.csv."""
 import csv
-import os
 from pathlib import Path
-from dotenv import load_dotenv
-from google import genai
-
-load_dotenv()
+import ollama
 
 ROOT = Path(__file__).resolve().parent.parent
 IN  = ROOT / "data" / "definitions.csv"
 OUT = ROOT / "data" / "definitions_enriched.csv"
+MODEL = "llama3.2"
 
-PROMPT = """Rewrite this ontology definition standardized in a canonical form (e.g., “X is a Y that Zs”) and that ambiguity is removed, abbreviations expanded, and terminology aligned to Common Core Ontology style."""
+PROMPT = """Enrich and rewrite this ontology definition in canonical form (e.g., "X is a Y that Zs"). Remove ambiguity, expand abbreviations, align terminology to Common Core Ontology style.
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+Return ONLY the rewritten definition as a full and single sentence. Do not add unnecessary flourishes. Do not explain reasoning."""
 
 with IN.open() as fin, OUT.open("w", newline="", encoding="utf-8") as fout:
     reader = csv.DictReader(fin)
@@ -22,11 +19,11 @@ with IN.open() as fin, OUT.open("w", newline="", encoding="utf-8") as fout:
     writer.writerow(["IRI", "label", "definition"])
     n = 0
     for row in reader:
-        resp = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=f"{PROMPT}\n\nDefinition: {row['definition']}",
+        resp = ollama.chat(
+            model=MODEL,
+            messages=[{"role": "user", "content": f"{PROMPT}\n\nDefinition: {row['definition']}"}],
         )
-        enriched = resp.text.strip()
+        enriched = resp["message"]["content"].strip()
         writer.writerow([row["IRI"], row["label"], enriched])
         n += 1
         print(f"[{n}] {row['label']}", flush=True)
