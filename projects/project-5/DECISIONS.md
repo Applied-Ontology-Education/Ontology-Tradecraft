@@ -1,30 +1,54 @@
-# Project 5: Decisions, Findings and How to Finish the Run
+# Project 5: Decisions, Findings and How to Reproduce
 
-## Status (2026-09-25)
+## Status (2026-11-29, Claude run on AgentOntology)
 
 | Grading criterion (README) | Status |
 |---|---|
-| Whole workflow runs from one command | ✅ `python scripts/run_all.py`, about 20 s after the first install |
-| Ontology consistent after merging | ✅ ELK via ROBOT: consistent |
-| "At least several" new axioms added automatically | ⏳ needs the LLM run: set `ANTHROPIC_API_KEY`, then rerun |
-| `mean_cos ≥ 0.70` | ❌ **0.423** on held-out pairs (random pairs: 0.009). See the finding below |
+| Whole workflow runs from one command | ✅ `python scripts/run_all.py --module AgentOntology`, no manual edits |
+| Ontology consistent after merging | ✅ ELK via ROBOT: consistent, no unsatisfiable classes |
+| "At least several" new axioms added automatically | ⚠️ **1** added (2 candidates). See "Why so few new axioms" below |
+| `mean_cos ≥ 0.70` | ❌ **0.423** on held-out pairs (training fit 0.804, random pairs 0.009). See the finding below |
 
-The pipeline is complete. Without API credentials it runs in a labelled **offline** mode. Deterministic
-rules stand in for the LLM, and they only rediscover asserted parents (52 of 52 proposals were already
-entailed), so no new axioms are added. That is correct: new axioms are the LLM's job.
+Run summary (`reports/run_summary.json`): mean_cos 0.423 · τ 0.60 · candidates 2 · accepted 1 ·
+LLM contribution rate 1.0 · `llm_mode: claude` · consistent.
 
-## Finish the run
+### Funnel
 
-1. Pick the module with your classmates (each student takes a different one):
-   `python scripts/run_all.py --module AgentOntology` (or another name; the benchmark below helps).
-2. Set your key in your own terminal (PowerShell: `$env:ANTHROPIC_API_KEY = "..."`). The scripts
-   never store it.
-3. `python scripts/run_all.py`. The summary shows `llm_mode: claude`, the number of accepted axioms, the
-   LLM contribution rate, and the consistency status.
+| Step | Count |
+|---|---:|
+| Definitions extracted and normalised | 103 |
+| SubClassOf proposals from the LLM | 98 |
+| Dropped: already asserted or entailed | 96 |
+| New EL candidates | 2 |
+| Accepted by the hybrid filter and merged | 1 |
 
-The LLM steps use `claude-opus-5-5` (effort `high`) with JSON-schema structured outputs, in batches of 20–30 classes per
-request (about 15 requests for a 100-class module), with server-side refusal fallbacks (`fallbacks:
-"default"`). Override the model with `P5_MODEL`.
+### The two candidates
+
+| Candidate | cosine | LLM | hybrid | Decision |
+|---|---:|---:|---:|---|
+| International Community ⊑ Group of Organizations | 0.51 | 0.95 | 0.64 | **Accepted.** Defined as a "Group of Geopolitical Organizations"; every Geopolitical Organization is an Organization, so this is a second parent the asserted tree leaves implicit. Cosine alone was below τ, so the LLM tipped it (hence contribution rate 1.0). |
+| Material Territory of a Government Domain ⊑ BFO Object Aggregate | −0.12 | 0.97 | 0.21 | **Rejected.** The definition says it verbatim, so the axiom is correct. The BFO class barely occurs in the module's training axioms, so the embedding cannot place it: the cosine weight overrules a correct axiom. Kept rejected because the filter is applied as specified, not tuned per case. |
+
+### Why so few new axioms
+
+The generator proposes atomic named subsumptions (always OWL 2 EL). CCO's asserted hierarchy already
+encodes each definition's genus ("X is a Y that…"), so 96 of 98 proposals were already entailed. What a
+definition adds beyond the asserted tree is mostly the *differentia* ("…that has member some Person"),
+which in EL is an existential restriction `C ⊑ ∃R.D`. Extending the generator to such restrictions over
+the module's 41 object properties, scored with ELEmbeddings' own GCI2 loss, is the natural next step.
+It was not done for this submission.
+
+## Reproduce
+
+1. Module: AgentOntology (`--module` selects another).
+2. Set the key in your own terminal (PowerShell: `$env:ANTHROPIC_API_KEY = "..."`). The scripts never
+   store it. Without a key the pipeline runs in a labelled offline mode (`llm_mode: offline`).
+3. `python scripts/run_all.py --module AgentOntology`.
+
+The LLM steps use `claude-opus-5-5` (effort `high`) with JSON-schema structured outputs, in batches of
+20–30 classes per request (about 15 requests for a 100-class module), with server-side refusal
+fallbacks (`fallbacks: "default"`). Override the model with `P5_MODEL`. LLM output is not deterministic,
+so a rerun can give a different candidate set; the committed outputs are from the run above.
 
 ## Finding: the held-out cosine target cannot be met honestly on CCO modules
 
