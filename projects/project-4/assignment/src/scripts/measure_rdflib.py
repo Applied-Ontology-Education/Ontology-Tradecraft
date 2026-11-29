@@ -36,6 +36,13 @@ UNITS = {
     "V":   (CCO.ont00001450, 1),      # Volt
 }
 
+# ---------- Quality lookup: sdc_kind -> specific CCO quality class ----------
+KINDS = {
+    "temperature": CCO.ont00000441,   # Temperature (a BFO quality)
+    "pressure":    CCO.ont00000380,   # Pressure (a BFO quality)
+    # voltage: no CCO quality class, so it stays a generic SDC
+}
+
 def main():
     df = pd.read_csv(IN_CSV)
     g = Graph()
@@ -56,12 +63,14 @@ def main():
 
         g.add((art, RDF.type, ARTIFACT))      
         g.add((sdc, RDF.type, SDC))
+        if row["sdc_kind"] in KINDS:
+            g.add((sdc, RDF.type, KINDS[row["sdc_kind"]]))
         g.add((mice, RDF.type, MICE))
         g.add((unit_iri, RDF.type, MU)) 
         
         g.add((art, BEARER_OF, sdc))
-        g.add((mice,  IS_MEASURE_OF, sdc))
-        g.add((mice,  USES_MU, unit_iri))
+        g.add((mice, IS_MEASURE_OF, sdc))
+        g.add((mice, USES_MU, unit_iri))
         g.add((mice, HAS_DECIMAL, Literal(value, datatype=XSD.decimal)))
 
     g.serialize(OUT_TTL, format="turtle")
