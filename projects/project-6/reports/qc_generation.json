@@ -1,35 +1,37 @@
 {
   "generated": {
-    "shacl": 8,
+    "shacl": 12,
+    "shacl_files": 8,
     "sparql": 9
   },
   "kept": {
-    "shacl": 7,
+    "shacl": 12,
     "sparql": 9
   },
   "faults_caught": 9,
   "faults_total": 10,
   "coverage": {
     "missing_station_name": [
-      "RailStationShape"
+      "RailStationShape/RailStationShape"
     ],
     "departure_before_arrival": [
       "arrival_after_departure",
       "time_datetime_mismatch"
     ],
     "coordinate_out_of_range": [
-      "StationCoordinateShape",
+      "StationCoordinateShape/CoordinateCarrierShape",
+      "StationCoordinateShape/StationCoordinateRecordShape",
       "coordinate_range"
     ],
     "duplicate_stop_sequence": [
       "duplicate_stop_sequence"
     ],
     "dangling_station_reference": [
-      "ScheduledStopShape",
+      "ScheduledStopShape/ScheduledStopShape",
       "stop_station_missing"
     ],
     "malformed_time_text": [
-      "TimeOfDayShape",
+      "TimeOfDayShape/TimeOfDayShape",
       "time_text_format"
     ],
     "non_monotonic_times": [
@@ -38,16 +40,17 @@
     ],
     "invalid_agency_timezone": [],
     "trip_without_stops": [
-      "ScheduledStopShape"
+      "ScheduledStopShape/ScheduledStopShape"
     ],
     "wrong_datatype": [
-      "ScheduledStopShape"
+      "ScheduledStopShape/ScheduledStopShape"
     ]
   },
   "artifacts": [
     {
       "kind": "shacl",
-      "name": "RailStationShape",
+      "name": "RailStationShape/RailStationShape",
+      "file": "RailStationShape",
       "description": "A RailStation is located in exactly one Geospatial Location, has exactly one Designative Name and one Arbitrary Identifier, at most one Code Identifier, and any wheelchair boarding code is an integer 0-2.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -59,7 +62,19 @@
     },
     {
       "kind": "shacl",
-      "name": "StationCoordinateShape",
+      "name": "RailStationShape/WheelchairBoardingRecordShape",
+      "file": "RailStationShape",
+      "description": "A RailStation is located in exactly one Geospatial Location, has exactly one Designative Name and one Arbitrary Identifier, at most one Code Identifier, and any wheelchair boarding code is an integer 0-2.",
+      "clean_findings": 0,
+      "known_issue_findings": 0,
+      "false_positives": [],
+      "catches": [],
+      "status": "kept"
+    },
+    {
+      "kind": "shacl",
+      "name": "StationCoordinateShape/CoordinateCarrierShape",
+      "file": "StationCoordinateShape",
       "description": "A StationCoordinateRecord is about exactly one Geospatial Location and is carried by exactly one GTFSRecord with a single in-range decimal latitude and longitude.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -71,7 +86,21 @@
     },
     {
       "kind": "shacl",
-      "name": "IdentifierShape",
+      "name": "StationCoordinateShape/StationCoordinateRecordShape",
+      "file": "StationCoordinateShape",
+      "description": "A StationCoordinateRecord is about exactly one Geospatial Location and is carried by exactly one GTFSRecord with a single in-range decimal latitude and longitude.",
+      "clean_findings": 0,
+      "known_issue_findings": 0,
+      "false_positives": [],
+      "catches": [
+        "coordinate_out_of_range"
+      ],
+      "status": "kept"
+    },
+    {
+      "kind": "shacl",
+      "name": "IdentifierShape/IdentifierShape",
+      "file": "IdentifierShape",
       "description": "Designative Names, Code Identifiers and Arbitrary Identifiers each designate exactly one entity and are carried by exactly one GTFSRecord with a single non-empty string text value.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -81,24 +110,41 @@
     },
     {
       "kind": "shacl",
-      "name": "AgencyTimeZoneShape",
+      "name": "AgencyTimeZoneShape/OrganizationShape",
+      "file": "AgencyTimeZoneShape",
       "description": "An Organization is designated by a Designative Name; a GTFSRecord uses exactly one Time Zone Identifier, which is carried by a record with a single IANA-style text value.",
-      "clean_findings": 55,
-      "known_issue_findings": 1,
-      "false_positives": [
-        "https://www.commoncoreontologies.org/ont00001392",
-        "https://www.commoncoreontologies.org/ont00001395",
-        "https://www.commoncoreontologies.org/ont00001403",
-        "https://www.commoncoreontologies.org/ont00001405",
-        "https://www.commoncoreontologies.org/ont00001406"
-      ],
+      "clean_findings": 0,
+      "known_issue_findings": 0,
+      "false_positives": [],
       "catches": [],
-      "status": "rejected",
-      "reason": "flags 54 clean-data nodes (false positives)"
+      "status": "kept"
     },
     {
       "kind": "shacl",
-      "name": "RouteShape",
+      "name": "AgencyTimeZoneShape/TimeZoneIdentifierShape",
+      "file": "AgencyTimeZoneShape",
+      "description": "An Organization is designated by a Designative Name; a GTFSRecord uses exactly one Time Zone Identifier, which is carried by a record with a single IANA-style text value.",
+      "clean_findings": 1,
+      "known_issue_findings": 1,
+      "false_positives": [],
+      "catches": [],
+      "status": "kept"
+    },
+    {
+      "kind": "shacl",
+      "name": "AgencyTimeZoneShape/TimeZoneUseShape",
+      "file": "AgencyTimeZoneShape",
+      "description": "An Organization is designated by a Designative Name; a GTFSRecord uses exactly one Time Zone Identifier, which is carried by a record with a single IANA-style text value.",
+      "clean_findings": 0,
+      "known_issue_findings": 0,
+      "false_positives": [],
+      "catches": [],
+      "status": "kept"
+    },
+    {
+      "kind": "shacl",
+      "name": "RouteShape/RouteShape",
+      "file": "RouteShape",
       "description": "A TransitRouteSpecification is carried by a GTFSRecord with one integer routeTypeCode and is designated by exactly one Designative Name.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -108,7 +154,8 @@
     },
     {
       "kind": "shacl",
-      "name": "TripShape",
+      "name": "TripShape/TripShape",
+      "file": "TripShape",
       "description": "A TrainTripSpecification is part of exactly one TransitRouteSpecification, has one Code Identifier and one Arbitrary Identifier, and is carried by a GTFSRecord with valid directionCode, isPeakService and headsignText.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -118,7 +165,8 @@
     },
     {
       "kind": "shacl",
-      "name": "ScheduledStopShape",
+      "name": "ScheduledStopShape/ScheduledStopShape",
+      "file": "ScheduledStopShape",
       "description": "A ScheduledStopSpecification is part of exactly one trip, about exactly one RailStation, carried by a record with a non-negative integer stopSequence, and has exactly one arrival and one departure Time of Day Identifier as parts.",
       "clean_findings": 0,
       "known_issue_findings": 0,
@@ -132,7 +180,8 @@
     },
     {
       "kind": "shacl",
-      "name": "TimeOfDayShape",
+      "name": "TimeOfDayShape/TimeOfDayShape",
+      "file": "TimeOfDayShape",
       "description": "A Time of Day Identifier is labelled arrival/departure time, is part of exactly one stop, and is carried by exactly one GTFSRecord with a raw GTFS time string (may exceed 24h) and a New York offset xsd:dateTime.",
       "clean_findings": 0,
       "known_issue_findings": 0,

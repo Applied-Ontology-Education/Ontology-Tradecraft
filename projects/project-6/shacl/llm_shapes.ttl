@@ -26,6 +26,14 @@
         cco:ont00000077,
         cco:ont00000923 .
 
+<https://stucker7-buffalo-edu.github.io/ontology-tradecraft/p6/shapes/OrganizationShape> a sh:NodeShape ;
+    sh:property [ sh:message "Organization must be designated by exactly one Designative Name." ;
+            sh:path [ sh:inversePath cco:ont00001916 ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class cco:ont00000003 ] ] ;
+    sh:targetClass cco:ont00001180 .
+
 <https://stucker7-buffalo-edu.github.io/ontology-tradecraft/p6/shapes/RailStationShape> a sh:NodeShape ;
     sh:property [ sh:class cco:ont00000487 ;
             sh:maxCount 1 ;
@@ -148,6 +156,29 @@
                             sh:path cco:ont00001767 ;
                             sh:pattern "(-05:00|-04:00)$" ] ] ] ;
     sh:targetClass cco:ont00000827 .
+
+<https://stucker7-buffalo-edu.github.io/ontology-tradecraft/p6/shapes/TimeZoneIdentifierShape> a sh:NodeShape ;
+    sh:property [ sh:message "Time Zone Identifier must be carried by exactly one GTFSRecord with a zone-name text value (e.g. America/New_York)." ;
+            sh:path [ sh:inversePath obo:BFO_0000101 ] ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class p6:GTFSRecord ;
+                    sh:property [ sh:datatype xsd:string ;
+                            sh:maxCount 1 ;
+                            sh:minCount 1 ;
+                            sh:path cco:ont00001765 ;
+                            sh:pattern "^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$" ] ] ] ;
+    sh:targetClass cco:ont00000829 .
+
+<https://stucker7-buffalo-edu.github.io/ontology-tradecraft/p6/shapes/TimeZoneUseShape> a sh:NodeShape ;
+    sh:class p6:GTFSRecord ;
+    sh:property [ sh:class cco:ont00000829 ;
+            sh:maxCount 1 ;
+            sh:message "A GTFSRecord must use exactly one Time Zone Identifier." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path cco:ont00001908 ] ;
+    sh:targetSubjectsOf cco:ont00001908 .
 
 <https://stucker7-buffalo-edu.github.io/ontology-tradecraft/p6/shapes/TripShape> a sh:NodeShape ;
     sh:property [ sh:class p6:TransitRouteSpecification ;

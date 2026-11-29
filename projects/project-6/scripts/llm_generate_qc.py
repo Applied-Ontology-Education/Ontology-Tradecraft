@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import RDF, SH, XSD
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import RDF, RDFS, SH, XSD
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import BASE_EXT, CCO, INSTANCES, OBO, P6, REPORTS, SHACL_DIR, SLIM, SPARQL_DIR, ask_text, load_spec, save_cache, write_json  # noqa: E402
@@ -217,35 +217,54 @@ def main():
     out = {"shapes": shapes["shapes"], "queries": queries["queries"]}
     save_cache()
 
-    data = clean + onto                         # class hierarchy available to sh:targetClass
+    # Checks are tested on OUR data only: instances + the class hierarchy (for sh:class / sh:targetClass).
+    # CCO's own named individuals are not GTFS data, so they must not count as false alarms.
+    hier = Graph()
+    for a, b in onto.subject_objects(RDFS.subClassOf):
+        if isinstance(b, URIRef):
+            hier.add((a, RDFS.subClassOf, b))
+    data = clean + hier
     mutated = {}
     for name, fn in FAULTS.items():
-        g = copy.deepcopy(clean); fn(g); mutated[name] = g + onto
+        g = copy.deepcopy(clean); fn(g); mutated[name] = g + hier
 
     results, kept_shapes, kept_queries = [], Graph(), []
-    # ---- SHACL: parse each doc; validate all parsed docs together per graph, attribute by sh:sourceShape
-    docs = []
-    for i, s in enumerate(out.get("shapes", []), 1):
-        rec = {"kind": "shacl", "name": s.get("name", f"shape{i}"), "description": s.get("description", "")}
+    # ---- SHACL: each top-level shape is judged on its own (one bad rule must not sink a good one in the same file)
+    units = []                                   # (record, subgraph, ids of every shape node it owns)
+    for i, s_ in enumerate(out.get("shapes", []), 1):
+        doc = s_.get("name", f"shape{i}")
         try:
-            sg = Graph().parse(data=s["turtle"], format="turtle")
-            ids = {str(x) for x in sg.subjects(RDF.type, SH.NodeShape)} | {str(x) for x in sg.subjects(RDF.type, SH.PropertyShape)}
-            ids |= {str(x) for x in sg.objects(None, SH.property)}
-            if not ids:
-                raise ValueError("no sh:NodeShape / sh:PropertyShape")
-            docs.append((rec, sg, ids))
+            sg = Graph().parse(data=s_["turtle"], format="turtle")
         except Exception as e:
-            rec.update(status="rejected", reason=f"parse error: {str(e)[:160]}"); results.append(rec)
-    if docs:
+            results.append({"kind": "shacl", "name": doc, "file": doc, "description": s_.get("description", ""),
+                            "status": "rejected", "reason": f"parse error: {str(e)[:160]}"}); continue
+        tops = sorted(set(sg.subjects(RDF.type, SH.NodeShape)) | {x for x in sg.subjects(RDF.type, SH.PropertyShape)
+                      if any(sg.triples((x, t, None)) for t in (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf))})
+        if not tops:
+            results.append({"kind": "shacl", "name": doc, "file": doc, "description": s_.get("description", ""),
+                            "status": "rejected", "reason": "no sh:NodeShape"}); continue
+        for top in tops:
+            sub, ids, todo = Graph(), {str(top)}, [top]
+            while todo:                          # the shape plus every blank node it uses
+                n = todo.pop()
+                for t in sg.triples((n, None, None)):
+                    sub.add(t)
+                    if isinstance(t[2], BNode) and str(t[2]) not in ids:
+                        ids.add(str(t[2])); todo.append(t[2])
+            for pfx, ns in sg.namespaces():
+                sub.bind(pfx, ns)
+            local = str(top).rsplit("/", 1)[-1].rsplit("#", 1)[-1] if isinstance(top, URIRef) else "shape"
+            units.append(({"kind": "shacl", "name": f"{doc}/{local}", "file": doc, "description": s_.get("description", "")}, sub, ids))
+    if units:
         allsg = Graph()
-        for _, sg, _ in docs:
+        for _, sg, _ in units:
             allsg += sg
         try:
             base = shacl_foci(data, allsg)
             per_fault = {n: shacl_foci(g, allsg) for n, g in mutated.items()}
-        except Exception:                        # one bad doc can break joint validation: fall back to per-doc
+        except Exception:                        # a broken shape can stop joint validation: fall back to one at a time
             base, per_fault = None, None
-        for rec, sg, ids in docs:
+        for rec, sg, ids in units:
             try:
                 bm = base if base is not None else shacl_foci(data, sg)
                 b = set().union(set(), *[v for k, v in bm.items() if k in ids])
@@ -297,7 +316,8 @@ def main():
         (SPARQL_DIR / f"qc_{i:02d}_{slug}.rq").write_text(f"# {q['description']}\n# severity: {q['severity']}\n{PREFIXES}\n{q['sparql']}\n")
     kept = [r for r in results if r["status"] == "kept"]
     coverage = {n: sorted(r["name"] for r in kept if n in r.get("catches", [])) for n in FAULTS}
-    summary = {"generated": {"shacl": len(out.get("shapes", [])), "sparql": len(out.get("queries", []))},
+    summary = {"generated": {"shacl": sum(r["kind"] == "shacl" for r in results), "shacl_files": len(out.get("shapes", [])),
+                             "sparql": len(out.get("queries", []))},
                "kept": {"shacl": sum(r["kind"] == "shacl" for r in kept), "sparql": len(kept_queries)},
                "faults_caught": sum(bool(v) for v in coverage.values()), "faults_total": len(FAULTS),
                "coverage": coverage, "artifacts": results}

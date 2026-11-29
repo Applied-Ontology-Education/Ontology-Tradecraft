@@ -38,8 +38,15 @@ def main():
            "elk": reason("ELK", merged), "hermit": reason("HermiT", merged)}
     merged.unlink(missing_ok=True)
 
+    # SHACL and SPARQL judge OUR data (instances + class hierarchy), as in the QC harness; reasoners use everything.
+    from rdflib import URIRef
+    from rdflib.namespace import RDFS
+    qc_data = Graph() + data
+    for a, b in onto.subject_objects(RDFS.subClassOf):
+        if isinstance(b, URIRef):
+            qc_data.add((a, RDFS.subClassOf, b))
     shapes = Graph().parse(SHACL_DIR / "llm_shapes.ttl")
-    conforms, rg, _ = validate(full, shacl_graph=shapes, inference="none", allow_warnings=True)
+    conforms, rg, _ = validate(qc_data, shacl_graph=shapes, inference="none", allow_warnings=True)
     sh = []
     for r in rg.subjects(RDF.type, SH.ValidationResult):
         f = str(rg.value(r, SH.focusNode))
@@ -49,7 +56,7 @@ def main():
                     "unexpected": sum(not x["known_issue"] for x in sh), "results": sh[:50]}
 
     import pyoxigraph as ox
-    st = ox.Store(); st.load(full.serialize(format="nt", encoding="utf-8"), format=ox.RdfFormat.N_TRIPLES)
+    st = ox.Store(); st.load(qc_data.serialize(format="nt", encoding="utf-8"), format=ox.RdfFormat.N_TRIPLES)
     qs = []
     for q in sorted(SPARQL_DIR.glob("*.rq")):                 # qc_* = LLM-generated (kept), human_* = human-authored
         rows = [(getattr(r["focus"], "value", str(r["focus"])), getattr(r["message"], "value", "") if r["message"] is not None else "")
