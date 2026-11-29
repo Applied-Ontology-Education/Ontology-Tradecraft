@@ -460,7 +460,7 @@ cco:ont00001062 a owl:Class ;
     dcterms:bibliographicCitation "The International Community. 5 Apr. 2023, https://dictionary.cambridge.org/us/dictionary/english/international-community." ;
     dcterms:created "2022-12-30T21:32:27-05:00"^^xsd:dateTime ;
     dcterms:creator "https://cubrc.org"^^xsd:anyURI ;
-    rdfs:subClassOf cco:ont00000300 ;
+    rdfs:subClassOf cco:ont00001239 ;
     skos:definition "A maximal Group of Geopolitical Organizations engaged in geopolitics with one another."@en ;
     skos:prefLabel "International Community"@en ;
     skos:scopeNote "Instances are context-dependent collectives of international actors, such as states, organizations, institutions, or peoples."@en ;
@@ -525,18 +525,6 @@ cco:ont00001224 a owl:Class ;
     skos:altLabel "Duty"@en,
         "Obligation"@en ;
     skos:definition "A Process Regulation that requires some Process."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
-
-cco:ont00001239 a owl:Class ;
-    rdfs:label "Group of Organizations"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty obo:BFO_0000178 ;
-            owl:someValuesFrom cco:ont00001180 ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom cco:ont00001180 ;
-            owl:onProperty obo:BFO_0000178 ],
-        cco:ont00000300 ;
-    skos:definition "A Group of Agents that has only Organizations as member parts."@en ;
     cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
 
 cco:ont00001276 a owl:Class ;
@@ -869,6 +857,18 @@ cco:ont00000987 a owl:Class ;
     cco:ont00001754 "http://en.wikitionary.org/wiki/citizen" ;
     cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
 
+cco:ont00001239 a owl:Class ;
+    rdfs:label "Group of Organizations"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000178 ;
+            owl:someValuesFrom cco:ont00001180 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cco:ont00001180 ;
+            owl:onProperty obo:BFO_0000178 ],
+        cco:ont00000300 ;
+    skos:definition "A Group of Agents that has only Organizations as member parts."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
 cco:ont00001800 a owl:ObjectProperty ;
     rdfs:label "prohibits"@en ;
     rdfs:domain cco:ont00001324 ;
@@ -1178,6 +1178,18 @@ cco:ont00001977 a owl:ObjectProperty ;
 obo:BFO_0000040 a owl:Class ;
     rdfs:subClassOf owl:Thing .
 
+cco:ont00000300 a owl:Class ;
+    rdfs:label "Group of Agents"@en ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty obo:BFO_0000115 ;
+                        owl:someValuesFrom cco:ont00001017 ] [ a owl:Restriction ;
+                        owl:allValuesFrom cco:ont00001017 ;
+                        owl:onProperty obo:BFO_0000115 ] ) ],
+        obo:BFO_0000027 ;
+    skos:definition "An Object Aggregate that has only Agents as member parts."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
 cco:ont00000402 a owl:Class ;
     rdfs:subClassOf owl:Thing .
 
@@ -1209,18 +1221,6 @@ cco:ont00001335 a owl:Class ;
 obo:BFO_0000056 a owl:ObjectProperty .
 
 obo:BFO_0000057 a owl:ObjectProperty .
-
-cco:ont00000300 a owl:Class ;
-    rdfs:label "Group of Agents"@en ;
-    rdfs:subClassOf [ a owl:Class ;
-            owl:intersectionOf ( [ a owl:Restriction ;
-                        owl:onProperty obo:BFO_0000115 ;
-                        owl:someValuesFrom cco:ont00001017 ] [ a owl:Restriction ;
-                        owl:allValuesFrom cco:ont00001017 ;
-                        owl:onProperty obo:BFO_0000115 ] ) ],
-        obo:BFO_0000027 ;
-    skos:definition "An Object Aggregate that has only Agents as member parts."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
 
 obo:BFO_0000178 a owl:ObjectProperty .
 
