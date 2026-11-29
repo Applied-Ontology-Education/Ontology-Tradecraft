@@ -1,0 +1,143 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix bfo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix ex:   <http://example.org/shapes/> .
+
+#################################################################
+# 1) Artifact bears at least one SDC (cardinality); 
+#################################################################
+ex:ArtifactHasSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000995 ;
+  sh:property [
+    sh:path bfo:BFO_0000196 ;
+    sh:minCount 1 ;
+    sh:class bfo:BFO_0000020 ;
+    sh:message "Every Artifact must bear at least one SDC (Specifically Dependent Continuant)." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 2) SDC is measured by at least one MICE (coverage via inverse) 
+#################################################################
+ex:SDCMeasuredByMICE
+  a sh:NodeShape ;
+  sh:targetClass bfo:BFO_0000020 ;
+  sh:property [
+    sh:path [ sh:inversePath cco:ont00001966 ] ;
+    sh:minCount 1 ;
+    sh:class cco:ont00001163 ;
+    sh:message "Every SDC (Specifically Dependent Continuant) must be measured by at least one MICE (Measurement Information Content Entity) ." ;
+    sh:severity sh:Violation
+  ].
+#################################################################
+# 3) MICE measures exactly one SDC (functional)
+#################################################################
+ex:MICEMeasuresSDC
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path  cco:ont00001966 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class bfo:BFO_0000020 ;
+    sh:message "Every MICE (Measurement Information Content Entity) must measure exactly one SDC (Specifically Dependent Continuant) ." ;
+    sh:severity sh:Violation
+  ].
+#################################################################
+# 4) MICE must have one unit and one numeric value (completeness)
+#################################################################
+ex:MICEUnitValue
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path cco:ont00001863 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "Every MICE (Measurement Information Content Entity) must use exactly one measurement unit." ;
+    sh:severity sh:Violation
+  ] ;
+  sh:property [
+    sh:path cco:ont00001769 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "Every MICE (Measurement Information Content Entity) must have exactly one decimal value." ;
+    sh:severity sh:Violation
+  ] .
+#################################################################
+# 5) No empty values in literals
+#################################################################
+ex:MICEEmptyLiteralValue
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path cco:ont00001769 ;
+    sh:minLength 1 ;
+    sh:message "No literal value may be empty for MICE (Measurement Information Content Entity)." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 6) Unit must match SDC being measured
+#################################################################
+ex:TemperatureUnitShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000441 ;                       
+  sh:property [
+    sh:path ( [ sh:inversePath cco:ont00001966 ] cco:ont00001863 ) ;   
+    sh:in ( cco:ont00001724 cco:ont00001606 ) ;         
+    sh:message "A Temperature may only be measured in degrees Fahrenheit or Celsius." ;
+    sh:severity sh:Violation
+  ] .
+
+ex:PressureUnitShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000380 ;
+  sh:property [
+    sh:path ( [ sh:inversePath cco:ont00001966 ] cco:ont00001863 ) ;
+    sh:in ( cco:ont00001694 cco:ont00001559  ) ;
+    sh:message "A Pressure may only be measured in psi (Pounds Per Square Inch) or Pascal." ;
+    sh:severity sh:Violation
+  ] .
+#################################################################
+# 7) No duplicate MICE
+#################################################################
+ex:NoDuplicateMICEShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:sparql [
+    sh:message "Duplicate MICE: another MICE measures the same SDC with the same unit and value." ;
+    sh:severity sh:Violation ;
+    sh:select """
+      SELECT $this WHERE {
+        $this  <https://www.commoncoreontologies.org/ont00001966> ?sdc ;
+               <https://www.commoncoreontologies.org/ont00001863> ?unit ;
+               <https://www.commoncoreontologies.org/ont00001769> ?value .
+        ?other <https://www.commoncoreontologies.org/ont00001966> ?sdc ;
+               <https://www.commoncoreontologies.org/ont00001863> ?unit ;
+               <https://www.commoncoreontologies.org/ont00001769> ?value .
+        FILTER( ?other != $this )
+      }
+    """ ;
+  ] .
+#################################################################
+# 8) No dangling/mistyped nodes 
+ex:PointsToSDCShape
+  a sh:NodeShape ;
+  sh:targetObjectsOf bfo:BFO_0000196 , cco:ont00001966 ;   
+  sh:class bfo:BFO_0000020 ;                               
+  sh:message "Anything borne by an artifact or measured by a MICE must be typed as an SDC." ;
+  sh:severity sh:Violation .
+
+ex:PointsToUnitShape
+  a sh:NodeShape ;
+  sh:targetObjectsOf cco:ont00001863 ;                    
+  sh:class cco:ont00000120 ;                              
+  sh:message "Anything used as a measurement unit must be typed as a Measurement Unit." ;
+  sh:severity sh:Violation .
+#################################################################
+

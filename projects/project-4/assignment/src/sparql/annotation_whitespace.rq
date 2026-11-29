@@ -4,3 +4,9 @@
 #    No annotation value may have leading or trailing whitespace.    
 # Severity:
 #    Error 
+
+SELECT ?thing ?prop ?value
+WHERE {
+    ?thing ?prop ?value .
+    FILTER( isLiteral(?value) && REGEX(STR(?value), "^\\s|\\s$") )
+}
