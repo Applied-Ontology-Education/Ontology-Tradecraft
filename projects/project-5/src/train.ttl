@@ -18,13 +18,19 @@ cco:ont00000029 a owl:Class ;
 
 cco:ont00000080 a owl:Class ;
     rdfs:label "Standard Time of Day Identifier"@en ;
-    rdfs:subClassOf cco:ont00000827 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000203 ],
+        cco:ont00000827 ;
     skos:definition "A Time of Day Identifier that designates an approximate Temporal Instant that is part of some Day and is specified using the Hours, Minutes, and Seconds of the Day that preceded the Temporal Instant."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000087 a owl:Class ;
     rdfs:label "Ordinal Date Identifier"@en ;
-    rdfs:subClassOf cco:ont00000894 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000800 ],
+        cco:ont00000894 ;
     skos:altLabel "Ordinal Date"@en ;
     skos:definition "A Decimal Date Identifier that designates some Day by using a number to indicate the sequential ordering of the Day since the beginning of the Year."@en ;
     skos:scopeNote "An Ordinal Date Identifier may or may not also contain a number indicating a specific Year. If both numbers are included, the ISO 8601 ordinal date format stipulates that the two numbers be formatted as YYYY-DDD or YYYYDDD where [YYYY] indicates a year and [DDD] is the day of that year, from 001 through 365 (or 366 in leap years)."@en ;
@@ -72,6 +78,9 @@ cco:ont00000203 a owl:Class ;
 cco:ont00000314 a owl:Class ;
     rdfs:label "Information Quality Entity"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000059 ;
+            owl:someValuesFrom cco:ont00000958 ],
+        [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000197 ;
             owl:someValuesFrom cco:ont00000253 ],
         obo:BFO_0000019 ;
@@ -92,7 +101,10 @@ cco:ont00000369 a owl:Class ;
 
 cco:ont00000390 a owl:Class ;
     rdfs:label "Spatial Region Identifier"@en ;
-    rdfs:subClassOf cco:ont00000686 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000006 ],
+        cco:ont00000686 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000686 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -140,7 +152,10 @@ cco:ont00000626 a owl:Class ;
 
 cco:ont00000653 a owl:Class ;
     rdfs:label "Algorithm"@en ;
-    rdfs:subClassOf cco:ont00000965 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom obo:BFO_0000015 ],
+        cco:ont00000965 ;
     skos:definition "A Prescriptive Information Content Entity that prescribes some Process and contains a finite sequence of unambiguous instructions in order to achieve some Objective."@en ;
     cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000064"^^xsd:anyURI ;
     cco:ont00001760 cco:InformationEntityOntology .
@@ -253,12 +268,6 @@ cco:ont00000990 a owl:Class ;
     skos:example "Ike, Chief, P-Fox" ;
     cco:ont00001760 cco:InformationEntityOntology .
 
-cco:ont00001041 a owl:Class ;
-    rdfs:label "Sequence Position Ordinality"@en ;
-    rdfs:subClassOf cco:ont00001010 ;
-    skos:definition "An Ordinal Measurement Information Content Entity that is about the position of some entity in some ordered sequence."@en ;
-    cco:ont00001760 cco:InformationEntityOntology .
-
 cco:ont00001146 a owl:Class ;
     rdfs:label "Sidereal Time Reference System"@en ;
     rdfs:subClassOf cco:ont00001328 ;
@@ -311,7 +320,10 @@ cco:ont00001331 a owl:Class ;
 
 cco:ont00001340 a owl:Class ;
     rdfs:label "Calendar Date Identifier"@en ;
-    rdfs:subClassOf cco:ont00000529 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000800 ],
+        cco:ont00000529 ;
     skos:definition "A Date Identifier that designates some Day by using a combination of Day, Week, Month, or Year Identifiers formatted according to an implementation of a Calendar System."@en ;
     skos:example "January 1, 2018; 1 January 2018; 01/01/18; 01Jan18" ;
     cco:ont00001760 cco:InformationEntityOntology .
@@ -1206,7 +1218,10 @@ cco:ont00002045 a owl:Class ;
 
 cco:ont00002070 a owl:Class ;
     rdfs:label "Email Address"@en ;
-    rdfs:subClassOf cco:ont00000003 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000906 ],
+        cco:ont00000003 ;
     skos:altLabel "Email Box Identifier"@en ;
     skos:definition "A Designative Name created in order to identify some Email Box as the destination of an email message for the purpose of Email Messaging."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
@@ -1223,8 +1238,6 @@ cco:ont00000124 a owl:Class ;
     rdfs:label "Solar Time Reference System"@en ;
     skos:definition "A Temporal Reference System that is based on the position of the Sun in the sky."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
-
-cco:ont00000223 a owl:Class .
 
 cco:ont00000406 a owl:Class ;
     rdfs:label "Measurement Unit of Geocoordinate"@en ;
@@ -1246,7 +1259,10 @@ cco:ont00000498 a owl:Class .
 
 cco:ont00000529 a owl:Class ;
     rdfs:label "Date Identifier"@en ;
-    rdfs:subClassOf cco:ont00000073 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000800 ],
+        cco:ont00000073 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000073 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -1257,7 +1273,10 @@ cco:ont00000529 a owl:Class ;
 
 cco:ont00000540 a owl:Class ;
     rdfs:label "Temporal Instant Identifier"@en ;
-    rdfs:subClassOf cco:ont00000399 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000203 ],
+        cco:ont00000399 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000399 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -1268,7 +1287,10 @@ cco:ont00000540 a owl:Class ;
 
 cco:ont00000589 a owl:Class ;
     rdfs:label "Julian Date Fraction"@en ;
-    rdfs:subClassOf cco:ont00000973 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000203 ],
+        cco:ont00000973 ;
     skos:altLabel "Julian Date Time Identifier"@en,
         "Julian Day Fraction"@en ;
     skos:definition "A Decimal Time of Day Identifier that designates an approximate Temporal Instant that is part of some Julian Day."@en ;
@@ -1285,6 +1307,9 @@ cco:ont00000749 a owl:Class ;
 
 cco:ont00000827 a owl:Class ;
     rdfs:label "Time of Day Identifier"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000223 ] ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000540 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -1302,6 +1327,12 @@ cco:ont00000923 a owl:Class ;
 cco:ont00001014 a owl:Class ;
     rdfs:label "Proper Name"@en ;
     skos:definition "A Designative Name that is an official name for a particular entity."@en ;
+    cco:ont00001760 cco:InformationEntityOntology .
+
+cco:ont00001041 a owl:Class ;
+    rdfs:label "Sequence Position Ordinality"@en ;
+    rdfs:subClassOf cco:ont00001010 ;
+    skos:definition "An Ordinal Measurement Information Content Entity that is about the position of some entity in some ordered sequence."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00001101 a owl:Class ;
@@ -1344,16 +1375,6 @@ cco:ont00001868 a owl:ObjectProperty ;
     rdfs:subPropertyOf cco:ont00001966 ;
     owl:inverseOf cco:ont00001914 ;
     skos:definition "x is_a_nominal_measurement_of y iff x is an instance of Nominal Measurement Information Content Entity and y is an instance of Entity, such that x classifies y relative to some set of shared, possibly arbitrary, characteristics."@en ;
-    cco:ont00001760 cco:InformationEntityOntology .
-
-cco:ont00001877 a owl:ObjectProperty ;
-    rdfs:label "is an interval measurement of"@en ;
-    rdfs:domain cco:ont00001364 ;
-    rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf cco:ont00001966 ;
-    owl:inverseOf cco:ont00001964 ;
-    skos:definition "x is_an_interval_measurement_of y iff x is an instance of Interval Measurement Information Content Entity and y is an instance of Entity and y is_measured_by_interval x."@en ;
-    skos:example "a measurement of air temperature on the Celsius scale." ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00001908 a owl:ObjectProperty ;
@@ -1451,14 +1472,20 @@ cco:ont00002004 a owl:Class ;
 
 cco:ont00002007 a owl:Class ;
     rdfs:label "List"@en ;
-    rdfs:subClassOf cco:ont00002001 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000178 ;
+            owl:someValuesFrom cco:ont00001041 ],
+        cco:ont00002001 ;
     skos:definition "A Media Content Entity whose parts are the subject of some Sequence Position Ordinality."@en ;
     cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=List_(abstract_data_type)&oldid=1041588680"^^xsd:anyURI ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000073 a owl:Class ;
     rdfs:label "Temporal Interval Identifier"@en ;
-    rdfs:subClassOf cco:ont00000399 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000202 ],
+        cco:ont00000399 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000399 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -1480,12 +1507,17 @@ cco:ont00000077 a owl:Class ;
 cco:ont00000127 a owl:Class ;
     rdfs:label "Performance Specification"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001942 ;
+            owl:someValuesFrom obo:BFO_0000015 ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001980 ;
             owl:someValuesFrom obo:BFO_0000001 ],
         cco:ont00000965 ;
     skos:definition "A Prescriptive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
     skos:example "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
     cco:ont00001760 cco:InformationEntityOntology .
+
+cco:ont00000223 a owl:Class .
 
 cco:ont00000263 a owl:Class ;
     rdfs:label "Clock Time System"@en ;
@@ -1511,11 +1543,17 @@ cco:ont00000891 a owl:Class ;
 
 cco:ont00000894 a owl:Class ;
     rdfs:label "Decimal Date Identifier"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom cco:ont00000800 ] ;
     skos:definition "A Date Identifier that designates some Day by using a number to indicate the sequential ordering of the Day since a specified Reference Time."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000973 a owl:Class ;
     rdfs:label "Decimal Time of Day Identifier"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000203 ] ;
     skos:altLabel "Fractional Time of Day Identifier"@en ;
     skos:definition "A Time of Day Identifier that designates an approximate Temporal Instant that is part of some Day and is specified using a decimal value for the portion of the Day that preceded the Temporal Instant."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
@@ -1532,6 +1570,16 @@ cco:ont00001069 a owl:Class ;
     skos:example "the content of a court transcript represents a courtroom proceeding",
         "the content of a photograph of the Statue of Liberty represents the Statue of Liberty",
         "the content of a video of a sporting event represents that sporting event" ;
+    cco:ont00001760 cco:InformationEntityOntology .
+
+cco:ont00001877 a owl:ObjectProperty ;
+    rdfs:label "is an interval measurement of"@en ;
+    rdfs:domain cco:ont00001364 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001966 ;
+    owl:inverseOf cco:ont00001964 ;
+    skos:definition "x is_an_interval_measurement_of y iff x is an instance of Interval Measurement Information Content Entity and y is an instance of Entity and y is_measured_by_interval x."@en ;
+    skos:example "a measurement of air temperature on the Celsius scale." ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00001917 a owl:ObjectProperty ;
@@ -1561,14 +1609,6 @@ cco:ont00001980 a owl:ObjectProperty ;
     rdfs:subPropertyOf cco:ont00001808 ;
     owl:propertyChainAxiom ( obo:BFO_0000178 cco:ont00001982 ) ;
     skos:definition "p describes_condition c iff p is an instance of a Performance Specification and c is an instance of Entity and p has part d, and d is an instance of a Descriptive Information Content Entity, and p prescribes an entity s, and d describes c, and c is an entity that is causally relevant to s existing as prescribed by p."@en ;
-    cco:ont00001760 cco:InformationEntityOntology .
-
-cco:ont00001983 a owl:ObjectProperty ;
-    rdfs:label "is a ratio measurement of"@en ;
-    rdfs:domain cco:ont00001022 ;
-    rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf cco:ont00001966 ;
-    skos:definition "x is_a_ratio_measurement_of y iff x is an instance of Ratio Measurement Information Content Entity and y is an instance of Entity and x describes some attribute of y relative to a scale having equal unit values and a zero value that corresponds to the absence of the attribute being measured."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00001997 a owl:ObjectProperty ;
@@ -1642,15 +1682,12 @@ cco:ont00000745 a owl:Class ;
     skos:definition "An Estimate Information Content Entity that consists of a single value for the measured entity."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
-cco:ont00001942 a owl:ObjectProperty ;
-    rdfs:label "prescribes"@en ;
-    rdfs:domain cco:ont00000965 ;
+cco:ont00001983 a owl:ObjectProperty ;
+    rdfs:label "is a ratio measurement of"@en ;
+    rdfs:domain cco:ont00001022 ;
     rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf cco:ont00001808 ;
-    skos:definition "x prescribes y iff x is an instance of Information Content Entity and y is an instance of Entity, such that x serves as a rule or guide for y if y an Occurrent, or x serves as a model for y if y is a Continuant."@en ;
-    skos:example "A blueprint prescribes some artifact or facility by being a model for it.",
-        "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations.",
-        "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
+    rdfs:subPropertyOf cco:ont00001966 ;
+    skos:definition "x is_a_ratio_measurement_of y iff x is an instance of Ratio Measurement Information Content Entity and y is an instance of Entity and x describes some attribute of y relative to a scale having equal unit values and a zero value that corresponds to the absence of the attribute being measured."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00002010 a owl:Class ;
@@ -1667,6 +1704,9 @@ cco:ont00000398 a owl:Class ;
 
 cco:ont00000399 a owl:Class ;
     rdfs:label "Temporal Region Identifier"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom obo:BFO_0000008 ] ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00000686 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001916 ;
@@ -1723,7 +1763,10 @@ cco:ont00000853 a owl:Class ;
 
 cco:ont00001364 a owl:Class ;
     rdfs:label "Interval Measurement Information Content Entity"@en ;
-    rdfs:subClassOf cco:ont00001163 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001877 ;
+            owl:someValuesFrom obo:BFO_0000019 ],
+        cco:ont00001163 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00001163 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001877 ;
@@ -1739,6 +1782,17 @@ cco:ont00001801 a owl:ObjectProperty ;
     rdfs:range cco:ont00000958 ;
     owl:inverseOf cco:ont00001808 ;
     skos:definition "x is subject of y =Def y is about x."@en ;
+    cco:ont00001760 cco:InformationEntityOntology .
+
+cco:ont00001942 a owl:ObjectProperty ;
+    rdfs:label "prescribes"@en ;
+    rdfs:domain cco:ont00000965 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    skos:definition "x prescribes y iff x is an instance of Information Content Entity and y is an instance of Entity, such that x serves as a rule or guide for y if y an Occurrent, or x serves as a model for y if y is a Continuant."@en ;
+    skos:example "A blueprint prescribes some artifact or facility by being a model for it.",
+        "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations.",
+        "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000686 a owl:Class ;
@@ -1775,6 +1829,9 @@ cco:ont00001966 a owl:ObjectProperty ;
 
 cco:ont00001022 a owl:Class ;
     rdfs:label "Ratio Measurement Information Content Entity"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001983 ;
+            owl:someValuesFrom obo:BFO_0000019 ] ;
     owl:disjointWith cco:ont00001364 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( cco:ont00001163 [ a owl:Restriction ;
@@ -1842,7 +1899,10 @@ cco:ont00000469 a owl:Class ;
 
 cco:ont00000958 a owl:Class ;
     rdfs:label "Information Content Entity"@en ;
-    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000084 ;
+            owl:someValuesFrom cco:ont00000253 ],
+        obo:BFO_0000031 ;
     owl:equivalentClass [ a owl:Class ;
             owl:intersectionOf ( obo:BFO_0000031 [ a owl:Restriction ;
                         owl:onProperty cco:ont00001808 ;
@@ -1851,18 +1911,6 @@ cco:ont00000958 a owl:Class ;
     skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ;
     skos:scopeNote "Information Content Entity is here intended to be a class of Entities whose instances are the informational content of Information Bearing Entities. For example, three instances of information bearers -- such as a bar chart, color-coded map, and a written report -- each of which lists the GDP of Countries for the year 2010 are each different carriers of the same information content. It is this content that is generically dependent upon its carrier. This treatment of Informational Content Entity (cf. the Information Artifact Ontology) leads to a principle of subtyping based upon the relationship that ICE's have with the Entity they are about rather than characteristics such as format, language, measurement scale, or media. The latter are treated here as being Qualities of bearers."@en ;
     cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000030" ;
-    cco:ont00001760 cco:InformationEntityOntology .
-
-cco:ont00001916 a owl:ObjectProperty ;
-    rdfs:label "designates"@en ;
-    rdfs:domain cco:ont00000686 ;
-    rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf cco:ont00001808 ;
-    skos:definition "x designates y iff x is an instance of a Designative Information Content Entity, and y is an instance of an Entity, such that given some context, x uniquely distinguishes y from other entities."@en ;
-    skos:example "a URL designates the location of a Web Page on the internet",
-        "a person's name designates that person",
-        "a vehicle identification number designates some vehicle" ;
-    skos:scopeNote "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00001328 a owl:Class ;
@@ -1880,6 +1928,18 @@ cco:ont00001163 a owl:Class ;
                         owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
     skos:altLabel "Measurement ICE"@en ;
     skos:definition "A Descriptive Information Content Entity that describes the extent, dimensions, quantity, or quality of an Entity relative to some standard."@en ;
+    cco:ont00001760 cco:InformationEntityOntology .
+
+cco:ont00001916 a owl:ObjectProperty ;
+    rdfs:label "designates"@en ;
+    rdfs:domain cco:ont00000686 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    skos:definition "x designates y iff x is an instance of a Designative Information Content Entity, and y is an instance of an Entity, such that given some context, x uniquely distinguishes y from other entities."@en ;
+    skos:example "a URL designates the location of a Web Page on the internet",
+        "a person's name designates that person",
+        "a vehicle identification number designates some vehicle" ;
+    skos:scopeNote "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000253 a owl:Class ;
@@ -1914,9 +1974,6 @@ cco:InformationEntityOntology a owl:Ontology ;
     dcterms:license "BSD 3-Clause: https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/master/LICENSE"@en ;
     dcterms:rights "CUBRC Inc., see full license."@en ;
     rdfs:comment "This ontology is designed to represent generic types of information as well as the relationships between information and other entities."@en ;
-    owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl>,
-        cco:GeospatialOntology,
-        cco:TimeOntology ;
     owl:versionIRI <https://www.commoncoreontologies.org/2026-08-13/InformationEntityOntology> ;
     owl:versionInfo "Version 2.2"@en .
 
