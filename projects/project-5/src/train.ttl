@@ -78,11 +78,11 @@ cco:ont00000203 a owl:Class ;
 cco:ont00000314 a owl:Class ;
     rdfs:label "Information Quality Entity"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty obo:BFO_0000059 ;
-            owl:someValuesFrom cco:ont00000958 ],
-        [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000197 ;
             owl:someValuesFrom cco:ont00000253 ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000059 ;
+            owl:someValuesFrom cco:ont00000958 ],
         obo:BFO_0000019 ;
     skos:altLabel "IQE"@en ;
     skos:definition "A Quality that concretizes some Information Content Entity."@en ;
@@ -1507,9 +1507,6 @@ cco:ont00000077 a owl:Class ;
 cco:ont00000127 a owl:Class ;
     rdfs:label "Performance Specification"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001942 ;
-            owl:someValuesFrom obo:BFO_0000015 ],
-        [ a owl:Restriction ;
             owl:onProperty cco:ont00001980 ;
             owl:someValuesFrom obo:BFO_0000001 ],
         cco:ont00000965 ;
@@ -1737,6 +1734,17 @@ cco:ont00001904 a owl:ObjectProperty ;
     skos:definition "x is measured by y =Def y is a measurement of x."@en ;
     cco:ont00001760 cco:InformationEntityOntology .
 
+cco:ont00001942 a owl:ObjectProperty ;
+    rdfs:label "prescribes"@en ;
+    rdfs:domain cco:ont00000965 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    skos:definition "x prescribes y iff x is an instance of Information Content Entity and y is an instance of Entity, such that x serves as a rule or guide for y if y an Occurrent, or x serves as a model for y if y is a Continuant."@en ;
+    skos:example "A blueprint prescribes some artifact or facility by being a model for it.",
+        "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations.",
+        "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
+    cco:ont00001760 cco:InformationEntityOntology .
+
 cco:ont00001982 a owl:ObjectProperty ;
     rdfs:label "describes"@en ;
     rdfs:domain cco:ont00000853 ;
@@ -1782,17 +1790,6 @@ cco:ont00001801 a owl:ObjectProperty ;
     rdfs:range cco:ont00000958 ;
     owl:inverseOf cco:ont00001808 ;
     skos:definition "x is subject of y =Def y is about x."@en ;
-    cco:ont00001760 cco:InformationEntityOntology .
-
-cco:ont00001942 a owl:ObjectProperty ;
-    rdfs:label "prescribes"@en ;
-    rdfs:domain cco:ont00000965 ;
-    rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf cco:ont00001808 ;
-    skos:definition "x prescribes y iff x is an instance of Information Content Entity and y is an instance of Entity, such that x serves as a rule or guide for y if y an Occurrent, or x serves as a model for y if y is a Continuant."@en ;
-    skos:example "A blueprint prescribes some artifact or facility by being a model for it.",
-        "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations.",
-        "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
     cco:ont00001760 cco:InformationEntityOntology .
 
 cco:ont00000686 a owl:Class ;
