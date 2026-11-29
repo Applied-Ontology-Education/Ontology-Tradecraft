@@ -26,6 +26,7 @@ jobs:
       - name: Detect exactly one newly ADDED file under src/data/**
         id: detect
         shell: bash
+        working-directory: ${{ github.workspace }}
         run: |
           BEFORE_SHA="${{ github.event.before }}"
           AFTER_SHA="${{ github.sha }}"
