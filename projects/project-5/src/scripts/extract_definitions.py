@@ -4,8 +4,8 @@ import csv
 from pathlib import Path
 from rdflib import Graph
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-IN  = ROOT / "src"  / "cco-module.ttl" ## Unit of measure
+ROOT = Path(__file__).resolve().parent.parent
+IN  = ROOT / "cco-module.ttl" ## unit of measure
 OUT = ROOT / "data" / "definitions.csv"
 
 q = """
