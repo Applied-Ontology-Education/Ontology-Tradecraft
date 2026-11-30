@@ -29,6 +29,10 @@ def build_model():
     from mowl.datasets import PathDataset
     from mowl.models import ELEmbeddings
     random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+    # Same seed isn't always enough: multithreaded math can add numbers in a different order from
+    # run to run (seen on macOS). One thread + deterministic algorithms makes reruns repeatable.
+    torch.set_num_threads(1)
+    torch.use_deterministic_algorithms(True, warn_only=True)
     dataset = PathDataset(str(TRAIN_TTL), validation_path=str(VALID_TTL))
     model = ELEmbeddings(dataset, embed_dim=EMBED_DIM, epochs=EPOCHS,
                          learning_rate=LEARNING_RATE, model_filepath=str(MODEL_FILE))
@@ -50,7 +54,8 @@ def main():
 
     emb = model.class_embeddings
     pairs = held_out_pairs()
-    cos = np.array([cosine(emb[c], emb[p]) for c, p in pairs if c in emb and p in emb])
+    scored = [(c, p, cosine(emb[c], emb[p])) for c, p in pairs if c in emb and p in emb]   # skip unembedded classes
+    cos = np.array([v for _, _, v in scored])
     mean_cos = float(cos.mean())
 
     # tau: the smallest value in the grid at which the held-out pairs scoring >= tau average >= TARGET_MEAN
@@ -70,7 +75,7 @@ def main():
         "tau_grid": TAU_GRID, "target_mean_cos": TARGET_MEAN,
         "tau": tau, "mean_cos_at_or_above_tau": None if mean_at_tau is None else round(mean_at_tau, 4),
         "pairs_at_or_above_tau": n_at_tau,
-        "per_pair_cos": {f"{c} -> {p}": round(v, 4) for (c, p), v in zip(pairs, cos)},
+        "per_pair_cos": {f"{c} -> {p}": round(v, 4) for c, p, v in scored},
     }
     METRICS.parent.mkdir(parents=True, exist_ok=True)
     METRICS.write_text(json.dumps(metrics, indent=2))
