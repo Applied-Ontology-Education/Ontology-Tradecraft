@@ -1,6 +1,33 @@
-# Core
-mowl==1.0.2
+# Project 5 requirements (Python 3.11)
+#
+# Install in TWO steps -- see README "Setup":
+#   python -m pip install -r requirements.txt
+#   python -m pip install --no-deps "mowl-borg==1.0.3"
+#
+# Why mowl isn't listed here: the course file's "mowl==1.0.2" doesn't exist under that name on PyPI
+# (the package is mowl-borg; you still `import mowl`), and every mowl-borg release declares a
+# dependency called "temp" that no longer exists on PyPI. mowl never imports it, so mowl-borg is
+# installed with --no-deps and its real dependencies are listed below instead.
+
+# --- mowl-borg 1.0.3's dependencies ---
 JPype1==1.6.0
-torch>=2.2,<3
+class-resolver==0.6.1
+pykeen==1.11.1
+scipy<1.16.0
+gensim>=4.3.0
+click
+deprecated
+matplotlib
+networkx
+pyyaml
+requests
+scikit-learn
+tqdm
+urllib3
+
+# --- pipeline ---
+torch==2.15.0
+numpy==2.4.6
 rdflib==7.0.0
 pandas==2.2.2
+anthropic==2.14.0
