@@ -1807,3 +1807,18 @@ xsd:dateTimeStamp  rdfs:label  "sello de tiempo"@es .
 :TemporalDuration 
         rdfs:label       "duración temporal"@es ;
         skos:definition  "Extensión de tiempo; duración de un intervalo de tiempo independiente de su posición de inicio particular."@es .
+
+### Step 7 OWL Enrichment (reflecting CCOT definitions)
+:MonthOfYear rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :intervalDuring ;
+    owl:someValuesFrom :ProperInterval
+] .
+
+:TimePosition rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :hasTRS ;
+    owl:someValuesFrom :TRS
+] .
+
+
