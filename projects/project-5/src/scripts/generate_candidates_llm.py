@@ -7,7 +7,7 @@ import ollama
 ROOT = Path(__file__).resolve().parent.parent
 IN  = ROOT / "data" / "definitions_enriched.csv"
 OUT = ROOT / "generated" / "candidate_el.ttl"
-MODEL = "qwen2.5:7b"
+MODEL = "qwen2.5-coder:7b"
 
 PREFIXES = """@prefix cco:  <https://www.commoncoreontologies.org/> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
