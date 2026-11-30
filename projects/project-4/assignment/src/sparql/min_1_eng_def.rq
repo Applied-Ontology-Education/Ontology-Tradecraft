@@ -4,4 +4,20 @@
 #    Any class or object property must have a non-empty definition with an English language tag.  
 # Severity:
 #     Warning
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
 
+SELECT DISTINCT ?element ?type ?error
+WHERE {
+  VALUES ?type { owl:Class owl:ObjectProperty }
+  ?element a ?type .
+  FILTER (!isBlank(?element))
+  FILTER (?element NOT IN (owl:Thing, owl:Nothing))
+  FILTER NOT EXISTS {
+    ?element (skos:definition|obo:IAO_0000115) ?def .
+    FILTER (isLiteral(?def) && STRLEN(STR(?def)) > 0 && LANGMATCHES(LANG(?def), "en"))
+  }
+  BIND (CONCAT("WARNING: Missing non-empty English definition for ", STR(?element)) AS ?error)
+}
+ORDER BY ?element

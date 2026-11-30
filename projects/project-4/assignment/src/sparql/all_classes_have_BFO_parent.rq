@@ -4,3 +4,18 @@
 #     All classes must have a BFO superclass.
 # Severity:
 #     Error
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bfo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?class ?error
+WHERE {
+  ?class a owl:Class .
+  FILTER (!isBlank(?class))
+  FILTER (?class NOT IN (owl:Thing, owl:Nothing))
+  FILTER NOT EXISTS {
+    ?class rdfs:subClassOf* bfo:BFO_0000001 .
+  }
+  BIND (CONCAT("ERROR: Class is outside the BFO hierarchy: ", STR(?class)) AS ?error)
+}
+ORDER BY ?class

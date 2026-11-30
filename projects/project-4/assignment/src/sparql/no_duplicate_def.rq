@@ -4,3 +4,16 @@
 #    No two ontology elements may have the exact same definition.    
 # Severity:
 #     Error 
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?element1 ?element2 ?def ?error
+WHERE {
+  ?element1 (skos:definition|obo:IAO_0000115) ?def .
+  ?element2 (skos:definition|obo:IAO_0000115) ?def .
+  FILTER (?element1 != ?element2)
+  FILTER (!isBlank(?element1) && !isBlank(?element2))
+  FILTER (STR(?element1) < STR(?element2))
+  BIND (CONCAT("ERROR: Duplicate definition shared by ", STR(?element1), " and ", STR(?element2)) AS ?error)
+}
+ORDER BY ?element1 ?element2
