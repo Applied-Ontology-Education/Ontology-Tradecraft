@@ -61,5 +61,10 @@ with IN.open() as fin, OUT.open("w", encoding="utf-8") as fout:
             model=MODEL,
             messages=[{"role": "user", "content": PROMPT.format(**row)}],
         )
-        fout.write(resp["message"]["content"].strip() + "\n")
+        text = resp["message"]["content"].strip()
+        text = "\n".join(
+            l for l in text.splitlines()
+            if not l.strip().startswith("```") and not l.strip().startswith("@prefix")
+        )
+        fout.write(text + "\n")
         print(row["label"], flush=True)

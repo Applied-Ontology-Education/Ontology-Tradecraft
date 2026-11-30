@@ -3,145 +3,77 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-```turtle
 cco:MeasurementUnitOfFlow rdfs:subClassOf cco:MeasurementUnit ;
-    rdfs:subClassOf [
-        rdf:type owl:Restriction ;
-        owl:onProperty cco:hasUnitType ;
-        owl:someValuesFrom cco:FlowRateUnit
+    rdfs:subClassOf [ rdf:type owl:Restriction ;
+                      owl:onProperty cco:hasMeasurementType ;
+                      owl:someValuesFrom cco:Flow ] .
+cco:MeasurementUnitOfAcceleration rdfs:subClassOf cco:PhysicalQuantity ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty cco:represents ;
+        owl:someValuesFrom [ a owl:Restriction ;
+            owl:onProperty cco:rateOfChange ;
+            owl:someValuesFrom cco:Velocity
+        ]
     ] .
-```
-cco:MeasurementUnitOfAcceleration rdf:type owl:Class ;
-    rdfs:subClassOf cco:PhysicalQuantity ;
-    rdfs:label "Measurement Unit of Acceleration" ;
-    rdfs:comment "An Acceleration Unit is a Physical Quantity that represents the rate of change of Velocity per unit of Time." .
-cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf cco:QuantitativeUnit .
-@prefix cco: <https://www.commoncoreontologies.org/ont00000198#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
+cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf cco:QuantitativeUnit.
+cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf cco:MeasurementUnit.
 cco:MeasurementUnitOfSoundLevel rdfs:subClassOf cco:Quantity .
-```
-cco:MeasurementUnitOfArea rdfs:subClassOf cco:MeasurementUnit .
-```
-@prefix cco: <https://www.commoncoreontologies.org/ont00000229#>.
-@prefix owl: <http://www.w3.org/2002/07/owl#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 
+cco:MeasurementUnitOfArea rdfs:subClassOf cco:MeasurementUnit.
 cco:MeasurementUnitOfPower rdfs:subClassOf cco:RateMeasurementUnit .
-cco:MeasurementUnitOfMass rdfs:subClassOf cco:MeasurementUnit .
-```turtle
-cco:MeasurementUnitOfVolumetricFlowRate a owl:Class ;
-    rdfs:subClassOf cco:FlowRate ;
-    rdfs:subClassOf cco:QuantitativeUnit .
-```
-```turtle
+cco:MeasurementUnitOfMass a owl:Class ;
+    rdfs:subClassOf cco:MeasurementUnit .
+cco:MeasurementUnitOfVolumetricFlowRate rdfs:subClassOf cco:FlowRate.
 cco:MeasurementUnitOfEnergy rdfs:subClassOf cco:WorkMeasurementUnit ;
-    rdfs:subClassOf cco:StandardQuantity .
-```
-@prefix cco: <https://www.commoncoreontologies.org/ont00000497#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty cco:measures ;
+        owl:someValuesFrom cco:Energy
+    ] .
+cco:MeasurementUnitOfForce rdfs:subClassOf [ a owl:Restriction ;
+    owl:onProperty cco:measures ;
+    owl:someValuesFrom cco:MotionOrVelocityChange ] .
+cco:MeasurementUnitOfAreaMomentOfInertia rdfs:subClassOf cco:InstrumentalStandard .
 
-cco:MeasurementUnitOfForce rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfForce rdfs:subClassOf [ owl:onProperty cco:measures ;
-                                              owl:someValuesFrom cco:MotionOrVelocity ] .
-```turtle
-@prefix cco: <https://www.commoncoreontologies.org/ont00000502#>.
-@prefix owl: <http://www.w3.org/2002/07/owl#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-
-cco:MeasurementUnitOfAreaMomentOfInertia a owl:Class ;
-    rdfs:subClassOf cco:InstrumentalStandard ;
-    rdfs:subClassOf cco:QuantitativeUnit .
-```
-```turtle
-cco:MeasurementUnitOfRotationalInertia rdfs:subClassOf [
-    a owl:Restriction ;
-    owl:onProperty cco:hasPhysicalQuantity ;
-    owl:someValuesFrom cco:RotationAxis
-] ;
-rdfs:subClassOf [
-    a owl:Restriction ;
-    owl:onProperty cco:describes ;
-    owl:someValuesFrom cco:MassDistribution
-] .
-```
+cco:MeasurementUnitOfAreaMomentOfInertia rdfs:subClassOf cco:QuantitativeUnit .
+cco:MeasurementUnitOfRotationalInertia rdfs:subClassOf cco:PhysicalQuantity ;
+    rdfs:subClassOf [ owl:onProperty cco:measuredOf ;
+                       owl:someValuesFrom cco:RotationAxis ] .
 cco:MeasurementUnitOfTorque a owl:Class ;
-    rdfs:subClassOf cco:MeasurementUnit ;
     rdfs:subClassOf cco:QuantitativeObject ;
     rdfs:comment "A Measurement Unit is a Quantitative Object that measures the Rate of Change of Angular Momentum of an Object." .
-cco:MeasurementUnitOfAngle rdfs:subClassOf cco:MeasurementUnit .
-```turtle
-cco:MeasurementUnitOfDensity rdfs:subClassOf [ a owl:Class ;
-    owl:intersectionOf ( cco:StandardUnitOfMass
-                         [ a owl:Restriction ;
-                           owl:onProperty cco:measures
-                           ; owl:someValuesFrom cco:Quantity
-                         ]
-                         [ a owl:Restriction ;
-                           owl:onProperty cco:measuredProperty
-                           ; owl:hasValue cco:Object
-                         ]
-                         [ a owl:Restriction ;
-                           owl:onProperty cco:measuredQuantity
-                           ; owl:someValuesFrom cco:Volume
-                         ]
-                       )
-  ] .
-```
-cco:MeasurementUnitOfTemperature rdfs:subClassOf cco:StandardThermalEnergyUnit.
-@prefix cco: <https://www.commoncoreontologies.org/ont00000852#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-cco:MeasurementUnitOfWork rdfs:subClassOf owl:Thing .
+cco:MeasurementUnitOfAngle a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onClass cco:MeasurementUnit ;
+        owl:someValuesFrom cco:Angle ;
+        owl:allValuesFrom cco:AngleBetweenLinesOrPlanes ] .
+cco:MeasurementUnitOfDensity rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:measuredQuantity ;
+    owl:someValuesFrom cco:StandardUnitOfMass ;
+    owl:onProperty cco:per ;
+    owl:someValuesFrom cco:TotalVolume
+] .
+cco:MeasurementUnitOfTemperature rdfs:subClassOf cco:StandardThermalEnergyUnit ;
+    rdfs:subClassOf cco:MeasurementUnit .
+cco:MeasurementUnitOfWork rdfs:subClassOf cco:MeasurementUnit.
 cco:MeasurementUnitOfMomentum rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfFrequency rdfs:subClassOf cco:MeasurementUnit ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty cco:measured ; owl:someValuesFrom cco:TimeInterval ] .
-cco:MeasurementUnitOfSpeed rdfs:subClassOf cco:StandardMeasurementUnit.
-@prefix cco: <https://www.commoncoreontologies.org/ont00001004#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
+cco:MeasurementUnitOfFrequency rdf:type owl:Class ;
+    rdfs:subClassOf cco:TimeInterval ;
+    rdfs:subClassOf cco:MeasurementUnit .
+cco:MeasurementUnitOfSpeed rdfs:subClassOf cco:UnitOfMeasurement .
+cco:MeasurementUnitOfSpeed rdfs:subClassOf cco:StandardMeasurementUnit .
 cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:MeasurementUnit .
 cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:StandardUnitOfForce .
-cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:UnitForElectromagneticForce .
-@prefix cco: <https://www.commoncoreontologies.org/ont00001090#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-cco:MeasurementUnitOfPressure rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfPressure rdfs:subClassOf [ a owl:Restriction ;
-                                               owl:onProperty cco:measures ;
-                                               owl:someValuesFrom cco:Force ] .
+cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:ElectromagneticForce .
+cco:MeasurementUnitOfPressure rdfs:subClassOf cco:Force.
 cco:MeasurementUnitOfLength rdfs:subClassOf cco:MeasurementUnit .
-```turtle
+
 cco:MeasurementUnitOfMassFlowRate rdfs:subClassOf cco:UnitOfFlow .
-cco:UnitOfFlow rdfs:subClassOf cco:Quantity .
-cco:UnitOfFlow rdfs:subClassOf cco:RateOfChange .
-cco:RateOfChange rdfs:subClassOf cco:RateOf .
-cco:RateOf rdfs:subClassOf cco:Measure .
-```
-```turtle
-cco:MeasurementUnitOfVolume rdfs:subClassOf cco:StandardizedQuantification .
-cco:MeasurementUnitOfVolume rdfs:subClassOf cco:Quantification .
-cco:MeasurementUnitOfVolume rdfs:subClassOf cco:SpatialRegion .
-```
-@prefix cco: <https://www.commoncoreontologies.org/ont00001345#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
+cco:MeasurementUnitOfVolume rdfs:subClassOf cco:StandardizedQuantification ;
+    rdfs:subClassOf cco:MeasurementUnit .
 cco:MeasurementUnitOfImpulse rdfs:subClassOf cco:MeasurementUnit .
-```
-cco:MeasurementUnitOfTime rdfs:subClassOf cco:Standard.
-cco:MeasurementUnitOfTime rdfs:subClassOf cco:TemporalRegionStandard.
-```
-@prefix cco: <https://www.commoncoreontologies.org/ont00001738#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-cco:MeasurementUnit a owl:Class ;
-    rdfs:label "Measurement Unit" ;
-    rdfs:comment "A Quantity that is officially recognized by the International Organization for Standardization (ISO) for use in the International System of Units (SI)." .
-cco:SIunitSymbol rdfs:subClassOf cco:Acronym .
+cco:MeasurementUnitOfTime rdfs:subClassOf cco:MeasurementUnit .
+cco:MeasurementUnitOfTime rdfs:subClassOf cco:Standard .
+cco:MeasurementUnitOfTime rdfs:subClassOf cco:TemporalRegion .
+cco:SIUnitLabel rdfs:subClassOf cco:MeasurementUnit .
+cco:SI_unit_symbol rdfs:subClassOf cco:Acronym .
