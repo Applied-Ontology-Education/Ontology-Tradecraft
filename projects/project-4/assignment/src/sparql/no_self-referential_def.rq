@@ -4,3 +4,19 @@
 #    No class definition should be self-referential. 
 # Severity:  
 #    Error
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?class ?label ?def ?error
+WHERE {
+  ?class a owl:Class ;
+         rdfs:label ?label ;
+         (skos:definition|obo:IAO_0000115) ?def .
+  FILTER (!isBlank(?class))
+  FILTER (STRLEN(STR(?label)) > 0)
+  FILTER (CONTAINS(LCASE(STR(?def)), LCASE(STR(?label))))
+  BIND (CONCAT("ERROR: Self-referential definition for ", STR(?class), " ('", STR(?label), "')") AS ?error)
+}
+ORDER BY ?class

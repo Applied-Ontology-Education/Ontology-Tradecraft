@@ -187,21 +187,24 @@ def normalize_and_clean(df: pd.DataFrame) -> pd.DataFrame:
     # Reorder columns
     df = df[CANON]
     return df
-
-
 def main():
     print("[paths] A:", IN_A)
     print("[paths] B:", IN_B)
     print("[paths] C:", IN_C)
+
     df_a = load_sensor_a(IN_A)
     df_b = load_sensor_b(IN_B)
-    df_c = load_sensor_a(IN_C)
+    frames = [df_a, df_b]
 
     print(f"[normalize_readings] Input A rows: {len(df_a)}")
     print(f"[normalize_readings] Input B rows: {len(df_b)}")
-    print(f"[normalize_readings] Input C rows: {len(df_c)}")
 
-    combined = pd.concat([df_a, df_b, df_c], ignore_index=True)
+    if IN_C.exists():
+        df_c = load_sensor_a(IN_C)
+        frames.append(df_c)
+        print(f"[normalize_readings] Input C rows: {len(df_c)}")
+
+    combined = pd.concat(frames, ignore_index=True)
     cleaned = normalize_and_clean(combined)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

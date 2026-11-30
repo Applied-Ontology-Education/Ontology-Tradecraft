@@ -4,3 +4,21 @@
 #    No annotation value may have leading or trailing whitespace.    
 # Severity:
 #    Error 
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?element ?prop ?value ?error
+WHERE {
+  ?element ?prop ?value .
+  FILTER (!isBlank(?element))
+  FILTER (isLiteral(?value))
+  FILTER (
+    EXISTS { ?prop a owl:AnnotationProperty . } ||
+    ?prop IN (rdfs:label, rdfs:comment, skos:definition, skos:prefLabel, skos:altLabel, obo:IAO_0000115)
+  )
+  FILTER (REGEX(STR(?value), "^\\s+|\\s+$"))
+  BIND (CONCAT("ERROR: Leading or trailing whitespace on ", STR(?element), " for ", STR(?prop)) AS ?error)
+}
+ORDER BY ?element ?prop
