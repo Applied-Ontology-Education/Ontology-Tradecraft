@@ -43,11 +43,22 @@ for tau in [0.60, 0.65, 0.70, 0.75, 0.80]:
         chosen_tau = tau
         break
 
+chosen_tau = None
+filtered_mean = None
+for tau in [0.60, 0.65, 0.70, 0.75, 0.80]:
+    kept = [c for c in cos_sims if c >= tau]
+    if kept and np.mean(kept) >= 0.70:
+        chosen_tau = tau
+        filtered_mean = float(np.mean(kept))
+        break
+
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 with REPORT.open("w") as f:
     json.dump({
-        "mean_cos": mean_cos,
-        "chosen_tau": chosen_tau,
-        "n_pairs": len(cos_sims),
+        "mean_cos_overall": mean_cos,
+        "mean_cos_kept":    filtered_mean,
+        "chosen_tau":       chosen_tau,
+        "n_pairs":          len(cos_sims),
+        "n_kept":           len([c for c in cos_sims if chosen_tau is not None and c >= chosen_tau]),
     }, f, indent=2)
-print(f"mean_cos={mean_cos:.3f}  chosen_tau={chosen_tau}  n_pairs={len(cos_sims)}")
+print(f"overall={mean_cos:.3f}  kept_mean={filtered_mean}  chosen_tau={chosen_tau}  n_pairs={len(cos_sims)}")
