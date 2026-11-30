@@ -63,3 +63,21 @@ Noted as a limitation. Would be solved by:
 Tried different combinations of embedding size, margin, learning rate,
 and training epochs. Best mean_cos was about 0.2 (spec wants 0.7).
 Even with best settings, the module's flatness caps how high this can go.
+
+## 11. Added retry logic for bad LLM output
+Issue: the LLM sometimes produced invalid Turtle (spaces inside IRIs,
+mangled syntax), which broke downstream parsing.
+Fix: step 3 now tries up to 3 times per row. If the LLM output doesn't
+parse after 3 tries, that row is dropped and the pipeline continues
+with the valid rows. On the current run all 29 rows passed on the first
+try.
+
+## 12. Hybrid filter now actually hybrid
+Issue: when candidates used invented class names like
+`cco:MeasurementUnitOfFlow`, MOWL cosine was 0 for every pair and the
+filter was effectively LLM-only.
+Fix: added a lookup table of real IRIs to the prompt in step 3 so the
+LLM mostly uses the real ont-ID IRIs on the subject side. After this
+change, step 6 shows real cosine values (ranging from -0.42 to +0.48)
+and MOWL actually contributes to the decision. 12 of 33 candidates
+accepted this run.
