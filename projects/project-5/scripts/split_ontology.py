@@ -13,6 +13,7 @@ ROOT      = Path(__file__).resolve().parent.parent      # projects/project-5
 IN_TTL    = ROOT / "src" / "cco-module.ttl"
 TRAIN_TTL = ROOT / "src" / "train.ttl"
 VALID_TTL = ROOT / "src" / "valid.ttl"
+CANDIDATES = ROOT / "generated" / "candidate_el.ttl"     # LLM candidate axioms (step 3), added to training
 
 VALID_FRACTION   = 0.20   # hold out ~20% of the links
 SEED             = 42     # fixed seed: the same "random" split every run
@@ -51,6 +52,17 @@ def main():
         train.add(t)
     for c, p in held_out:
         train.remove((c, RDFS.subClassOf, p))
+    # Drop owl:imports: MOWL's Java loader would try to download BFO and other CCO
+    # modules from the web and fail. Training uses this module's own axioms only.
+    train.remove((None, OWL.imports, None))
+    # Beverley's design: train on the module PLUS the LLM's candidate axioms (a richer space).
+    # The held-out links above are all REAL module links, so the quiz stays honest.
+    n_cand = 0
+    if CANDIDATES.exists():
+        cand = Graph(); cand.parse(CANDIDATES)
+        for t in cand:
+            train.add(t)
+        n_cand = len(cand)
 
     # 4. valid.ttl = class declarations (the "guest list") + the held-out links
     valid = Graph()
@@ -67,7 +79,7 @@ def main():
     valid.serialize(VALID_TTL, format="turtle")
 
     print(f"[split] {len(links)} subclass links -> {len(links) - len(held_out)} train / {len(held_out)} held out")
-    print(f"[split] orphan protection: {'on' if PROTECT_ORPHANS else 'off'}; seed {SEED}")
+    print(f"[split] orphan protection: {'on' if PROTECT_ORPHANS else 'off'}; seed {SEED}; candidate triples added to train: {n_cand}")
     print(f"[split] wrote {TRAIN_TTL.name} ({len(train)} triples) and {VALID_TTL.name} ({len(valid)} triples)")
 
 if __name__ == "__main__":
