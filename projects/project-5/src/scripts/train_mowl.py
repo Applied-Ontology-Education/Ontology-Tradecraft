@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Train MOWL ELEmbeddings on train.ttl, evaluate on valid.ttl,
-record metrics and chosen tau in src/reports/mowl_metrics.json."""
+record results in src/reports/mowl_metrics.json."""
 import json
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,6 @@ from rdflib import Graph, RDFS, URIRef
 import mowl
 mowl.init_jvm("8g")
 from mowl.datasets.base import PathDataset
-from mowl.datasets.el import ELDataset
 from mowl.models import ELEmbeddings
 
 ROOT   = Path(__file__).resolve().parent.parent
@@ -19,20 +18,11 @@ REPORT = ROOT / "reports" / "mowl_metrics.json"
 
 dataset = PathDataset(str(TRAIN), validation_path=str(VALID))
 
-# MOWL's ELEmbeddings crashes if the ontology has only plain subclass axioms (gives 
-# empty tensor error) (as with Units of Measure). This checks what GCI types exist 
-# first and disables "extended" mode when the extras are missing.
-
-el = ELDataset(dataset.ontology)
-counts = {k: len(v) for k, v in el.get_gci_datasets().items()}
-has_extended = any(counts[k] > 0 for k in ("gci1", "gci2", "gci3"))
-print(f"GCI counts: {counts}  extended={has_extended}")
-
-model = ELEmbeddings(dataset, embed_dim=50)
+# Hyperparameters chosen from an offline sweep on this module.
+model = ELEmbeddings(dataset, embed_dim=16, margin=0.0, learning_rate=0.001)
 model.eval_gci_name = "gci0"
-model.train(epochs=100)
-
-embeddings = model.class_embeddings   
+model.train(epochs=20)
+embeddings = model.class_embeddings
 
 vg = Graph()
 vg.parse(VALID, format="turtle")
