@@ -3,77 +3,45 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-cco:MeasurementUnitOfFlow rdfs:subClassOf cco:MeasurementUnit ;
-    rdfs:subClassOf [ rdf:type owl:Restriction ;
-                      owl:onProperty cco:hasMeasurementType ;
-                      owl:someValuesFrom cco:Flow ] .
-cco:MeasurementUnitOfAcceleration rdfs:subClassOf cco:PhysicalQuantity ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        owl:onProperty cco:represents ;
-        owl:someValuesFrom [ a owl:Restriction ;
-            owl:onProperty cco:rateOfChange ;
-            owl:someValuesFrom cco:Velocity
-        ]
-    ] .
-cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf cco:QuantitativeUnit.
-cco:MeasurementUnitOfAmountOfSubstance rdfs:subClassOf cco:MeasurementUnit.
-cco:MeasurementUnitOfSoundLevel rdfs:subClassOf cco:Quantity .
-
-cco:MeasurementUnitOfArea rdfs:subClassOf cco:MeasurementUnit.
-cco:MeasurementUnitOfPower rdfs:subClassOf cco:RateMeasurementUnit .
-cco:MeasurementUnitOfMass a owl:Class ;
-    rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfVolumetricFlowRate rdfs:subClassOf cco:FlowRate.
-cco:MeasurementUnitOfEnergy rdfs:subClassOf cco:WorkMeasurementUnit ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        owl:onProperty cco:measures ;
-        owl:someValuesFrom cco:Energy
-    ] .
-cco:MeasurementUnitOfForce rdfs:subClassOf [ a owl:Restriction ;
-    owl:onProperty cco:measures ;
-    owl:someValuesFrom cco:MotionOrVelocityChange ] .
-cco:MeasurementUnitOfAreaMomentOfInertia rdfs:subClassOf cco:InstrumentalStandard .
-
-cco:MeasurementUnitOfAreaMomentOfInertia rdfs:subClassOf cco:QuantitativeUnit .
-cco:MeasurementUnitOfRotationalInertia rdfs:subClassOf cco:PhysicalQuantity ;
-    rdfs:subClassOf [ owl:onProperty cco:measuredOf ;
-                       owl:someValuesFrom cco:RotationAxis ] .
-cco:MeasurementUnitOfTorque a owl:Class ;
-    rdfs:subClassOf cco:QuantitativeObject ;
-    rdfs:comment "A Measurement Unit is a Quantitative Object that measures the Rate of Change of Angular Momentum of an Object." .
-cco:MeasurementUnitOfAngle a owl:Class ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        owl:onClass cco:MeasurementUnit ;
-        owl:someValuesFrom cco:Angle ;
-        owl:allValuesFrom cco:AngleBetweenLinesOrPlanes ] .
-cco:MeasurementUnitOfDensity rdfs:subClassOf [
-    rdf:type owl:Restriction ;
-    owl:onProperty cco:measuredQuantity ;
-    owl:someValuesFrom cco:StandardUnitOfMass ;
-    owl:onProperty cco:per ;
-    owl:someValuesFrom cco:TotalVolume
-] .
-cco:MeasurementUnitOfTemperature rdfs:subClassOf cco:StandardThermalEnergyUnit ;
-    rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfWork rdfs:subClassOf cco:MeasurementUnit.
-cco:MeasurementUnitOfMomentum rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfFrequency rdf:type owl:Class ;
-    rdfs:subClassOf cco:TimeInterval ;
-    rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfSpeed rdfs:subClassOf cco:UnitOfMeasurement .
-cco:MeasurementUnitOfSpeed rdfs:subClassOf cco:StandardMeasurementUnit .
-cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:StandardUnitOfForce .
-cco:MeasurementUnitOfElectromagneticForce rdfs:subClassOf cco:ElectromagneticForce .
-cco:MeasurementUnitOfPressure rdfs:subClassOf cco:Force.
-cco:MeasurementUnitOfLength rdfs:subClassOf cco:MeasurementUnit .
-
-cco:MeasurementUnitOfMassFlowRate rdfs:subClassOf cco:UnitOfFlow .
-cco:MeasurementUnitOfVolume rdfs:subClassOf cco:StandardizedQuantification ;
-    rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfImpulse rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfTime rdfs:subClassOf cco:MeasurementUnit .
-cco:MeasurementUnitOfTime rdfs:subClassOf cco:Standard .
-cco:MeasurementUnitOfTime rdfs:subClassOf cco:TemporalRegion .
-cco:SIUnitLabel rdfs:subClassOf cco:MeasurementUnit .
-cco:SI_unit_symbol rdfs:subClassOf cco:Acronym .
+cco:ont00000061 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00000061 rdfs:label "Measurement Unit of Flow" .
+cco:ont00000074 rdfs:subClassOf cco:ont00000374 .
+cco:ont00000074 rdfs:subClassOf cco:ont00000502 .
+cco:ont00000140 rdfs:subClassOf cco:ont00000061 .
+cco:ont00000198 rdfs:subClassOf cco:ont00001663 .
+cco:ont00000198 rdfs:subClassOf cco:ont00001663, cco:ont00001663 .
+cco:ont00000217 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00000217 rdfs:subClassOf [ owl:intersectionOf ( [ owl:someValuesFrom cco:ont00000061 ] ) ] .
+cco:ont00000229 rdfs:subClassOf cco:ont00000061 .
+cco:ont00000229 rdfs:label "Measurement Unit of Power" .
+cco:ont00000239 rdfs:subClassOf cco:MeasurementUnitOfMass .
+cco:ont00000239 rdfs:label "Measurement Unit of Mass" .
+cco:ont00000374 rdfs:subClassOf cco:ont00000061 .
+cco:ont00000374 rdfs:subClassOf cco:ont00001672 .
+cco:ont00000444 rdfs:subClassOf cco:ont00000852 .
+cco:ont00000497 rdfs:subClassOf cco:UnitsOfMeasureOntology.
+cco:ont00000502 rdfs:subClassOf cco:QuantitativeUnit .
+cco:ont00000502 rdfs:label "Measurement Unit of Area Moment of Inertia" .
+cco:ont00000527 rdfs:subClassOf cco:PhysicalQuantity .
+cco:ont00000659 rdfs:subClassOf cco:QuantitativeObject .
+cco:ont00000659 rdfs:subClassOf [ owl:intersectionOf ( cco:MeasurementUnit [ owl:hasValue cco:AngularMomentum ] ) ] .
+cco:ont00000707 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00000770 rdfs:subClassOf cco:ont00000239.
+cco:ont00000844 rdfs:subClassOf cco:ont00000061 .
+cco:ont00000852 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00000852 rdfs:label "Measurement Unit of Work" .
+cco:ont00000940 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00000959 rdfs:subClassOf cco:ont00001357 .
+cco:ont00000969 rdfs:subClassOf cco:UnitsOfMeasureOntology.
+cco:ont00001004 rdfs:subClassOf cco:ont00000497 .
+cco:ont00001004 rdfs:subClassOf cco:ont00000061 .
+cco:ont00001090 rdfs:subClassOf cco:ont00000497 .
+cco:ont00001290 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00001307 rdfs:subClassOf cco:ont00000061 .
+cco:ont00001317 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00001317 rdfs:subClassOf cco:MeasurementUnitOfArea .
+<https://www.commoncoreontologies.org/ont00001345> rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000497> .
+cco:ont00001357 rdfs:subClassOf cco:UnitsOfMeasureOntology .
+cco:ont00001738 rdfs:subClassOf cco:ont00000061 .
+cco:ont00001740 rdfs:subClassOf cco:ont00000198 .
+cco:ont00001740 rdfs:label "SI unit symbol" .

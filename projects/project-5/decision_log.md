@@ -1,0 +1,65 @@
+# Decisions Log
+
+## 1. Module: Units of Measure
+Picked this CCO module.
+Downside discovered later: the module is "flat" almost every class is a
+direct child of one root class. That makes it hard for the machine-learning
+step to learn anything meaningful.
+
+## 2. Package name is `mowl-borg`, not `mowl`
+Issue: `pip install mowl` fails because the real package on PyPI is called
+`mowl-borg`. The requirements.txt in the project template had the wrong name.
+Fix: install `mowl-borg==1.0.2` instead.
+
+## 3. `--no-deps` flag on mowl install
+Issue: mowl-borg declares a dependency on a package called `temp`, but no
+such package exists on PyPI. This is a typo in mowl's own setup file —
+they meant `tempfile`, which is part of Python's standard library.
+Fix: install with `pip install --no-deps mowl-borg==2.1.0`, then install
+the real dependencies (torch, pykeen, gensim, etc.) separately.
+
+## 4. Needed to install Java
+Issue: mowl uses a Java library behind the scenes. The script crashed with
+"JVM not found".
+Fix: installed Temurin OpenJDK 21 from adoptium.net.
+
+## 5. Switched from Gemini → Claude → Ollama
+Tried Gemini first (free tier) — ran out of credits.
+Tried Claude Haiku — my API account had no credits either.
+Settled on Ollama running locally (free, no account, no credits).
+
+## 6. LLM model: qwen2.5-coder:7b
+Tried llama3.2 — produced messy output with lots of markdown and invented
+class names. Tried granite4.2:8b — too slow because it "thinks" before every
+answer. Qwen 2.5 coder followed structure best.
+
+## 7. Removed `owl:imports` from the module
+Issue: the training step crashed with a missing-class error because the
+module imports BFO (basic formal ontology) and that brings in classes the
+training data doesn't know about.
+Fix: deleted the two `owl:imports` lines from cco-module.ttl so the pipeline
+only sees the Units of Measure classes.
+
+## 8. Fallback threshold (tau)
+Issue: the project spec wants a similarity threshold between 0.60 and 0.80
+that achieves mean_cos ≥ 0.70. My module can't hit that because the
+hierarchy is too flat (see #1). The script would otherwise store `null`
+and break step 6.
+Fix: when no threshold qualifies, use the 60th percentile of the scores
+instead so the pipeline keeps running.
+
+## 9. MOWL contribution was zero
+Issue: the LLM invents class names like `cco:MeasurementUnitOfFlow` instead
+of using the real IRIs like `cco:ont00000061`. The trained MOWL embeddings
+only know the real IRIs, so none of the candidates match → cosine always 0.
+This makes the "hybrid" score effectively just the LLM score.
+Attempted fix: added a list of real IRIs to the prompt. The 7B model
+ignored it.
+Noted as a limitation. Would be solved by:
+- A bigger model (Claude, GPT-4) that follows constraints better, or
+- A post-processing step that maps label-form IRIs back to real IRIs.
+
+## 10. Score was low, ran parameter sweep
+Tried different combinations of embedding size, margin, learning rate,
+and training epochs. Best mean_cos was about 0.2 (spec wants 0.7).
+Even with best settings, the module's flatness caps how high this can go.
