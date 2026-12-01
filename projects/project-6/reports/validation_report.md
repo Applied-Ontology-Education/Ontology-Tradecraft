@@ -5,7 +5,7 @@ Ontology 1919 triples (extension + CCO slim), instances 27494 triples.
 | Check | Result |
 |---|---|
 | ELK (ROBOT) | consistent, no unsatisfiable classes (1.5 s) |
-| HermiT (ROBOT) | consistent (3.8 s) |
+| HermiT (ROBOT) | consistent (3.9 s) |
 | SHACL (12 node shapes) | 1 findings, 0 unexpected |
 | SPARQL QC (10 queries) | 1 findings, 0 unexpected |
 | QC checks present | yes |
