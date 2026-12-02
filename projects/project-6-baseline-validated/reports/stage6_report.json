@@ -1,0 +1,72 @@
+{
+  "version": "mowl_hybrid_v2",
+  "status": "passed_pending_stage7",
+  "input_signature": "input_000001",
+  "namespace": "https://example.org/ontology-tradecraft/project-6/",
+  "model": "ELEmbeddings",
+  "seed": 42,
+  "epochs": 1000,
+  "embed_dim": 50,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "device": "cpu",
+  "new_api_calls": 0,
+  "stage5_audits_verified": true,
+  "abox_scoring_status": "unsupported_by_class_subsumption_model",
+  "reference_model": {
+    "status": "reused",
+    "training_seconds": 31.63773149996996,
+    "checkpoint": "generated/stage6_checkpoints/mowl_reference_model.json",
+    "weights": "generated/mowl_reference.pt"
+  },
+  "candidate_model": {
+    "status": "reused",
+    "training_seconds": 11.35282630007714,
+    "checkpoint": "generated/stage6_checkpoints/mowl_candidates_model.json",
+    "weights": "generated/mowl_candidates.pt"
+  },
+  "eligible_pairs": 1,
+  "ineligible_pairs": 2,
+  "planned_calibration_requests": 4,
+  "geometry_scale": 1.3228980029012263,
+  "completed_calibration_batches": 4,
+  "evaluation_quality_warning": false,
+  "selected_parameters": {
+    "x": 0.1,
+    "y": 0.4,
+    "z": 0.5,
+    "threshold": 0.45
+  },
+  "evaluation_metrics": {
+    "auc": 1.0,
+    "sensitivity": 0.9583333333333334,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.9791666666666667,
+    "tp": 23,
+    "fp": 0,
+    "tn": 24,
+    "fn": 1
+  },
+  "baseline_parameters": {
+    "x": 0.1,
+    "y": 0.4,
+    "z": 0.5,
+    "threshold": 0.45
+  },
+  "original_parameters": {
+    "x": 0.7,
+    "y": 0.3,
+    "z": 0.0,
+    "threshold": 0.6
+  },
+  "calibration_report": "reports/hybrid_calibration_report.json",
+  "reference_report": "reports/mowl_metrics.json",
+  "candidate_report": "reports/mowl_candidate_metrics.json",
+  "elapsed_seconds": 0.7922968999482691,
+  "notes": [
+    "Stage 7 must enforce parent/dependency closure and acceptance policy.",
+    "No unsupported candidate or ABox receives a hybrid score.",
+    "Calibration uses Stage 3 candidate plausibility without rescoring; differences in rubric and model geometry limit transfer.",
+    "Reported API calls count newly returned provider responses in this execution; failed requests without a response may incur charges."
+  ]
+}

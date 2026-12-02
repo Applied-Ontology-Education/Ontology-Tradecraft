@@ -1,0 +1,71 @@
+{
+  "review": {
+    "decisions": [
+      {
+        "id": "new_classes:0001",
+        "decision": "withhold",
+        "rationale": "E00002 attributes organ-of-the-bishop status to the cathedral in the see city, not to a group of persons. The proposed role builds in that bearer type and is not independently justified."
+      },
+      {
+        "id": "restrictions:0001",
+        "decision": "withhold",
+        "rationale": "The universal aggregate-bearer axiom is not shown for every cathedral church as a group; it leaks see-city cathedral language onto the parish and presupposes an unestablished object-aggregate bearer."
+      },
+      {
+        "id": "anchors:0001",
+        "decision": "withhold",
+        "rationale": "A parish with a dean in charge of its congregation is not thereby identical to a Group of Persons. E00002 does not independently justify that subclass anchor."
+      }
+    ]
+  },
+  "withheld": [
+    {
+      "id": "new_classes:0001",
+      "kind": "new_classes",
+      "proposal": {
+        "id": "support:episcopal_organ_role",
+        "label": "Episcopal Organ Role",
+        "definition": "A Role that inheres in a group of persons in virtue of that group being institutionally constituted as an organ of a bishop for the episcopal office.",
+        "parent": "http://purl.obolibrary.org/obo/BFO_0000023",
+        "alternative_labels": [
+          "Cathedral episcopal organ role"
+        ],
+        "rationale": "Canon IV.3 expressly assigns this institutional position to the cathedral church. It is a role grounded in constitution, not a requirement that episcopal activity or a dean currently occur.",
+        "llm_plausibility": 0.84,
+        "evidence_refs": [
+          "E00002"
+        ]
+      },
+      "reason": "E00002 attributes organ-of-the-bishop status to the cathedral in the see city, not to a group of persons. The proposed role builds in that bearer type and is not independently justified."
+    },
+    {
+      "id": "restrictions:0001",
+      "kind": "restrictions",
+      "proposal": {
+        "subject": "new:cathedral_church",
+        "property": "https://www.commoncoreontologies.org/ont00001836",
+        "filler": "support:episcopal_organ_role",
+        "rationale": "The canon states generally that the cathedral church is an organ of the bishop for the episcopal office, so this role is definitional rather than typical. No current occupant or realized process is required.",
+        "llm_plausibility": 0.83,
+        "evidence_refs": [
+          "E00002"
+        ]
+      },
+      "reason": "The universal aggregate-bearer axiom is not shown for every cathedral church as a group; it leaks see-city cathedral language onto the parish and presupposes an unestablished object-aggregate bearer."
+    },
+    {
+      "id": "anchors:0001",
+      "kind": "anchors",
+      "proposal": {
+        "subject": "new:cathedral_church",
+        "parent": "https://www.commoncoreontologies.org/ont00000914",
+        "rationale": "The canon identifies the cathedral church as a parish with a congregation, independently supporting a group of persons even without the narrower parish classification.",
+        "evidence_refs": [
+          "E00002"
+        ]
+      },
+      "reason": "A parish with a dean in charge of its congregation is not thereby identical to a Group of Persons. E00002 does not independently justify that subclass anchor."
+    }
+  ],
+  "status": "provisional_semantic_review"
+}

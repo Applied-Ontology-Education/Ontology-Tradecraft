@@ -1,0 +1,1876 @@
+{
+  "version": "production_semantic_v1",
+  "workflow": "source_type_defaults_v6",
+  "status": "provisional",
+  "model": "grok-4.7",
+  "input_signature": "input_000003",
+  "new_classes": [
+    {
+      "id": "new:cathedral",
+      "label": "Cathedral",
+      "definition": "A Church that is designated as the principal cathedral and see church of a diocese.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Diocesan cathedral",
+        "See church"
+      ],
+      "rationale": "Explicit fact: GCatholic types these as churches labeled Cathedral and separates that label from Co-Cathedral, Pro-Cathedral, and Former Cathedral. Inference: ordinary designation of that label is the diocese's principal see church. This is a facility subtype, not an organization or role.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00003",
+        "E00005",
+        "E00007",
+        "E00008"
+      ]
+    },
+    {
+      "id": "new:co_cathedral",
+      "label": "Co-Cathedral",
+      "definition": "A Church that is designated as a co-cathedral, meaning an additional see church of a diocese alongside another cathedral.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Cocathedral"
+      ],
+      "rationale": "Explicit fact: GCatholic assigns Co-Cathedral rather than Cathedral to these churches. Inference: the separated label denotes an additional see church, so it is a sibling of Cathedral rather than a subclass of the principal-cathedral class.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009",
+        "E00010"
+      ]
+    },
+    {
+      "id": "new:former_cathedral",
+      "label": "Former Cathedral",
+      "definition": "A Church that was formerly designated as a cathedral of a diocese and is not the church currently designated as that diocese's cathedral.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Old cathedral"
+      ],
+      "rationale": "Explicit fact: GCatholic assigns Former Cathedral while listing a different current cathedral in the same jurisdiction. The historical designation is provisional and directory-based; it is not treated as a current cathedral.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011",
+        "E00012"
+      ]
+    },
+    {
+      "id": "new:minor_basilica",
+      "label": "Minor Basilica",
+      "definition": "A Church that is canonically regarded as a minor basilica, either by historical designation or by a later grant of the Apostolic See, rather than as a major basilica.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Minor basilica church"
+      ],
+      "rationale": "The hosted study explicitly states that churches called basilicas other than the major basilicas are minor basilicas, including both historical designations and later grants. This is a designation subtype of Church and need not exclude other church designations.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00013"
+      ]
+    },
+    {
+      "id": "new:national_shrine",
+      "label": "National Shrine",
+      "definition": "A Religious Facility that is designated as a national shrine for public devotion of nationally recognized religious significance.",
+      "parent": "https://www.commoncoreontologies.org/ont00000052",
+      "alternative_labels": [],
+      "rationale": "Explicit fact: the combined directory type includes National Shrine. Inference from ordinary Catholic directory usage supplies the differentia; no formal definition is stated, so this proposal remains provisional and is not claimed to be disjoint from cathedral or basilica designations.",
+      "llm_plausibility": 0.51,
+      "evidence_refs": [
+        "E00010"
+      ]
+    },
+    {
+      "id": "new:catholic_parish",
+      "label": "Catholic Parish",
+      "definition": "A Group of Persons that is a congregation established as a parish of a Catholic diocese.",
+      "parent": "https://www.commoncoreontologies.org/ont00000914",
+      "alternative_labels": [
+        "Catholic parish congregation"
+      ],
+      "rationale": "Shared evidence explicitly presents the listings as congregations in a Catholic diocesan parishes directory. They are therefore modeled as groups of persons, not as CCO Church facilities; incorporation is not stated.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ]
+    },
+    {
+      "id": "new:episcopal_diocese_of_kansas_parish",
+      "label": "Episcopal Diocese of Kansas Parish",
+      "definition": "An Incorporated Organization that is a congregation incorporated under Kansas law, admitted into union with the Convention of the Episcopal Diocese of Kansas, and governed as a parish under that diocese's canons.",
+      "parent": "https://www.commoncoreontologies.org/ont00000010",
+      "alternative_labels": [
+        "Parish of the Episcopal Diocese of Kansas"
+      ],
+      "rationale": "The diocesan canon explicitly defines these parishes as incorporated congregations admitted into convention union. The class is intentionally limited to that stated canonical kind rather than generalized to every Episcopal parish.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ]
+    }
+  ],
+  "instance_mappings": [
+    {
+      "record_id": "rec_000001",
+      "name": "Adat Yeshua Messianic Jewish Synagogue",
+      "source_type": "Synagogue",
+      "location": "8512 Stearns St, Overland Park, KS 66212",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "14",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000002",
+      "name": "ADAT Yeshua-Messianic",
+      "source_type": "Synagogue",
+      "location": "8512 Stearns Street, Shawnee Mission, KS 66214",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "15",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000003",
+      "name": "B'Nai Jehudah - Worship & Offices",
+      "source_type": "Synagogue",
+      "location": "12320 Nall Avenue, Leawood, KS 66209",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "3",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000004",
+      "name": "Basilica of the Immaculate Conception",
+      "source_type": "Former Cathedral, Minor Basilica",
+      "location": "Natchitoches, Louisiana, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "66",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:former_cathedral",
+        "new:minor_basilica"
+      ],
+      "rationale": "The combined type and basilica study support both a former-cathedral designation and minor-basilica status. Current cathedral status is explicitly assigned to a different church.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00012",
+        "E00013"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000005",
+      "name": "Basilica of the National Shrine of the Assumption of the Blessed Virgin Mary",
+      "source_type": "Co-Cathedral, Minor Basilica, National Shrine",
+      "location": "Baltimore, Maryland, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "80",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:co_cathedral",
+        "new:minor_basilica",
+        "new:national_shrine"
+      ],
+      "rationale": "The combined type explicitly asserts three concurrent designations. Minor basilica has direct canonical support; co-cathedral and national shrine are provisional inferences from the assigned labels and ordinary purpose. The classes are not treated as disjoint.",
+      "llm_plausibility": 0.6,
+      "evidence_refs": [
+        "E00010",
+        "E00013"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000006",
+      "name": "Cathedral of Christ the King",
+      "source_type": "Cathedral",
+      "location": "Atlanta, Georgia, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "76",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000007",
+      "name": "Cathedral of Mary Our Queen",
+      "source_type": "Cathedral",
+      "location": "Baltimore, Maryland, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "79",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000008",
+      "name": "Cathedral of Our Lady of Guadalupe",
+      "source_type": "Cathedral",
+      "location": "Anchorage, Alaska, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "72",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000009",
+      "name": "Cathedral of St. Catherine of Siena",
+      "source_type": "Cathedral",
+      "location": "Allentown, Pennsylvania, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "67",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000010",
+      "name": "Cathedral of St. Francis Xavier",
+      "source_type": "Cathedral",
+      "location": "Alexandria, Louisiana, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "65",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000011",
+      "name": "Cathedral of St. Joseph",
+      "source_type": "Cathedral",
+      "location": "Baton Rouge, Louisiana, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "81",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000012",
+      "name": "Cathedral of St. Thomas More",
+      "source_type": "Cathedral",
+      "location": "Arlington, Virginia, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "75",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000013",
+      "name": "Cathedral of the Blessed Sacrament",
+      "source_type": "Cathedral",
+      "location": "Altoona, Pennsylvania, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "68",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000014",
+      "name": "Cathedral of the Immaculate Conception",
+      "source_type": "Cathedral",
+      "location": "Albany, New York, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "64",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000015",
+      "name": "Cathedral of the Immaculate Conception",
+      "source_type": "Church",
+      "location": "Wichita, Kansas",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "57",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish",
+        "new:cathedral"
+      ],
+      "rationale": "Record-specific evidence describes this listing as both a parish community and the mother church and cathedral of the Diocese of Wichita. The parish default remains, with cathedral facility status added.",
+      "llm_plausibility": 0.75,
+      "evidence_refs": [
+        "E00005",
+        "E00006",
+        "E00007"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000016",
+      "name": "Chabad House",
+      "source_type": "Synagogue",
+      "location": "6201 Indian Creek Drive, Shawnee Mission, KS 66207",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "12",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000017",
+      "name": "Church of St. Laurence",
+      "source_type": "Former Cathedral",
+      "location": "Amarillo, Texas, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "71",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:former_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Former Cathedral and contrasts each church with a different current cathedral. That supports a former-cathedral facility designation, not current cathedral status.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000018",
+      "name": "Church of the Ascension",
+      "source_type": "Parish",
+      "location": "Neodesha",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "42",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000019",
+      "name": "Church of the Covenant",
+      "source_type": "Parish",
+      "location": "Junction City",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "34",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000020",
+      "name": "Church of the Epiphany",
+      "source_type": "Parish",
+      "location": "Independence",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "32",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000021",
+      "name": "Co-Cathedral of the Nativity of the Blessed Virgin Mary",
+      "source_type": "Co-Cathedral",
+      "location": "Juneau, Alaska, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "73",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:co_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Co-Cathedral rather than Cathedral to both churches. No further shared definition is given, so only the provisional co-cathedral facility class is used.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000022",
+      "name": "Congregation Beth Israel Abraham Voliner",
+      "source_type": "Synagogue",
+      "location": "9900 Antioch Road, Shawnee Mission, KS 66212",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "18",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000023",
+      "name": "Congregation Beth Torah",
+      "source_type": "Synagogue",
+      "location": "6100 West 127th Street, Shawnee Mission, KS 66209",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "11",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000024",
+      "name": "Congregation Emanu-El",
+      "source_type": "Synagogue",
+      "location": "7011 East Central Avenue, Wichita, KS 67206",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "13",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000025",
+      "name": "Congregation OHEV Shalom",
+      "source_type": "Synagogue",
+      "location": "5311 West 75th Street, Shawnee Mission, KS 66208",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "10",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000026",
+      "name": "Epiphany",
+      "source_type": "Parish",
+      "location": "Sedan",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "50",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000027",
+      "name": "Good Shepherd",
+      "source_type": "Parish",
+      "location": "Wichita",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "56",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000028",
+      "name": "Grace",
+      "source_type": "Parish",
+      "location": "Chanute",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "23",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000029",
+      "name": "Grace",
+      "source_type": "Parish",
+      "location": "Ottawa",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "45",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000030",
+      "name": "Grace Cathedral",
+      "source_type": "Parish",
+      "location": "Topeka",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "52",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish",
+        "new:cathedral"
+      ],
+      "rationale": "The canon states that the cathedral church is a parish and constitutes Grace Church in Topeka as the Cathedral Church of the diocese. This record therefore bears both the parish organization type and cathedral facility designation.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00001",
+        "E00002",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000031",
+      "name": "Grand York Rite of Kansas",
+      "source_type": "Synagogue",
+      "location": "320 Southwest 8th Avenue, Topeka, KS 66603",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "6",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a York Rite body in an undefined synagogue result list. No synagogue classification is supported, and no finer class is assigned from the name alone.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000032",
+      "name": "Holy Family Old Cathedral",
+      "source_type": "Former Cathedral",
+      "location": "Anchorage, Alaska, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "74",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:former_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Former Cathedral and contrasts each church with a different current cathedral. That supports a former-cathedral facility designation, not current cathedral status.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000033",
+      "name": "Karol Lawrence P Rabbi",
+      "source_type": "Synagogue",
+      "location": "4200 Southwest Munson Avenue, Topeka, KS 66604",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "8",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies an individual professional listing rather than a synagogue. Classification is abstained, without recording personal details.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000034",
+      "name": "Kehilath Israel Synagogue",
+      "source_type": "Synagogue",
+      "location": "10501 Conser Street, Shawnee Mission, KS 66212",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "2",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000035",
+      "name": "Lawrence Jewish Community Center",
+      "source_type": "Synagogue",
+      "location": "917 Highland Drive, Lawrence, KS 66044",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "17",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000036",
+      "name": "Manhattan Jewish Congregation",
+      "source_type": "Synagogue",
+      "location": "1509 Wreath Avenue, Manhattan, KS 66503",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "4",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000037",
+      "name": "Mid-Kansas Jewish Federation Inc",
+      "source_type": "Synagogue",
+      "location": "400 North Woodlawn Street Suite 8, Wichita, KS 67208",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "7",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a Jewish federation rather than a synagogue. The record is individually abstained instead of being forced under the unresolved group label.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000038",
+      "name": "Missionary Temple",
+      "source_type": "Synagogue",
+      "location": "2804 Hiawatha Street, Kansas City, KS 66104",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "5",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a missionary temple rather than a synagogue. The name is not treated as sufficient for a positive facility classification.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000039",
+      "name": "St. Aidan’s",
+      "source_type": "Parish",
+      "location": "Olathe",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "44",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000040",
+      "name": "St. Andrew’s",
+      "source_type": "Parish",
+      "location": "Derby",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "26",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000041",
+      "name": "St. Andrew’s",
+      "source_type": "Parish",
+      "location": "Emporia",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "29",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000042",
+      "name": "St. Anthony of Padua",
+      "source_type": "Church",
+      "location": "607 N. Main, Garden Plain, Kansas 67050",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "63",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000043",
+      "name": "St. David’s",
+      "source_type": "Parish",
+      "location": "Topeka",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "53",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000044",
+      "name": "St. Francis de Sales Cathedral",
+      "source_type": "Cathedral",
+      "location": "Baker City, Oregon, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "78",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000045",
+      "name": "St. Francis of Assisi",
+      "source_type": "Parish",
+      "location": "Overland Park",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "46",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000046",
+      "name": "St. John Gualbert Cathedral",
+      "source_type": "Co-Cathedral",
+      "location": "Johnstown, Pennsylvania, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "69",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:co_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Co-Cathedral rather than Cathedral to both churches. No further shared definition is given, so only the provisional co-cathedral facility class is used.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000047",
+      "name": "St. John’s",
+      "source_type": "Parish",
+      "location": "Abilene",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "19",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000048",
+      "name": "St. John’s",
+      "source_type": "Parish",
+      "location": "Parsons",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "48",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000049",
+      "name": "St. Jude’s",
+      "source_type": "Parish",
+      "location": "Wellington",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "55",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000050",
+      "name": "St. Luke’s",
+      "source_type": "Parish",
+      "location": "Shawnee",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "51",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000051",
+      "name": "St. Luke’s",
+      "source_type": "Parish",
+      "location": "Wamego",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "54",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000052",
+      "name": "St. Margaret’s",
+      "source_type": "Parish",
+      "location": "Lawrence",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "36",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000053",
+      "name": "St. Mark Church",
+      "source_type": "Church",
+      "location": "Colwich, Kansas",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "58",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000054",
+      "name": "St. Mark’s",
+      "source_type": "Parish",
+      "location": "Blue Rapids",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "22",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000055",
+      "name": "St. Martin in the Fields",
+      "source_type": "Parish",
+      "location": "Edwardsville",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "27",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000056",
+      "name": "St. Martin of Tours",
+      "source_type": "Church",
+      "location": "430 N. Main, Caldwell, Kansas 67022",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "62",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000057",
+      "name": "St. Mary Cathedral",
+      "source_type": "Cathedral",
+      "location": "Austin, Texas, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "77",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000058",
+      "name": "St. Mary – Aleppo",
+      "source_type": "Church",
+      "location": "Garden Plain, Kansas",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "60",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000059",
+      "name": "St. Mary’s",
+      "source_type": "Parish",
+      "location": "Galena",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "30",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000060",
+      "name": "St. Mary’s Cathedral",
+      "source_type": "Cathedral",
+      "location": "Amarillo, Texas, USA",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "70",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000061",
+      "name": "St. Matthew’s",
+      "source_type": "Parish",
+      "location": "Newton",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "43",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000062",
+      "name": "St. Michael and All Angels",
+      "source_type": "Parish",
+      "location": "Mission",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "41",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000063",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Clay Center",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "24",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000064",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Coffeyville",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "25",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000065",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Kansas City",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "35",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000066",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Leavenworth",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "38",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000067",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Manhattan",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "39",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000068",
+      "name": "St. Paul’s",
+      "source_type": "Parish",
+      "location": "Marysville",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "40",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000069",
+      "name": "St. Peter’s",
+      "source_type": "Parish",
+      "location": "Pittsburg",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "49",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000070",
+      "name": "St. Teresa's Catholic Church",
+      "source_type": "Church",
+      "location": "Hutchinson, Kansas",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "59",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000071",
+      "name": "St. Thomas the Apostle",
+      "source_type": "Parish",
+      "location": "Overland Park",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "47",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000072",
+      "name": "St. Thomas’",
+      "source_type": "Parish",
+      "location": "Holton",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "31",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000073",
+      "name": "St. Timothy’s",
+      "source_type": "Parish",
+      "location": "Iola",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "33",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000074",
+      "name": "St. Vincent de Paul",
+      "source_type": "Church",
+      "location": "123 N. Andover Rd., Andover, Kansas 67002",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "61",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000075",
+      "name": "Torah Learning Center",
+      "source_type": "Synagogue",
+      "location": "8800 West 103rd Street, Shawnee Mission, KS 66212",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "16",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a Torah learning center rather than a synagogue. Individual abstention is used rather than inferring a worship-facility type.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000076",
+      "name": "Trinity",
+      "source_type": "Parish",
+      "location": "Arkansas City",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "20",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000077",
+      "name": "Trinity",
+      "source_type": "Parish",
+      "location": "Atchison",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "21",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000078",
+      "name": "Trinity",
+      "source_type": "Parish",
+      "location": "El Dorado",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "28",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000079",
+      "name": "Trinity",
+      "source_type": "Parish",
+      "location": "Lawrence",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "37",
+      "source_group": "HousesOfWorship",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000080",
+      "name": "Trumpets of Yahveh",
+      "source_type": "Synagogue",
+      "location": "423 State Street, Augusta, KS 67010",
+      "state": "",
+      "source_file": "HousesOfWorship.csv",
+      "source_row": "9",
+      "source_group": "HousesOfWorship",
+      "targets": [],
+      "rationale": "Scoped evidence identifies an organization other than a synagogue. No established or provisional class is assigned from that identification alone.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "record_override"
+    }
+  ],
+  "source_mappings": [
+    {
+      "group_id": "G001",
+      "normalized_label": "Cathedral",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Cathedral",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G002",
+      "normalized_label": "Catholic parish",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Church",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G003",
+      "normalized_label": "Co-cathedral",
+      "targets": [
+        "new:co_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Co-Cathedral rather than Cathedral to both churches. No further shared definition is given, so only the provisional co-cathedral facility class is used.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Co-Cathedral",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G004",
+      "normalized_label": "Co-cathedral, minor basilica, and national shrine",
+      "targets": [
+        "new:co_cathedral",
+        "new:minor_basilica",
+        "new:national_shrine"
+      ],
+      "rationale": "The combined type explicitly asserts three concurrent designations. Minor basilica has direct canonical support; co-cathedral and national shrine are provisional inferences from the assigned labels and ordinary purpose. The classes are not treated as disjoint.",
+      "llm_plausibility": 0.6,
+      "evidence_refs": [
+        "E00010",
+        "E00013"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Co-Cathedral, Minor Basilica, National Shrine",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G005",
+      "normalized_label": "Former cathedral",
+      "targets": [
+        "new:former_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Former Cathedral and contrasts each church with a different current cathedral. That supports a former-cathedral facility designation, not current cathedral status.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Former Cathedral",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G006",
+      "normalized_label": "Former cathedral and minor basilica",
+      "targets": [
+        "new:former_cathedral",
+        "new:minor_basilica"
+      ],
+      "rationale": "The combined type and basilica study support both a former-cathedral designation and minor-basilica status. Current cathedral status is explicitly assigned to a different church.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00012",
+        "E00013"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Former Cathedral, Minor Basilica",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G007",
+      "normalized_label": "Episcopal Diocese of Kansas parish",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ],
+      "source_group": "HousesOfWorship",
+      "source_type": "Parish",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G008",
+      "normalized_label": "Synagogue",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [],
+      "source_group": "HousesOfWorship",
+      "source_type": "Synagogue",
+      "status": "unresolved"
+    }
+  ],
+  "source_group_summary": [
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Cathedral",
+      "record_count": 12
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Church",
+      "record_count": 7
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Co-Cathedral",
+      "record_count": 2
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Co-Cathedral, Minor Basilica, National Shrine",
+      "record_count": 1
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Former Cathedral",
+      "record_count": 2
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Former Cathedral, Minor Basilica",
+      "record_count": 1
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Parish",
+      "record_count": 38
+    },
+    {
+      "source_group": "HousesOfWorship",
+      "source_type": "Synagogue",
+      "record_count": 17
+    }
+  ],
+  "evidence_file": "generated/mapping_evidence.json",
+  "web_research": true,
+  "relational_patterns_file": "generated/relational_patterns.json",
+  "metadata_file": "generated/enriched_records.json"
+}

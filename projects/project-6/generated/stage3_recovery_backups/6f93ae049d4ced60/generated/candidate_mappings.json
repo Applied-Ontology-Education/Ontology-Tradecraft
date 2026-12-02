@@ -1,0 +1,3160 @@
+{
+  "version": "production_semantic_v1",
+  "workflow": "source_type_defaults_v6",
+  "status": "provisional",
+  "model": "grok-4.7",
+  "input_signature": "input_000001",
+  "new_classes": [
+    {
+      "id": "new:secure_custody_facility",
+      "label": "Secure Custody Facility",
+      "definition": "A Facility that is designed for the custody of persons who are legally confined or detained.",
+      "parent": "https://www.commoncoreontologies.org/ont00000192",
+      "alternative_labels": [
+        "Custodial Facility"
+      ],
+      "rationale": "Inferred genus for the supported confinement and detention kinds. It is not itself a source type; narrower classes carry the evidenced differentiae.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002",
+        "E00011"
+      ]
+    },
+    {
+      "id": "new:correctional_facility",
+      "label": "Correctional Facility",
+      "definition": "A Secure Custody Facility that is operationally designated for correctional confinement of incarcerated persons and is partitioned from a detention facility.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Correctional Institution"
+      ],
+      "rationale": "The locator and visitation guidance supply an operational partition, not merely a name. The confinement differentia is inferred from that partition and ordinary correctional usage; no shared evidence states a single custody level or sentence rule for every listed site.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ]
+    },
+    {
+      "id": "new:detention_facility",
+      "label": "Detention Facility",
+      "definition": "A Secure Custody Facility that is operationally designated for detention and is partitioned from a correctional facility.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Detention Center"
+      ],
+      "rationale": "Shared listings establish an operational detention partition. The definition does not assert adult pretrial status, because that narrower role is not supported for every member.",
+      "llm_plausibility": 0.75,
+      "evidence_refs": [
+        "E00002",
+        "E00003"
+      ]
+    },
+    {
+      "id": "new:booking_and_intake_facility",
+      "label": "Booking and Intake Facility",
+      "definition": "A Detention Facility that is designated to receive arrestees from law enforcement and begin booking, and that is not designated to maintain detainees for an extended period.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [
+        "Intake Facility"
+      ],
+      "rationale": "Record evidence supports a short-stay booking purpose distinct from extended detention. This is a supported subtype, not a group-wide differentia.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00006"
+      ]
+    },
+    {
+      "id": "new:federal_pretrial_detention_facility",
+      "label": "Federal Pretrial Detention Facility",
+      "definition": "A Detention Facility that is designated to house pretrial detainees for a federal detention authority, with release or transfer to federal prison rather than designation for state sentenced confinement.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [],
+      "rationale": "The federal pretrial detention and transfer pattern is an evidenced function, not an operator-only distinction. Custody level is not used as the differentia.",
+      "llm_plausibility": 0.85,
+      "evidence_refs": [
+        "E00007"
+      ]
+    },
+    {
+      "id": "new:youth_detention_facility",
+      "label": "Youth Detention Facility",
+      "definition": "A Detention Facility that is designated for detention of juveniles or youthful incarcerated persons rather than for ordinary adult pretrial detention.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [
+        "Youth Detention Center"
+      ],
+      "rationale": "The published title and visiting rules support youth detention as the intended function. That role is not inferred for the other detention listings.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00009"
+      ]
+    },
+    {
+      "id": "new:pretrial_intake_and_classification_facility",
+      "label": "Pretrial Intake and Classification Facility",
+      "definition": "A Detention Facility that is designated for pretrial intake and classification of persons in custody.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [],
+      "rationale": "Current official description supports pretrial intake and classification. Former sentenced intake is historical and is not part of the differentia.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00008"
+      ]
+    },
+    {
+      "id": "new:specialized_offender_treatment_facility",
+      "label": "Specialized Offender Treatment Facility",
+      "definition": "A Correctional Facility that is designated to deliver specialized treatment to offenders, including services for serious mental illness.",
+      "parent": "new:correctional_facility",
+      "alternative_labels": [],
+      "rationale": "Patuxent is explicitly a correctional facility with specialized treatment, not a pretrial booking facility. Security level is not used as the differentia.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ]
+    },
+    {
+      "id": "new:prison",
+      "label": "Prison",
+      "definition": "A Secure Custody Facility that is designated as a prison for confinement of sentenced inmates, rather than as a detention facility, intermediate sanction facility, or separately typed specialized facility.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Secure Prison"
+      ],
+      "rationale": "CID names secure prisons as a managed kind, and the directory assigns Prison to this group. The division-level jail description is not treated as making every member a state jail; evidenced exceptions are overridden.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ]
+    },
+    {
+      "id": "new:state_jail_facility",
+      "label": "State Jail Facility",
+      "definition": "A Secure Custody Facility that an official correctional authority designates as a state jail for sentenced confinement, rather than treating a prison directory label as exhausting that designation.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "State Jail"
+      ],
+      "rationale": "Official listings identify particular units as state jails. The sentence-purpose wording is an ordinary-domain inference; the evidence does not state a statutory sentence rule, so none is added.",
+      "llm_plausibility": 0.66,
+      "evidence_refs": [
+        "E00025",
+        "E00026",
+        "E00031",
+        "E00032"
+      ]
+    },
+    {
+      "id": "new:correctional_innovation_facility",
+      "label": "Correctional Innovation Facility",
+      "definition": "A Prison that is designated as an innovation unit to provide a distinct approach to rehabilitation and reintegration.",
+      "parent": "new:prison",
+      "alternative_labels": [
+        "Innovation Unit"
+      ],
+      "rationale": "CID expressly identifies Bartlett as an innovation unit while it remains directory-typed Prison. The program distinction is a designated facility role, not a name-only split.",
+      "llm_plausibility": 0.67,
+      "evidence_refs": [
+        "E00024"
+      ]
+    },
+    {
+      "id": "new:intermediate_sanction_facility",
+      "label": "Intermediate Sanction Facility",
+      "definition": "A Secure Custody Facility that is designated to confine offenders under active supervision who have violated parole or mandatory-supervision conditions and who have no pending charges or significant medical or intellectual disabilities, as a short-term alternative to revocation.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "ISF"
+      ],
+      "rationale": "The Board definition and TDCJ program description give a genus-differentia for the ISF kind. Track lengths are program details and are not made necessary conditions.",
+      "llm_plausibility": 0.88,
+      "evidence_refs": [
+        "E00010",
+        "E00016",
+        "E00017"
+      ]
+    },
+    {
+      "id": "new:substance_abuse_felony_punishment_facility",
+      "label": "Substance Abuse Felony Punishment Facility",
+      "definition": "A Secure Custody Facility that is designated to confine offenders for an in-facility substance-use treatment program imposed as community supervision in lieu of prison or state jail, or as a parole modification, followed by required post-release substance-use aftercare.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "SAFPF"
+      ],
+      "rationale": "TDCJ and Board descriptions define the facility kind by in-facility substance-use punishment and aftercare. Stated durations are general and are not universal axioms.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00036",
+        "E00037"
+      ]
+    },
+    {
+      "id": "new:developmental_disabilities_program_facility",
+      "label": "Developmental Disabilities Program Facility",
+      "definition": "A Secure Custody Facility that is designated to assist and treat developmentally disabled offenders so they can acquire skills for functioning in a less restrictive environment.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "DDP Facility"
+      ],
+      "rationale": "The program purpose and Hodge's establishment for that purpose support the kind. Separate general-population housing blocks any axiom that every resident is in the program.",
+      "llm_plausibility": 0.81,
+      "evidence_refs": [
+        "E00010",
+        "E00013",
+        "E00014"
+      ]
+    },
+    {
+      "id": "new:geriatric_confinement_facility",
+      "label": "Geriatric Confinement Facility",
+      "definition": "A Secure Custody Facility that is designated to confine older inmates and to transfer inmates with complicated medical or mental health problems to other facilities.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Geriatric Facility"
+      ],
+      "rationale": "Duncan is explicitly a geriatric facility for primarily healthy older inmates, distinct from medical facilities. The transfer clause keeps the definition from implying hospital-level care.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00011",
+        "E00015"
+      ]
+    },
+    {
+      "id": "new:correctional_medical_facility",
+      "label": "Correctional Medical Facility",
+      "definition": "A Healthcare Facility that is designated to provide medical care to persons in correctional custody and is managed as a medical facility kind rather than as a prison.",
+      "parent": "https://www.commoncoreontologies.org/ont00000055",
+      "alternative_labels": [
+        "Medical Facility"
+      ],
+      "rationale": "CID distinguishes medical facilities from prisons, and the directory types both members Medical. Hospital versus infirmary housing is record-specific and is not forced into this shared differentia.",
+      "llm_plausibility": 0.7,
+      "evidence_refs": [
+        "E00011",
+        "E00018"
+      ]
+    },
+    {
+      "id": "new:correctional_medical_housing_facility",
+      "label": "Correctional Medical Housing Facility",
+      "definition": "A Correctional Medical Facility that is designated to confine offenders for medical, mental health, or hospice care and that has infirmary or assisted-living capacity.",
+      "parent": "new:correctional_medical_facility",
+      "alternative_labels": [],
+      "rationale": "Young is described as a medical confinement setting with infirmary and assisted-living capacity. Sex composition and pregnancy housing are not used as differentiae.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00020"
+      ]
+    },
+    {
+      "id": "new:correctional_psychiatric_facility",
+      "label": "Correctional Psychiatric Facility",
+      "definition": "A Healthcare Facility that is designated to provide psychiatric care to persons in correctional custody.",
+      "parent": "https://www.commoncoreontologies.org/ont00000055",
+      "alternative_labels": [
+        "Psychiatric Unit"
+      ],
+      "rationale": "Psychiatric function is independently evidenced for particular prison-typed units and is not implied by the Prison label. Inpatient status is separated where unsupported.",
+      "llm_plausibility": 0.72,
+      "evidence_refs": [
+        "E00027",
+        "E00028"
+      ]
+    },
+    {
+      "id": "new:inpatient_correctional_psychiatric_facility",
+      "label": "Inpatient Correctional Psychiatric Facility",
+      "definition": "A Correctional Psychiatric Facility that is designated to provide inpatient psychiatric care.",
+      "parent": "new:correctional_psychiatric_facility",
+      "alternative_labels": [],
+      "rationale": "Skyview is identified as an inpatient psychiatric facility. That inpatient differentia is not stated for Montford.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00028"
+      ]
+    },
+    {
+      "id": "new:prison_isf_compound_facility",
+      "label": "Prison and Intermediate Sanction Compound Facility",
+      "definition": "A Secure Custody Facility that combines a prison-typed confinement component with a distinct intermediate-sanction component and is not wholly either component.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Prison/ISF"
+      ],
+      "rationale": "The compound directory type and separate ISF bed counts support both components without collapsing either unit wholly into Prison or ISF.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00010",
+        "E00029",
+        "E00030"
+      ]
+    },
+    {
+      "id": "new:multi_use_correctional_facility",
+      "label": "Multi-Use Correctional Facility",
+      "definition": "A Secure Custody Facility that is designated to operate more than one confinement or treatment program for residents with varied sentence terms and needs, including intermediate-sanction beds and a substance-abuse felony punishment therapeutic community, rather than a single confinement program.",
+      "parent": "new:secure_custody_facility",
+      "alternative_labels": [
+        "Multi-Use Treatment Facility"
+      ],
+      "rationale": "Separate ISF capacity and a SAFP therapeutic community support multi-program purpose. Private operation and co-gender status are evidenced but are not the differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00033",
+        "E00034",
+        "E00035"
+      ]
+    }
+  ],
+  "instance_mappings": [
+    {
+      "record_id": "rec_000001",
+      "name": "Baltimore Central Booking and Intake Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "2",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:booking_and_intake_facility"
+      ],
+      "rationale": "Intake facility that receives arrestees, begins booking, and does not maintain detainees for an extended period.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00006"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000002",
+      "name": "Baltimore City Correctional Center",
+      "source_type": "Correctional Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "7",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000003",
+      "name": "Central Maryland Correctional Facility (Formerly CLF)",
+      "source_type": "Correctional Facility",
+      "location": "Sykesville",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "8",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000004",
+      "name": "Chesapeake Detention Facility (Formerly MCAC)",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "3",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:federal_pretrial_detention_facility"
+      ],
+      "rationale": "Houses federal pretrial detainees and releases or transfers them to federal prison rather than state sentenced confinement.",
+      "llm_plausibility": 0.85,
+      "evidence_refs": [
+        "E00007"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000005",
+      "name": "Dorsey Run Correctional Facility",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "9",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000006",
+      "name": "Eastern Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Westover",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "10",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000007",
+      "name": "Jessup Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "11",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000008",
+      "name": "Maryland Correctional Institution - Hagerstown",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "12",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000009",
+      "name": "Maryland Correctional Institution for Women",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "13",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000010",
+      "name": "Maryland Correctional Training Center",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "14",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000011",
+      "name": "Maryland Reception, Diagnostic and Classification Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "4",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:pretrial_intake_and_classification_facility"
+      ],
+      "rationale": "Currently described as a pretrial intake and classification facility. Its former sentenced-intake role is not treated as the present kind.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00008"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000012",
+      "name": "Metropolitan Transition Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "5",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a detention facility. Adult pretrial status is not asserted for the whole group because member functions differ.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00002",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000013",
+      "name": "North Branch Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Cumberland",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "15",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000014",
+      "name": "Patuxent Institution",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "16",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:specialized_offender_treatment_facility"
+      ],
+      "rationale": "Described as a correctional facility providing specialized offender treatment, including serious mental illness services, not as pretrial booking.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000015",
+      "name": "Roxbury Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "17",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000016",
+      "name": "Western Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Cumberland",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "18",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000017",
+      "name": "Youth Detention Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "6",
+      "source_group": "MarylandCorrections",
+      "targets": [
+        "new:youth_detention_facility"
+      ],
+      "rationale": "Published function is youth detention for juveniles and youthful incarcerated persons, not ordinary adult pretrial detention.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00009"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000018",
+      "name": "Allred",
+      "source_type": "Prison",
+      "location": "Iowa Park",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "2",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000019",
+      "name": "Bartlett",
+      "source_type": "Prison",
+      "location": "Bartlett",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "3",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison",
+        "new:correctional_innovation_facility"
+      ],
+      "rationale": "Remains directory-typed Prison and is expressly identified as an innovation unit for rehabilitation and reintegration.",
+      "llm_plausibility": 0.67,
+      "evidence_refs": [
+        "E00024"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000020",
+      "name": "Baten",
+      "source_type": "ISF",
+      "location": "Pampa",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "4",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:intermediate_sanction_facility"
+      ],
+      "rationale": "The expanded ISF code, CID facility kind, and Board definition support the same sanction-confinement kind for both members.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00016",
+        "E00017"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000021",
+      "name": "Bell",
+      "source_type": "Pre-Release",
+      "location": "Cleveland",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "5",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000022",
+      "name": "Beto",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "6",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000023",
+      "name": "Boyd",
+      "source_type": "Prison",
+      "location": "Teague",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "7",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000024",
+      "name": "Bradshaw",
+      "source_type": "Prison/ISF",
+      "location": "Henderson",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "8",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison_isf_compound_facility",
+        "new:state_jail_facility"
+      ],
+      "rationale": "Prison/ISF typing remains, and a Board list additionally identifies Bradshaw as a state jail.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00031"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000025",
+      "name": "Bridgeport",
+      "source_type": "Prison",
+      "location": "Bridgeport",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "9",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000026",
+      "name": "Briscoe",
+      "source_type": "Prison",
+      "location": "Dilley",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "10",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000027",
+      "name": "Byrd",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "11",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000028",
+      "name": "Clemens",
+      "source_type": "Prison",
+      "location": "Brazoria",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "12",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000029",
+      "name": "Clements",
+      "source_type": "Prison",
+      "location": "Amarillo",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "13",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000030",
+      "name": "Coffield",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "14",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000031",
+      "name": "Cole",
+      "source_type": "Prison",
+      "location": "Bonham",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "15",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "A Board unit list identifies this unit as a state jail, so the Prison directory label is not retained as its kind.",
+      "llm_plausibility": 0.7,
+      "evidence_refs": [
+        "E00026"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000032",
+      "name": "Coleman",
+      "source_type": "Prison",
+      "location": "Lockhart",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "16",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000033",
+      "name": "Connally",
+      "source_type": "Prison",
+      "location": "Kenedy",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "17",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000034",
+      "name": "Cotulla",
+      "source_type": "Prison",
+      "location": "Cotulla",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "18",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000035",
+      "name": "Crain",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "19",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000036",
+      "name": "Dalby",
+      "source_type": "Prison",
+      "location": "Post",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "20",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000037",
+      "name": "Dalhart",
+      "source_type": "Prison",
+      "location": "Dalhart",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "21",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000038",
+      "name": "Daniel",
+      "source_type": "Prison",
+      "location": "Snyder",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "22",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000039",
+      "name": "Diboll",
+      "source_type": "Pre-Release",
+      "location": "Diboll",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "23",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000040",
+      "name": "Dominguez",
+      "source_type": "Prison",
+      "location": "San Antonio",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "24",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000041",
+      "name": "Duncan",
+      "source_type": "Geriatric Facility",
+      "location": "Diboll",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "25",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:geriatric_confinement_facility"
+      ],
+      "rationale": "The sole member is described as a geriatric facility for primarily healthy older inmates, with complicated cases transferred. It is not mapped to a medical facility.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00011",
+        "E00015"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000042",
+      "name": "East Texas Treatment Facility",
+      "source_type": "Private Multi-Use",
+      "location": "Henderson",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "26",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:multi_use_correctional_facility"
+      ],
+      "rationale": "Multiple programs and separate ISF capacity support multi-use treatment confinement. It is not classified wholly as an ISF or SAFPF, and private operation is not the differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00011",
+        "E00033",
+        "E00034",
+        "E00035"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000043",
+      "name": "Ellis",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "27",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000044",
+      "name": "Estelle",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "28",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000045",
+      "name": "Estes",
+      "source_type": "Pre-Release",
+      "location": "Venus",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "29",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000046",
+      "name": "Ferguson",
+      "source_type": "Prison",
+      "location": "Midway",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "30",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000047",
+      "name": "Formby",
+      "source_type": "Prison",
+      "location": "Plainview",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "31",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000048",
+      "name": "Fort Stockton",
+      "source_type": "Prison",
+      "location": "Fort Stockton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "32",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000049",
+      "name": "Garza East",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "33",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000050",
+      "name": "Garza West",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "34",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000051",
+      "name": "Gist",
+      "source_type": "Prison",
+      "location": "Beaumont",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "35",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000052",
+      "name": "Glossbrenner",
+      "source_type": "SAFPF",
+      "location": "San Diego",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "36",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The expanded code, CID kind, and Board and TDCJ definitions support one substance-use felony punishment facility kind for every member.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00036",
+        "E00037"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000053",
+      "name": "Goodman",
+      "source_type": "Prison/ISF",
+      "location": "Jasper",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "37",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison_isf_compound_facility"
+      ],
+      "rationale": "The compound type and separate ISF capacities apply to every member. Members are not mapped wholly to Prison or wholly to ISF.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00010",
+        "E00029",
+        "E00030"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000054",
+      "name": "Goree",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "38",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000055",
+      "name": "Gurney",
+      "source_type": "Prison",
+      "location": "Palestine",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "39",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000056",
+      "name": "Halbert",
+      "source_type": "SAFPF",
+      "location": "Burnet",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "40",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The expanded code, CID kind, and Board and TDCJ definitions support one substance-use felony punishment facility kind for every member.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00036",
+        "E00037"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000057",
+      "name": "Hamilton",
+      "source_type": "Pre-Release",
+      "location": "Bryan",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "41",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000058",
+      "name": "Havins",
+      "source_type": "Pre-Release",
+      "location": "Brownwood",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "42",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000059",
+      "name": "Henley",
+      "source_type": "Prison/ISF",
+      "location": "Dayton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "43",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison_isf_compound_facility",
+        "new:state_jail_facility"
+      ],
+      "rationale": "Prison/ISF typing remains, and the annual review additionally names Henley a state jail.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00032"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000060",
+      "name": "Hightower",
+      "source_type": "Prison",
+      "location": "Dayton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "44",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000061",
+      "name": "Hilltop",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "45",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000062",
+      "name": "Hobby",
+      "source_type": "Prison",
+      "location": "Marlin",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "46",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000063",
+      "name": "Hodge",
+      "source_type": "DDP",
+      "location": "Rusk",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "47",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:developmental_disabilities_program_facility"
+      ],
+      "rationale": "DDP is an expanded, separately managed facility kind, and Hodge is established for that program. Mixed housing does not remove the facility designation.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00013",
+        "E00014"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000064",
+      "name": "Holliday",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "48",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000065",
+      "name": "Hospital Galveston",
+      "source_type": "Medical",
+      "location": "Galveston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "49",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00001098",
+        "new:correctional_medical_facility"
+      ],
+      "rationale": "Explicitly an acute-care hospital providing inpatient and outpatient care to correctional inmates, so Hospital is added without dropping the medical-facility kind.",
+      "llm_plausibility": 0.88,
+      "evidence_refs": [
+        "E00019"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000066",
+      "name": "Hughes",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "50",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000067",
+      "name": "Huntsville",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "51",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000068",
+      "name": "Hutchins",
+      "source_type": "Prison",
+      "location": "Dallas",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "52",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "A Board unit list identifies this unit as a state jail, so the Prison directory label is not retained as its kind.",
+      "llm_plausibility": 0.7,
+      "evidence_refs": [
+        "E00026"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000069",
+      "name": "Jester III",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "53",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000070",
+      "name": "Johnston",
+      "source_type": "SAFPF",
+      "location": "Winnsboro",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "54",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The expanded code, CID kind, and Board and TDCJ definitions support one substance-use felony punishment facility kind for every member.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00036",
+        "E00037"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000071",
+      "name": "Jordan",
+      "source_type": "Prison",
+      "location": "Pampa",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "55",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000072",
+      "name": "Kegans",
+      "source_type": "ISF",
+      "location": "Houston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "56",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:intermediate_sanction_facility"
+      ],
+      "rationale": "The expanded ISF code, CID facility kind, and Board definition support the same sanction-confinement kind for both members.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00016",
+        "E00017"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000073",
+      "name": "Kyle",
+      "source_type": "Prison",
+      "location": "Kyle",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "57",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000074",
+      "name": "LeBlanc",
+      "source_type": "Pre-Release",
+      "location": "Beaumont",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "58",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000075",
+      "name": "Lewis",
+      "source_type": "Prison",
+      "location": "Woodville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "59",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000076",
+      "name": "Lindsey",
+      "source_type": "Prison",
+      "location": "Jacksboro",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "60",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000077",
+      "name": "Lopez",
+      "source_type": "Prison",
+      "location": "Edinburg",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "61",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000078",
+      "name": "Luther",
+      "source_type": "Prison",
+      "location": "Navasota",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "62",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000079",
+      "name": "Lychner",
+      "source_type": "Prison",
+      "location": "Humble",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "63",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000080",
+      "name": "Lynaugh",
+      "source_type": "Prison",
+      "location": "Fort Stockton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "64",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000081",
+      "name": "Marlin",
+      "source_type": "Prison",
+      "location": "Marlin",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "65",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000082",
+      "name": "McConnell",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "66",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000083",
+      "name": "Mechler",
+      "source_type": "Prison",
+      "location": "Tulia",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "67",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000084",
+      "name": "Memorial",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "68",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000085",
+      "name": "Michael",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "69",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000086",
+      "name": "Middleton",
+      "source_type": "Prison",
+      "location": "Abilene",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "70",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000087",
+      "name": "Montford",
+      "source_type": "Prison",
+      "location": "Lubbock",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "71",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison",
+        "new:correctional_psychiatric_facility"
+      ],
+      "rationale": "Listed as a psychiatric unit in addition to the prison directory type; inpatient status is not stated.",
+      "llm_plausibility": 0.7,
+      "evidence_refs": [
+        "E00027"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000088",
+      "name": "Moore, B.",
+      "source_type": "Prison",
+      "location": "Overton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "72",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000089",
+      "name": "Moore, C.",
+      "source_type": "Prison",
+      "location": "Bonham",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "73",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000090",
+      "name": "Murray",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "74",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000091",
+      "name": "Ney",
+      "source_type": "Prison",
+      "location": "Hondo",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "75",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000092",
+      "name": "O'Daniel",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "76",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000093",
+      "name": "Pack",
+      "source_type": "Prison",
+      "location": "Navasota",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "77",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000094",
+      "name": "Plane",
+      "source_type": "Prison",
+      "location": "Dayton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "78",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000095",
+      "name": "Polunsky",
+      "source_type": "Prison",
+      "location": "Livingston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "79",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000096",
+      "name": "Powledge",
+      "source_type": "Prison",
+      "location": "Palestine",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "80",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000097",
+      "name": "Ramsey",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "81",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000098",
+      "name": "Roach",
+      "source_type": "Prison",
+      "location": "Childress",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "82",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000099",
+      "name": "Robertson",
+      "source_type": "Prison",
+      "location": "Abilene",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "83",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000100",
+      "name": "San Saba",
+      "source_type": "Prison",
+      "location": "San Saba",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "84",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000101",
+      "name": "Sanchez",
+      "source_type": "Prison",
+      "location": "El Paso",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "85",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000102",
+      "name": "Sayle",
+      "source_type": "SAFPF",
+      "location": "Breckenridge",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "86",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The expanded code, CID kind, and Board and TDCJ definitions support one substance-use felony punishment facility kind for every member.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00036",
+        "E00037"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000103",
+      "name": "Scott",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "87",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000104",
+      "name": "Segovia",
+      "source_type": "Pre-Release",
+      "location": "Edinburg",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "88",
+      "source_group": "TexasCorrections",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "status": "unresolved",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000105",
+      "name": "Skyview",
+      "source_type": "Prison",
+      "location": "Rusk",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "89",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison",
+        "new:inpatient_correctional_psychiatric_facility"
+      ],
+      "rationale": "Identified as an inpatient psychiatric facility, a function not given by the Prison directory type alone.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00028"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000106",
+      "name": "Smith",
+      "source_type": "Prison",
+      "location": "Lamesa",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "90",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000107",
+      "name": "Stevenson",
+      "source_type": "Prison",
+      "location": "Cuero",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "91",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000108",
+      "name": "Stiles",
+      "source_type": "Prison",
+      "location": "Beaumont",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "92",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000109",
+      "name": "Stringfellow",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "93",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000110",
+      "name": "Telford",
+      "source_type": "Prison",
+      "location": "New Boston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "94",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000111",
+      "name": "Terrell",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "95",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000112",
+      "name": "Torres",
+      "source_type": "Prison",
+      "location": "Hondo",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "96",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000113",
+      "name": "Travis",
+      "source_type": "Prison",
+      "location": "Austin",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "97",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000114",
+      "name": "Vance",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "98",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000115",
+      "name": "Wainwright",
+      "source_type": "Prison",
+      "location": "Lovelady",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "99",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000116",
+      "name": "Wallace",
+      "source_type": "Prison",
+      "location": "Colorado City",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "100",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000117",
+      "name": "Wheeler",
+      "source_type": "Prison",
+      "location": "Plainview",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "101",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000118",
+      "name": "Willacy",
+      "source_type": "Prison",
+      "location": "Raymondville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "102",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000119",
+      "name": "Woodman",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "103",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:state_jail_facility"
+      ],
+      "rationale": "Official annual review names this unit a state jail despite the Prison directory type.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00025"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    },
+    {
+      "record_id": "rec_000120",
+      "name": "Wynne",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "104",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "status": "proposed",
+      "mapping_origin": "source_group"
+    },
+    {
+      "record_id": "rec_000121",
+      "name": "Young",
+      "source_type": "Medical",
+      "location": "Dickinson",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "105",
+      "source_group": "TexasCorrections",
+      "targets": [
+        "new:correctional_medical_housing_facility"
+      ],
+      "rationale": "A confinement setting for medical, mental health, and hospice needs with infirmary and assisted-living capacity, not described as an acute-care hospital.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00020"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_override"
+    }
+  ],
+  "source_mappings": [
+    {
+      "group_id": "G001",
+      "normalized_label": "Correctional Facility",
+      "targets": [
+        "new:correctional_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a correctional facility, distinct from detention facilities. A narrower treatment role is evidenced for only one member and is overridden.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ],
+      "source_group": "MarylandCorrections",
+      "source_type": "Correctional Facility",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G002",
+      "normalized_label": "Detention Facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Every member is operationally grouped as a detention facility. Adult pretrial status is not asserted for the whole group because member functions differ.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00002",
+        "E00003"
+      ],
+      "source_group": "MarylandCorrections",
+      "source_type": "Detention Facility",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G003",
+      "normalized_label": "Developmental Disabilities Program Facility",
+      "targets": [
+        "new:developmental_disabilities_program_facility"
+      ],
+      "rationale": "DDP is an expanded, separately managed facility kind, and Hodge is established for that program. Mixed housing does not remove the facility designation.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00013",
+        "E00014"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "DDP",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G004",
+      "normalized_label": "Geriatric Facility",
+      "targets": [
+        "new:geriatric_confinement_facility"
+      ],
+      "rationale": "The sole member is described as a geriatric facility for primarily healthy older inmates, with complicated cases transferred. It is not mapped to a medical facility.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00011",
+        "E00015"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Geriatric Facility",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G005",
+      "normalized_label": "Intermediate Sanction Facility",
+      "targets": [
+        "new:intermediate_sanction_facility"
+      ],
+      "rationale": "The expanded ISF code, CID facility kind, and Board definition support the same sanction-confinement kind for both members.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00016",
+        "E00017"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "ISF",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G006",
+      "normalized_label": "Medical Facility",
+      "targets": [
+        "new:correctional_medical_facility"
+      ],
+      "rationale": "Shared evidence supports a correctional medical-facility kind distinct from Prison, but not a hospital or housing subtype for both members.",
+      "llm_plausibility": 0.69,
+      "evidence_refs": [
+        "E00011",
+        "E00018"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Medical",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G007",
+      "normalized_label": "Pre-Release Facility",
+      "targets": [],
+      "rationale": "Pre-release is a named managed kind, but shared evidence explicitly lacks one differentia covering program, custody, or population for every typed unit. No class is asserted.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00011",
+        "E00022"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Pre-Release",
+      "status": "unresolved"
+    },
+    {
+      "group_id": "G008",
+      "normalized_label": "Prison",
+      "targets": [
+        "new:prison"
+      ],
+      "rationale": "The directory type and CID secure-prison kind support a provisional prison mapping. Known state-jail, psychiatric, and innovation exceptions are overridden rather than weakening the remaining members into Facility alone.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00011",
+        "E00012",
+        "E00023"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Prison",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G009",
+      "normalized_label": "Prison/Intermediate Sanction Facility",
+      "targets": [
+        "new:prison_isf_compound_facility"
+      ],
+      "rationale": "The compound type and separate ISF capacities apply to every member. Members are not mapped wholly to Prison or wholly to ISF.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00010",
+        "E00029",
+        "E00030"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Prison/ISF",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G010",
+      "normalized_label": "Multi-Use Correctional Facility",
+      "targets": [
+        "new:multi_use_correctional_facility"
+      ],
+      "rationale": "Multiple programs and separate ISF capacity support multi-use treatment confinement. It is not classified wholly as an ISF or SAFPF, and private operation is not the differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00011",
+        "E00033",
+        "E00034",
+        "E00035"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "Private Multi-Use",
+      "status": "proposed"
+    },
+    {
+      "group_id": "G011",
+      "normalized_label": "Substance Abuse Felony Punishment Facility",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The expanded code, CID kind, and Board and TDCJ definitions support one substance-use felony punishment facility kind for every member.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00010",
+        "E00011",
+        "E00036",
+        "E00037"
+      ],
+      "source_group": "TexasCorrections",
+      "source_type": "SAFPF",
+      "status": "proposed"
+    }
+  ],
+  "source_group_summary": [
+    {
+      "source_group": "MarylandCorrections",
+      "source_type": "Correctional Facility",
+      "record_count": 12
+    },
+    {
+      "source_group": "MarylandCorrections",
+      "source_type": "Detention Facility",
+      "record_count": 5
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "DDP",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Geriatric Facility",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "ISF",
+      "record_count": 2
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Medical",
+      "record_count": 2
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Pre-Release",
+      "record_count": 7
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Prison",
+      "record_count": 83
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Prison/ISF",
+      "record_count": 3
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Private Multi-Use",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "SAFPF",
+      "record_count": 4
+    }
+  ],
+  "evidence_file": "generated/mapping_evidence.json",
+  "web_research": true,
+  "relational_patterns_file": "generated/relational_patterns.json",
+  "metadata_file": "generated/enriched_records.json"
+}

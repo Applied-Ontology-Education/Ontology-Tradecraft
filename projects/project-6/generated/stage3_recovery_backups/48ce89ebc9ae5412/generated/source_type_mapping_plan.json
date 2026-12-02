@@ -1,0 +1,192 @@
+{
+  "new_classes": [
+    {
+      "id": "new:parish",
+      "label": "Parish",
+      "definition": "A Group of Persons that is a local congregation recognized in a diocesan directory as a parish.",
+      "parent": "https://www.commoncoreontologies.org/ont00000914",
+      "alternative_labels": [
+        "Parish congregation"
+      ],
+      "rationale": "Both diocesan directories explicitly call the listed entities congregations and place them in parish listings. This supports a group-of-persons kind; it does not establish a worship-facility kind.",
+      "llm_plausibility": 0.81,
+      "evidence_refs": [
+        "E00001",
+        "E00003"
+      ]
+    },
+    {
+      "id": "new:cathedral_church",
+      "label": "Cathedral Church",
+      "definition": "A Parish constituted as the cathedral church of a diocese and serving as an organ of the bishop for the episcopal office.",
+      "parent": "new:parish",
+      "alternative_labels": [
+        "Cathedral parish"
+      ],
+      "rationale": "The cited canon expressly defines the cathedral church as a parish with that episcopal function and applies that constitution to Grace Church in Topeka. The class is organizational, not a facility subclass.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00002"
+      ]
+    },
+    {
+      "id": "new:cathedral",
+      "label": "Cathedral",
+      "definition": "A Church that serves a diocese as its spiritual home and hosts that diocese's important liturgies.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Diocesan cathedral"
+      ],
+      "rationale": "The diocesan description gives this entity the role of diocesan spiritual home and liturgical host, distinct from the parish community it houses. Identification as a cathedral facility is provisional inference from that role, not an explicit design statement.",
+      "llm_plausibility": 0.6,
+      "evidence_refs": [
+        "E00004"
+      ]
+    }
+  ],
+  "source_mappings": [
+    {
+      "group_id": "G001",
+      "normalized_label": "Cathedral",
+      "targets": [],
+      "rationale": "No shared evidence establishes a facility, congregation, or episcopal role, and the source-type name alone is insufficient.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": []
+    },
+    {
+      "group_id": "G002",
+      "normalized_label": "Church",
+      "targets": [
+        "new:parish"
+      ],
+      "rationale": "The shared directory lists these as congregations in parish entries and does not define Church as a facility kind distinct from that use.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00003"
+      ]
+    },
+    {
+      "group_id": "G003",
+      "normalized_label": "Co-Cathedral",
+      "targets": [],
+      "rationale": "No shared evidence distinguishes a co-cathedral from a church, cathedral, or parish.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": []
+    },
+    {
+      "group_id": "G004",
+      "normalized_label": "Co-Cathedral, Minor Basilica, National Shrine",
+      "targets": [],
+      "rationale": "No shared evidence supports any of the combined ecclesiastical designations or their conjunction.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": []
+    },
+    {
+      "group_id": "G005",
+      "normalized_label": "Former Cathedral",
+      "targets": [],
+      "rationale": "No shared evidence establishes either a present facility kind or a prior cathedral role.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": []
+    },
+    {
+      "group_id": "G006",
+      "normalized_label": "Former Cathedral, Minor Basilica",
+      "targets": [],
+      "rationale": "No shared evidence supports the former-cathedral status, basilica designation, or a present facility kind.",
+      "llm_plausibility": 0.81,
+      "evidence_refs": []
+    },
+    {
+      "group_id": "G007",
+      "normalized_label": "Parish",
+      "targets": [
+        "new:parish"
+      ],
+      "rationale": "The diocesan church finder explicitly places each named congregation under Parishes by City.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00001"
+      ]
+    },
+    {
+      "group_id": "G008",
+      "normalized_label": "Synagogue",
+      "targets": [],
+      "rationale": "The shared page only groups business-directory search results and gives no definition or function of a synagogue, so the established synagogue facility class is not warranted for the group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00005"
+      ]
+    }
+  ],
+  "record_overrides": [
+    {
+      "record_id": "rec_000015",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "This description distinguishes a diocesan spiritual home and liturgical host from the parish community it houses. Cathedral is a provisional facility classification; the record is not typed as the parish itself.",
+      "llm_plausibility": 0.6,
+      "evidence_refs": [
+        "E00004"
+      ]
+    },
+    {
+      "record_id": "rec_000030",
+      "targets": [
+        "new:cathedral_church"
+      ],
+      "rationale": "Canon evidence specifically constitutes Grace Church in Topeka as the diocesan cathedral church and states that such a cathedral church is a parish.",
+      "llm_plausibility": 0.88,
+      "evidence_refs": [
+        "E00002"
+      ]
+    },
+    {
+      "record_id": "rec_000031",
+      "targets": [],
+      "rationale": "The result is titled as a York Rite body, and no functional description establishes a synagogue or another kind.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00006"
+      ]
+    },
+    {
+      "record_id": "rec_000033",
+      "targets": [],
+      "rationale": "The result is titled as an individual rabbi, and no functional description establishes a synagogue or another kind.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00006"
+      ]
+    },
+    {
+      "record_id": "rec_000037",
+      "targets": [],
+      "rationale": "The result is titled as a Jewish federation, and no functional description establishes a synagogue or another kind.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00006"
+      ]
+    },
+    {
+      "record_id": "rec_000038",
+      "targets": [],
+      "rationale": "The result is titled as a missionary temple, and no functional description establishes a synagogue or another kind.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00006"
+      ]
+    },
+    {
+      "record_id": "rec_000080",
+      "targets": [],
+      "rationale": "The result is titled Trumpets of Yahveh, and no functional description establishes a synagogue or another kind.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00006"
+      ]
+    }
+  ]
+}

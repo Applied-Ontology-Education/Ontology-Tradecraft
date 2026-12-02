@@ -1,0 +1,112 @@
+{
+  "new_classes": [
+    {
+      "id": "support:custodial_confinement_artifact_function",
+      "label": "Custodial Confinement Artifact Function",
+      "definition": "An Artifact Function that inheres in a Material Artifact in virtue of that Material Artifact being designed to confine one or more persons in custody.",
+      "parent": "https://www.commoncoreontologies.org/ont00000323",
+      "alternative_labels": [
+        "Custodial Confinement Function"
+      ],
+      "rationale": "The detention-facility differentia is design for custodial confinement. CCO represents that design purpose as an Artifact Function inhering in the artifact, and no declared function class uses this differentia. The class is not inferred from current occupancy, sex, operator, or a public-safety mission.",
+      "llm_plausibility": 0.71,
+      "evidence_refs": [
+        "E00054",
+        "E00055",
+        "E00057",
+        "E00060",
+        "E00061",
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "id": "support:youth_custodial_confinement_artifact_function",
+      "label": "Youth Custodial Confinement Artifact Function",
+      "definition": "A Custodial Confinement Artifact Function that inheres in a Material Artifact in virtue of that Material Artifact being designed to confine only persons under 18 years of age in custody.",
+      "parent": "support:custodial_confinement_artifact_function",
+      "alternative_labels": [
+        "Juvenile Custodial Confinement Function"
+      ],
+      "rationale": "The youth-detention differentia is an age-exclusive design constraint, not merely a typical population. Dedicated-facility and under-18 housing evidence supports that constraint. Sex and adjudication status are not necessary because the evidence includes male and female persons and both alleged and convicted youth.",
+      "llm_plausibility": 0.66,
+      "evidence_refs": [
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "id": "support:substance_abuse_felony_punishment_confinement_function",
+      "label": "Substance Abuse Felony Punishment Confinement Function",
+      "definition": "A Custodial Confinement Artifact Function that inheres in a Material Artifact in virtue of that Material Artifact being designed to confine one or more persons in custody for substance abuse felony punishment.",
+      "parent": "support:custodial_confinement_artifact_function",
+      "alternative_labels": [],
+      "rationale": "The directory defines SAFPF as a facility type and assigns that type to the evidenced units, while each unit page lists an SAFPF program. The function captures that custodial-punishment design purpose without requiring program exclusivity, one sex, a particular operator, or a healthcare purpose. A program listing alone would not establish the function.",
+      "llm_plausibility": 0.63,
+      "evidence_refs": [
+        "E00372",
+        "E00373",
+        "E00374",
+        "E00375",
+        "E00379",
+        "E00392",
+        "E00393",
+        "E00394",
+        "E00395"
+      ]
+    }
+  ],
+  "restrictions": [
+    {
+      "subject": "new:detention_facility",
+      "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+      "filler": "support:custodial_confinement_artifact_function",
+      "rationale": "By definition every Detention Facility is designed to confine persons in custody, so the corresponding artifact function inheres in every instance. bearer of is the declared inverse of inherence; no declared property more directly links a facility to its design purpose. Current housing is not separately necessary, because an unoccupied facility can still meet the design differentia.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00054",
+        "E00055",
+        "E00057",
+        "E00060",
+        "E00061",
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "subject": "new:youth_detention_facility",
+      "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+      "filler": "support:youth_custodial_confinement_artifact_function",
+      "rationale": "Every Youth Detention Facility is defined as designed to confine only persons under 18, so each instance bears that narrower function. The general custodial-confinement filler would not state the age-exclusive differentia. The axiom does not require a particular sex or adjudication status.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "subject": "new:substance_abuse_felony_punishment_facility",
+      "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+      "filler": "support:substance_abuse_felony_punishment_confinement_function",
+      "rationale": "Every instance of this class is defined as designed to confine persons for substance abuse felony punishment, so that function inheres in each instance. Facility-type designation supplies the design evidence; a hosted program, treatment listing, sex, or operator is not the necessary restriction, and exclusivity is not asserted.",
+      "llm_plausibility": 0.61,
+      "evidence_refs": [
+        "E00372",
+        "E00373",
+        "E00374",
+        "E00375",
+        "E00379",
+        "E00392",
+        "E00393",
+        "E00394",
+        "E00395"
+      ]
+    }
+  ],
+  "anchors": [],
+  "omissions": []
+}

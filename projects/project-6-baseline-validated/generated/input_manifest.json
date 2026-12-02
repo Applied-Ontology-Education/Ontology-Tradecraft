@@ -1,0 +1,103 @@
+{
+  "version": "input_manifest_v1",
+  "source_directory": "src",
+  "source_read_only": true,
+  "module": {
+    "path": "src/module.ttl",
+    "ontology_iri": "https://www.commoncoreontologies.org/FacilityOntology",
+    "rdf_triples": 563
+  },
+  "csv_files": [
+    {
+      "path": "src/MarylandCorrections.csv",
+      "headers": [
+        "Name",
+        "Type",
+        "Location"
+      ],
+      "canonical_columns": {
+        "name": "Name",
+        "source_type": "Type",
+        "location": "Location",
+        "state": null
+      },
+      "record_count": 17,
+      "source_group": "MarylandCorrections"
+    },
+    {
+      "path": "src/TexasCorrections.csv",
+      "headers": [
+        "Name",
+        "Type",
+        "Location"
+      ],
+      "canonical_columns": {
+        "name": "Name",
+        "source_type": "Type",
+        "location": "Location",
+        "state": null
+      },
+      "record_count": 104,
+      "source_group": "TexasCorrections"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "src/reference.txt",
+      "url_count": 2
+    }
+  ],
+  "reference_sites": [
+    {
+      "url": "https://www.tdcj.texas.gov/unit_directory/index.html",
+      "sources": [
+        {
+          "file": "src/reference.txt",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "url": "https://dpscs.maryland.gov/locations/prisons.shtml",
+      "sources": [
+        {
+          "file": "src/reference.txt",
+          "line": 2
+        }
+      ]
+    }
+  ],
+  "reference_urls": [
+    "https://www.tdcj.texas.gov/unit_directory/index.html",
+    "https://dpscs.maryland.gov/locations/prisons.shtml"
+  ],
+  "reference_domains": [
+    "dpscs.maryland.gov",
+    "www.tdcj.texas.gov"
+  ],
+  "artifacts": {
+    "master_data": "generated/master_data.csv",
+    "source_records": "generated/source_records.json",
+    "ingestion_report": "reports/ingestion_report.json"
+  },
+  "record_count": 121,
+  "canonical_fields": [
+    "record_id",
+    "name",
+    "source_type",
+    "location",
+    "state",
+    "source_file",
+    "source_row",
+    "source_group"
+  ],
+  "missing_canonical_values": {
+    "name": 0,
+    "source_type": 0,
+    "location": 0,
+    "state": 121
+  },
+  "normalization_policy": "optional_header_aliases_v1",
+  "duplicate_policy": "normalized_identical_rows_within_source_file",
+  "record_id_policy": "sequential_after_deterministic_sort; not stable across input changes"
+}

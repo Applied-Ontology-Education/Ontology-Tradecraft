@@ -1,0 +1,3726 @@
+{
+  "version": "production_semantic_v1",
+  "status": "provisional",
+  "model": "grok-4.7",
+  "input_signature": "input_000001",
+  "new_classes": [
+    {
+      "id": "new:detention_facility",
+      "label": "Detention Facility",
+      "definition": "A Facility that is designed to confine one or more persons in custody.",
+      "parent": "https://www.commoncoreontologies.org/ont00000192",
+      "alternative_labels": [
+        "Detention Center"
+      ],
+      "rationale": "Provisional refinement of Facility. No supplied class uses custodial confinement as its differentia. Public Safety Facility is not the parent because its definition requires design for prevention of and protection from events that could endanger the public, which is not established for every custodial facility. Residential Facility is not the parent because being designed to house persons is neither necessary nor the same differentia as confinement. The definition does not split pretrial from sentenced custody, since that split is not true of every evidenced detention facility.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00054",
+        "E00055",
+        "E00057",
+        "E00058",
+        "E00059",
+        "E00060",
+        "E00061",
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "id": "new:youth_detention_facility",
+      "label": "Youth Detention Facility",
+      "definition": "A Detention Facility that is designed to confine only persons under 18 years of age.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [
+        "Juvenile Detention Facility"
+      ],
+      "rationale": "Provisional refinement needed for a detention facility whose evidence states a dedicated under-18 population, rather than leaving that record at the broader detention class. The age bound is taken from the facility evidence, not from typical use of the word youth. Sex and adjudication status are omitted because the evidence includes male and female persons and both alleged and convicted youth.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00055",
+        "E00062",
+        "E00063",
+        "E00065"
+      ]
+    },
+    {
+      "id": "new:substance_abuse_felony_punishment_facility",
+      "label": "Substance Abuse Felony Punishment Facility",
+      "definition": "A Detention Facility that is designed to confine one or more persons in custody for substance abuse felony punishment.",
+      "parent": "new:detention_facility",
+      "alternative_labels": [
+        "SAFPF",
+        "SAFP"
+      ],
+      "rationale": "No supplied class uses substance-abuse felony punishment as its differentia. The directory defines SAFPF and types four units as SAFPF, and each of those unit pages lists a SAFPF program. Detention Facility is the genus because that designation is custodial punishment, not merely treatment. Healthcare Facility is not the parent because design for diagnosis, treatment, and prevention of disease is not established. The differentia does not require exclusivity, one sex, or a particular operator, since these units list additional programs and include male and female populations. A listed SAFPF program alone does not make every hosting facility an instance.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00372",
+        "E00373",
+        "E00374",
+        "E00375",
+        "E00379",
+        "E00392",
+        "E00393",
+        "E00394",
+        "E00395"
+      ]
+    }
+  ],
+  "instance_mappings": [
+    {
+      "record_id": "rec_000001",
+      "name": "Baltimore Central Booking and Intake Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "2",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "official_identifier": "BCBIC",
+      "official_facility_name": "Baltimore Central Booking and Intake Center",
+      "operating_organization": "Division of Pretrial Detention and Services",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Detention Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists BCBIC as a detention facility with a street address, visitation entry, and facility page under a pretrial division. The record referent is the facility, not the operating organization. Booking or detention design is not given an established definition shown to hold beyond this listing, and public-safety or residential design is not independently established.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00001",
+        "E00016",
+        "E00031",
+        "E00049",
+        "E00050"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000002",
+      "name": "Baltimore City Correctional Center",
+      "source_type": "Correctional Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "7",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "official_identifier": "BCCC",
+      "official_facility_name": "Baltimore City Correctional Center",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists BCCC under Correctional Facilities, with in-person visitation and a street mailing address, supporting a material artifact designed as a building or campus for a dedicated purpose. Public Safety Facility and Residential Facility are not asserted: the listings do not show that every design-purpose clause of those definitions holds, and no established confinement class is available.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00004",
+        "E00019",
+        "E00034"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000003",
+      "name": "Central Maryland Correctional Facility (Formerly CLF)",
+      "source_type": "Correctional Facility",
+      "location": "Sykesville",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "8",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Sykesville",
+      "postal_code": "21784",
+      "official_identifier": "CMCF",
+      "official_facility_name": "Central Maryland Correctional Facility (Formerly CLF)",
+      "former_designation": "Central Laundry Facility",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists CMCF as a correctional facility in Sykesville with visitation and a street mailing address, supporting Facility. The former Central Laundry Facility designation is historical and does not establish a current maintenance, waste, or other narrower design purpose.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00005",
+        "E00020",
+        "E00035",
+        "E00046"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000004",
+      "name": "Chesapeake Detention Facility (Formerly MCAC)",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "3",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "official_identifier": "CDF",
+      "official_facility_name": "Chesapeake Detention Facility (Formerly MCAC)",
+      "former_designation": "Maryland Correctional Adjustment Center",
+      "operating_organization": "Division of Pretrial Detention and Services",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Detention Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists CDF as a detention facility in Baltimore with a street address, visitation entry, and facility page. The former Maryland Correctional Adjustment Center designation does not establish a current narrower type, and the operating division is not the record referent.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00002",
+        "E00017",
+        "E00032",
+        "E00047",
+        "E00049",
+        "E00051"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000005",
+      "name": "Dorsey Run Correctional Facility",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "9",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Jessup",
+      "postal_code": "20794",
+      "official_identifier": "DRCF",
+      "official_facility_name": "Dorsey Run Correctional Facility",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists DRCF under Correctional Facilities in Jessup, with visitation and a street mailing address, supporting Facility. Custody, public-safety, and residential design purposes are not independently shown to satisfy those class definitions.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00006",
+        "E00021",
+        "E00036"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000006",
+      "name": "Eastern Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Westover",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "10",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Westover",
+      "postal_code": "21890",
+      "official_identifier": "ECI",
+      "official_facility_name": "Eastern Correctional Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists ECI as a correctional facility in Westover with visitation and a street mailing address, supporting Facility rather than a site, organization, or process. No supplied evidence establishes a narrower established design-purpose class.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00007",
+        "E00022",
+        "E00037"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000007",
+      "name": "Jessup Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "11",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Jessup",
+      "postal_code": "20794",
+      "official_identifier": "JCI",
+      "official_facility_name": "Jessup Correctional Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists JCI under Correctional Facilities on the facility locator and visitation pages, supporting a facility referent rather than an organization, site, or information entity. The mailing entry is only a post-office box, so the building-or-campus inference is weaker, but no narrower class is better supported.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00008",
+        "E00023",
+        "E00038"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000008",
+      "name": "Maryland Correctional Institution - Hagerstown",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "12",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Hagerstown",
+      "postal_code": "21746",
+      "official_identifier": "MCI-H",
+      "official_facility_name": "Maryland Correctional Institution - Hagerstown",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists MCI-H as a correctional facility in Hagerstown with visitation and a street mailing address, supporting Facility. The listing alone does not establish Public Safety Facility, Residential Facility, or any other offered subtype.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00009",
+        "E00024",
+        "E00039"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000009",
+      "name": "Maryland Correctional Institution for Women",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "13",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Jessup",
+      "postal_code": "20794",
+      "official_identifier": "MCI-W",
+      "official_facility_name": "Maryland Correctional Institution for Women",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists MCI-W under Correctional Facilities; the mail page uses a hyphenated name variant at a street address. That supports Facility. A sex-specific or residential subclass is not offered with a definition shown to hold, so no narrower mapping is made.",
+      "llm_plausibility": 0.75,
+      "evidence_refs": [
+        "E00010",
+        "E00025",
+        "E00040"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000010",
+      "name": "Maryland Correctional Training Center",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "14",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Hagerstown",
+      "postal_code": "21746",
+      "official_identifier": "MCTC",
+      "official_facility_name": "Maryland Correctional Training Center",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists MCTC under Correctional Facilities in Hagerstown with visitation and a street mailing address, supporting Facility. The name suggests training, but the evidence does not show that it is designed for facilitating learning or for rigorous focused training, so Educational Facility and Training Camp are not asserted.",
+      "llm_plausibility": 0.7,
+      "evidence_refs": [
+        "E00011",
+        "E00026",
+        "E00041"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000011",
+      "name": "Maryland Reception, Diagnostic and Classification Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "4",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "official_identifier": "MRDCC",
+      "official_facility_name": "Maryland Reception, Diagnostic and Classification Center",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Detention Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS facility and visitation pages list MRDCC under Detention Facilities, while the mail page places the same named center under correctional-facility addresses, and a facility page exists. Both headings support a facility; the conflict blocks any narrower detention-versus-correctional distinction, and no such established classes are offered.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00003",
+        "E00018",
+        "E00033",
+        "E00052"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000012",
+      "name": "Metropolitan Transition Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "5",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "operating_organization": "Maryland Department of Public Safety and Correctional Services",
+      "type_label_source": "Maryland DPSCS facility locator, Detention Facilities table",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Reassessed against the offered definitions. The referent is a DPSCS material facility listed under Detention Facilities, described as housing male pretrial detainees, and reviewed as an adult detention center. That supports design for custodial confinement of persons, so Detention Facility is the justified class. Youth Detention Facility does not apply because the audited population is ages 18-80, not only persons under 18. Public Safety Facility, Residential Facility, and Healthcare Facility are not supported: prevention-of-public-harm, mere housing, and a hospital subpopulation are not the evidenced differentia. The operating department and Baltimore location are not the facility type.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00054",
+        "E00057",
+        "E00058",
+        "E00059",
+        "E00060",
+        "E00061"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000013",
+      "name": "North Branch Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Cumberland",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "15",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Cumberland",
+      "postal_code": "21502",
+      "official_identifier": "NBCI",
+      "official_facility_name": "North Branch Correctional Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists NBCI as a correctional facility in Cumberland with visitation and a street mailing address, supporting Facility. Narrower functional types are not independently established by the locator, visitation, or mail evidence.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00012",
+        "E00027",
+        "E00042"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000014",
+      "name": "Patuxent Institution",
+      "source_type": "Correctional Facility",
+      "location": "Jessup",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "16",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Jessup",
+      "postal_code": "20794",
+      "official_identifier": "PATX",
+      "official_facility_name": "Patuxent Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS describes Patuxent Institution as a correctional facility, lists it under Correctional Facilities, and gives a street mailing address, supporting Facility. Specialized treatment, including assessment and stabilization for offenders with serious mental illness, does not show design for diagnosis, treatment, and prevention of disease, so Healthcare Facility is not asserted.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00013",
+        "E00028",
+        "E00043",
+        "E00053"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000015",
+      "name": "Roxbury Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Hagerstown",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "17",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Hagerstown",
+      "postal_code": "21746",
+      "official_identifier": "RCI",
+      "official_facility_name": "Roxbury Correctional Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists RCI as a correctional facility in Hagerstown with visitation and a street mailing address, supporting Facility. No justified narrower established class is independently supported.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00014",
+        "E00029",
+        "E00044"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000016",
+      "name": "Western Correctional Institution",
+      "source_type": "Correctional Facility",
+      "location": "Cumberland",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "18",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Cumberland",
+      "postal_code": "21502",
+      "official_identifier": "WCI",
+      "official_facility_name": "Western Correctional Institution",
+      "spatial_granularity": "locality",
+      "type_label_source": "DPSCS facility locator heading: Correctional Facilities",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000192"
+      ],
+      "rationale": "DPSCS lists WCI as a correctional facility in Cumberland with visitation and a street mailing address, supporting Facility rather than a site, organization, process, role, function, or unstated functional subtype.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00015",
+        "E00030",
+        "E00045"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000017",
+      "name": "Youth Detention Center",
+      "source_type": "Detention Facility",
+      "location": "Baltimore",
+      "state": "Maryland",
+      "source_file": "MarylandCorrections.csv",
+      "source_row": "6",
+      "source_group": "MarylandCorrections",
+      "locality_name": "Baltimore",
+      "postal_code": "21202",
+      "operating_organization": "Maryland Department of Public Safety and Correctional Services",
+      "type_label_source": "Maryland DPSCS facility locator, Detention Facilities table",
+      "targets": [
+        "new:youth_detention_facility"
+      ],
+      "rationale": "Reassessed against the offered definitions. The referent is a dedicated DPSCS detention facility that the evidence says houses only male and female persons under 18, with an audited age range of 14-17, including alleged and convicted youth. Youth Detention Facility is the supported specific class; the broader Detention Facility is not also targeted. Adult-detention-center review standards do not override the under-18-only population evidence. No site, organization, residential-only, or public-safety type is asserted.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00055",
+        "E00062",
+        "E00063",
+        "E00065"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000018",
+      "name": "Allred",
+      "source_type": "Prison",
+      "location": "Iowa Park",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "2",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "James V. Allred Unit",
+      "facility_identifier": "JA",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Wichita County",
+      "locality_name": "Iowa Park",
+      "postal_code": "76367",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/ja.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the James V. Allred Unit, a CID state facility typed Prison, with inmate capacity and a PREA audit form type of Prison, supporting detention facility. No Prison subclass is used: the evidence gives no differentia beyond the label, and a sentenced-versus-pretrial split is not established for every prison.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00113",
+        "E00114",
+        "E00116",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000019",
+      "name": "Bartlett",
+      "source_type": "Prison",
+      "location": "Bartlett",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "3",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Bartlett Unit",
+      "facility_identifier": "BL",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Williamson County",
+      "locality_name": "Bartlett",
+      "postal_code": "76511",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/bl.html",
+      "former_designation": "Bartlett State Jail",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Bartlett Unit, a CID unit currently typed Prison, with inmate capacity. Former designation as Bartlett State Jail and later description as an innovation unit are not current type differentiae. No Prison subclass is used, because the prison label is not a supported universal differentia.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00117",
+        "E00118",
+        "E00120",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000020",
+      "name": "Baten",
+      "source_type": "ISF",
+      "location": "Pampa",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "4",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Baten Intermediate Sanction Facility",
+      "facility_identifier": "NJ",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Gray County",
+      "locality_name": "Pampa",
+      "postal_code": "79065",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/nj.html",
+      "type_label_definition": "Intermediate Sanction Facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes Baten Intermediate Sanction Facility, a CID unit with an inmate capacity, supporting design to confine persons in custody. The ISF expansion is a label, not a functional differentia evidenced for every intermediate sanction facility, so no narrower class is used.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00077",
+        "E00079",
+        "E00080",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000021",
+      "name": "Bell",
+      "source_type": "Pre-Release",
+      "location": "Cleveland",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "5",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Oliver J. Bell Unit",
+      "facility_identifier": "CV",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Liberty County",
+      "locality_name": "Cleveland",
+      "postal_code": "77328",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/cv.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Oliver J. Bell Unit, a CID unit typed Pre-Release and given an inmate capacity, supporting a facility designed to confine persons in custody. No pre-release subclass is used: the evidence does not state a design differentia true of every pre-release unit.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00092",
+        "E00093",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000022",
+      "name": "Beto",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "6",
+      "source_group": "TexasCorrections",
+      "locality_name": "Tennessee Colony",
+      "postal_code": "75880",
+      "official_facility_name": "George Beto Unit",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "George Beto Unit is a distinct CID-operated unit typed Prison, with a stated male inmate population and capacity, so it is a facility designed to confine persons in custody. Co-location with Coffield does not merge the units. No supplied established facility subclass has custodial confinement as its differentia, and the Prison label does not establish a further design differentia true of every instance. Not a youth facility.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00123",
+        "E00153"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000023",
+      "name": "Boyd",
+      "source_type": "Prison",
+      "location": "Teague",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "7",
+      "source_group": "TexasCorrections",
+      "county": "Freestone",
+      "locality_name": "Teague",
+      "postal_code": "75860-2007",
+      "official_facility_name": "William R. Boyd Unit",
+      "facility_identifier": "BY",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "William R. Boyd Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. Mapped only to the prior detention-facility proposal. No prison subclass is proposed because sentenced-only or other narrower design differentiae are not fixed for every instance by the type label.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00124",
+        "E00154"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000024",
+      "name": "Bradshaw",
+      "source_type": "Prison/ISF",
+      "location": "Henderson",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "8",
+      "source_group": "TexasCorrections",
+      "county": "Rusk",
+      "county_name": "Rusk",
+      "locality_name": "Henderson",
+      "official_facility_name": "James Bradshaw Unit",
+      "facility_identifier": "BH",
+      "official_identifier": "BH",
+      "postal_code": "75653",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "type_label_definition": "ISF: Intermediate Sanction Facility; Prison is not defined in the facility-type key",
+      "referent_kind": "facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the James Bradshaw Unit, a TDCJ unit with a male population, capacity, and street address, supporting custodial confinement. Prison/ISF does not independently support an intermediate-sanction class: Prison is undefined, no such class is offered, and the unit page lists no special treatment program. A state-jail alias and operator description are not design differentiae.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00368",
+        "E00376",
+        "E00378",
+        "E00380",
+        "E00388",
+        "E00402",
+        "E00413"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000025",
+      "name": "Bridgeport",
+      "source_type": "Prison",
+      "location": "Bridgeport",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "9",
+      "source_group": "TexasCorrections",
+      "county": "Wise",
+      "locality_name": "Bridgeport",
+      "postal_code": "76426",
+      "official_facility_name": "Bridgeport Unit",
+      "facility_identifier": "BR",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Bridgeport Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. The locality name is not the facility. Mapped only to the prior detention-facility proposal; a prison refinement is not independently defined.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00125",
+        "E00155"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000026",
+      "name": "Briscoe",
+      "source_type": "Prison",
+      "location": "Dilley",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "10",
+      "source_group": "TexasCorrections",
+      "county": "Frio",
+      "locality_name": "Dilley",
+      "postal_code": "78017-4601",
+      "official_facility_name": "Dolph Briscoe Unit",
+      "facility_identifier": "DB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Dolph Briscoe Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting custodial confinement. Conflicting capacity figures do not change that type. Mapped only to the prior detention-facility proposal rather than a speculative prison subclass.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00122",
+        "E00126",
+        "E00156",
+        "E00171"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000027",
+      "name": "Byrd",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "11",
+      "source_group": "TexasCorrections",
+      "county": "Walker",
+      "locality_name": "Huntsville",
+      "postal_code": "77320",
+      "official_facility_name": "James \"Jay\" H. Byrd Unit",
+      "facility_identifier": "DU",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "James \"Jay\" H. Byrd Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. Mapped only to the prior detention-facility proposal. Sex and capacity are not used as differentiae because they do not hold of every such facility.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00127",
+        "E00157"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000028",
+      "name": "Clemens",
+      "source_type": "Prison",
+      "location": "Brazoria",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "12",
+      "source_group": "TexasCorrections",
+      "county": "Brazoria",
+      "locality_name": "Brazoria",
+      "postal_code": "77422",
+      "official_facility_name": "William C. Clemens Unit",
+      "facility_identifier": "CN",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "William C. Clemens Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. Mapped only to the prior detention-facility proposal. No established facility subclass matches custodial confinement, and a narrower prison class is not justified from the label alone.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00128",
+        "E00158"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000029",
+      "name": "Clements",
+      "source_type": "Prison",
+      "location": "Amarillo",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "13",
+      "source_group": "TexasCorrections",
+      "county": "Potter",
+      "locality_name": "Amarillo",
+      "postal_code": "79107-9606",
+      "official_facility_name": "William P. Clements Unit",
+      "facility_identifier": "BC",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "William P. Clements Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. Absence from one capacity exhibit does not unsettle the unit-directory type. Mapped only to the prior detention-facility proposal.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00122",
+        "E00129",
+        "E00159"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000030",
+      "name": "Coffield",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "14",
+      "source_group": "TexasCorrections",
+      "locality_name": "Tennessee Colony",
+      "postal_code": "75884",
+      "official_facility_name": "H. H. Coffield Unit",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "H. H. Coffield Unit is a CID-operated unit typed Prison, distinct from co-located Beto, with a stated male inmate population and capacity, supporting design to confine persons in custody. Mapped only to the prior detention-facility proposal; no further design differentia is established.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00130",
+        "E00160"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000031",
+      "name": "Cole",
+      "source_type": "Prison",
+      "location": "Bonham",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "15",
+      "source_group": "TexasCorrections",
+      "county": "Fannin",
+      "locality_name": "Bonham",
+      "postal_code": "75418",
+      "official_facility_name": "Buster Cole Unit",
+      "facility_identifier": "CL",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Buster Cole Unit is a CID-operated facility with a stated male inmate population and capacity. The unit directory types it Prison, while a capacity exhibit labels Cole State Jail. That conflict leaves a narrower prison type unresolved but still supports Detention Facility. No new class.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00122",
+        "E00131",
+        "E00161",
+        "E00175"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000032",
+      "name": "Coleman",
+      "source_type": "Prison",
+      "location": "Lockhart",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "16",
+      "source_group": "TexasCorrections",
+      "county": "Caldwell",
+      "locality_name": "Lockhart",
+      "postal_code": "78644",
+      "official_facility_name": "Gregory S. Coleman Unit",
+      "facility_identifier": "LC",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Gregory S. Coleman Unit is a CID-operated unit typed Prison, with a stated female inmate population and capacity, supporting design to confine persons in custody. Split exhibit rows do not show a different kind of facility. Female population is not a universal differentia, so only the prior detention-facility proposal is used.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00122",
+        "E00132",
+        "E00162",
+        "E00176"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000033",
+      "name": "Connally",
+      "source_type": "Prison",
+      "location": "Kenedy",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "17",
+      "source_group": "TexasCorrections",
+      "county": "Karnes",
+      "locality_name": "Kenedy",
+      "postal_code": "78119",
+      "official_facility_name": "John B. Connally Unit",
+      "facility_identifier": "CY",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "John B. Connally Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. A differing locality label does not change the facility type. Mapped only to the prior detention-facility proposal.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00122",
+        "E00133",
+        "E00163",
+        "E00177"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000034",
+      "name": "Cotulla",
+      "source_type": "Prison",
+      "location": "Cotulla",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "18",
+      "source_group": "TexasCorrections",
+      "county": "La Salle",
+      "locality_name": "Cotulla",
+      "postal_code": "78014",
+      "official_facility_name": "Cotulla Unit",
+      "facility_identifier": "N4",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Cotulla Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. The shared locality name is not the facility. Mapped only to the prior detention-facility proposal; no prison subclass is defined.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00134",
+        "E00164"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000035",
+      "name": "Crain",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "19",
+      "source_group": "TexasCorrections",
+      "county": "Coryell",
+      "locality_name": "Gatesville",
+      "postal_code": "76528",
+      "official_facility_name": "Christina Melton Crain Unit",
+      "facility_identifier": "GV",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Christina Melton Crain Unit is a CID-operated unit typed Prison, with a stated female inmate population and capacity, supporting design to confine persons in custody. A street name is not evidence of a healthcare or youth facility. Mapped only to the prior detention-facility proposal.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00135",
+        "E00165"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000036",
+      "name": "Dalby",
+      "source_type": "Prison",
+      "location": "Post",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "20",
+      "source_group": "TexasCorrections",
+      "county": "Garza",
+      "locality_name": "Post",
+      "postal_code": "79356",
+      "official_facility_name": "Giles W. Dalby Unit",
+      "facility_identifier": "GD",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Giles W. Dalby Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. A missing establishment date does not affect type. Mapped only to the prior detention-facility proposal.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00122",
+        "E00136",
+        "E00166"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000037",
+      "name": "Dalhart",
+      "source_type": "Prison",
+      "location": "Dalhart",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "21",
+      "source_group": "TexasCorrections",
+      "county": "Hartley",
+      "locality_name": "Dalhart",
+      "postal_code": "79022",
+      "official_facility_name": "Dalhart Unit",
+      "facility_identifier": "DH",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Dalhart Unit is a CID-operated unit typed Prison, with a stated male inmate population and capacity, supporting design to confine persons in custody. Mapped only to the prior detention-facility proposal. No narrower class is proposed from the Prison label alone.",
+      "llm_plausibility": 0.87,
+      "evidence_refs": [
+        "E00122",
+        "E00137",
+        "E00167"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000038",
+      "name": "Daniel",
+      "source_type": "Prison",
+      "location": "Snyder",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "22",
+      "source_group": "TexasCorrections",
+      "county": "Scurry",
+      "facility_identifier": "DL",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Snyder",
+      "postal_code": "79549",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Daniel unit, listed by TDCJ as a Correctional Institutions Division facility of type Prison, not its designative name, Snyder locality, operator, or type label. Custodial confinement is the supported design differentia, so Detention Facility applies. No evidence supports a youth-only or other narrower differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00180",
+        "E00181",
+        "E00182"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000039",
+      "name": "Diboll",
+      "source_type": "Pre-Release",
+      "location": "Diboll",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "23",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Diboll Unit",
+      "facility_identifier": "DO",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Angelina County",
+      "locality_name": "Diboll",
+      "postal_code": "75941",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/do.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Diboll Unit, a CID unit typed Pre-Release and given an inmate capacity, supporting detention facility. No pre-release subclass is used because the evidence states no shared design differentia beyond the type label.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00095",
+        "E00096",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000040",
+      "name": "Dominguez",
+      "source_type": "Prison",
+      "location": "San Antonio",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "24",
+      "source_group": "TexasCorrections",
+      "county": "Bexar",
+      "facility_identifier": "BX",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "San Antonio",
+      "postal_code": "78252-2202",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Dominguez unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison in San Antonio. That supports a facility designed to confine persons in custody. Sex, sentence status, and locality are not universal differentia, and no narrower offered class is independently supported.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00183",
+        "E00184",
+        "E00185"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000041",
+      "name": "Duncan",
+      "source_type": "Geriatric Facility",
+      "location": "Diboll",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "25",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Rufus H. Duncan Geriatric Facility",
+      "facility_identifier": "N6",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Angelina County",
+      "locality_name": "Diboll",
+      "postal_code": "75941",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/n6.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Rufus H. Duncan Geriatric Facility, a CID unit described as a prison designated a geriatric unit. No geriatric subclass is available or supported: evidence says it serves primarily, not only, older inmates and states no age bound true of every instance. Not a healthcare facility, because more complicated medical or mental-health cases are transferred elsewhere.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00073",
+        "E00074",
+        "E00076",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000042",
+      "name": "East Texas Treatment Facility",
+      "source_type": "Private Multi-Use",
+      "location": "Henderson",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "26",
+      "source_group": "TexasCorrections",
+      "county": "Rusk",
+      "county_name": "Rusk",
+      "facility_identifier": "XQ",
+      "locality_name": "Henderson",
+      "official_facility_name": "East Texas Multi-Use Facility",
+      "official_identifier": "XQ",
+      "operating_organization": "Management and Training Corporation",
+      "postal_code": "75652",
+      "referent_kind": "facility",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Code XQ identifies one facility despite Treatment and Multi-Use naming variants. It is a TDCJ-listed unit with co-gender population, capacity, street address, and SAFPF and ISF programs, supporting custodial confinement. Private Multi-Use is undefined, and private operation is an operator relation rather than a facility-design differentia. Program listings do not make it a SAFPF or healthcare facility.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00371",
+        "E00377",
+        "E00381",
+        "E00391",
+        "E00405"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000043",
+      "name": "Ellis",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "27",
+      "source_group": "TexasCorrections",
+      "county": "Walker",
+      "facility_identifier": "E1",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Huntsville",
+      "postal_code": "77343",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Ellis unit, listed by TDCJ as a Correctional Institutions Division facility of type Prison. The supported type is Detention Facility rather than the name, site, organization, or an unstated prison subclass. A Huntsville-area wording does not change the facility classification.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00186",
+        "E00187",
+        "E00188"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000044",
+      "name": "Estelle",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "28",
+      "source_group": "TexasCorrections",
+      "county": "Walker",
+      "facility_identifier": "E2",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Huntsville",
+      "postal_code": "77320-3320",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Estelle unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison. Confinement of persons in custody is the only functional differentia established. No evidence justifies youth, healthcare, or sex-quality typing, and the associated locality is not the facility.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00189",
+        "E00190",
+        "E00191"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000045",
+      "name": "Estes",
+      "source_type": "Pre-Release",
+      "location": "Venus",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "29",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Sanders \"Sandy\" Estes Unit",
+      "facility_identifier": "VS",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Johnson County",
+      "locality_name": "Venus",
+      "postal_code": "76084",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/vs.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Sanders Estes Unit, a CID unit typed Pre-Release and given an inmate capacity, supporting detention facility. The type label alone does not establish a universal pre-release differentia, so no narrower class is used.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00098",
+        "E00099",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000046",
+      "name": "Ferguson",
+      "source_type": "Prison",
+      "location": "Midway",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "30",
+      "source_group": "TexasCorrections",
+      "county": "Madison",
+      "facility_identifier": "FE",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Midway",
+      "postal_code": "75852-3654",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Ferguson unit, which TDCJ lists as a Correctional Institutions Division facility of type Prison at Midway. That supports Detention Facility and not a broader Facility mapping or a speculative sentenced-only subclass. The locality and operator remain distinct entities.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00192",
+        "E00193",
+        "E00194"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000047",
+      "name": "Formby",
+      "source_type": "Prison",
+      "location": "Plainview",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "31",
+      "source_group": "TexasCorrections",
+      "county": "Hale",
+      "facility_identifier": "FB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Plainview",
+      "postal_code": "79072-9641",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Formby unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison. Its supported direct type is Detention Facility because custodial confinement is established while no narrower differentia is. City, state, and biological-sex classes do not type the facility.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00195",
+        "E00196",
+        "E00197"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000048",
+      "name": "Fort Stockton",
+      "source_type": "Prison",
+      "location": "Fort Stockton",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "32",
+      "source_group": "TexasCorrections",
+      "county": "Pecos",
+      "facility_identifier": "N5",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Fort Stockton",
+      "postal_code": "79735",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Fort Stockton unit, listed as a TDCJ Correctional Institutions Division facility of type Prison. The name coinciding with the locality does not make the record a site or city. The evidenced purpose supports Detention Facility, without a justified youth or other refinement.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00198",
+        "E00199",
+        "E00200"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000049",
+      "name": "Garza East",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "33",
+      "source_group": "TexasCorrections",
+      "county": "Bee",
+      "facility_identifier": "NI",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Beeville",
+      "postal_code": "78102",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes Garza East, evidenced as a distinct TDCJ Correctional Institutions Division facility of type Prison in Beeville. Custodial facility design is supported, so Detention Facility is the direct type. Sharing a locality with Garza West does not merge the facilities or support a narrower class.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00201",
+        "E00202",
+        "E00203"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000050",
+      "name": "Garza West",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "34",
+      "source_group": "TexasCorrections",
+      "county": "Bee",
+      "facility_identifier": "NH",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Beeville",
+      "postal_code": "78102-8982",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes Garza West, listed separately from Garza East as a TDCJ Correctional Institutions Division facility of type Prison. The facility referent is supported as designed to confine persons in custody. No supplied evidence establishes an additional direct type beyond Detention Facility.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00204",
+        "E00205",
+        "E00206"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000051",
+      "name": "Gist",
+      "source_type": "Prison",
+      "location": "Beaumont",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "35",
+      "source_group": "TexasCorrections",
+      "county": "Jefferson",
+      "facility_identifier": "BJ",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Beaumont",
+      "postal_code": "77705",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Gist unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison in Beaumont. That supports Detention Facility. The type label itself is an information content entity, and neither the label nor the locality is mapped as the facility.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00207",
+        "E00208",
+        "E00209"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000052",
+      "name": "Glossbrenner",
+      "source_type": "SAFPF",
+      "location": "San Diego",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "36",
+      "source_group": "TexasCorrections",
+      "county": "Duvall",
+      "county_name": "Duvall",
+      "facility_identifier": "SO",
+      "locality_name": "San Diego",
+      "official_facility_name": "Ernestine Glossbrenner Unit",
+      "official_identifier": "SO",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "78384",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/so.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "Substance Abuse Felony Punishment Facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The referent is the Ernestine Glossbrenner Unit, a CID-operated facility with a male population, capacity, and street address. Its directory type is SAFPF, and the unit page lists SAFPF as a program. That supports substance-abuse felony punishment confinement rather than only the broader detention class or a healthcare facility. Additional therapeutic-community programming does not defeat the nonexclusive differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00372",
+        "E00376",
+        "E00379",
+        "E00392",
+        "E00406"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000053",
+      "name": "Goodman",
+      "source_type": "Prison/ISF",
+      "location": "Jasper",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "37",
+      "source_group": "TexasCorrections",
+      "county": "Jasper",
+      "county_name": "Jasper",
+      "facility_identifier": "GG",
+      "locality_name": "Jasper",
+      "official_facility_name": "Glen Ray Goodman Unit",
+      "official_identifier": "GG",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "75951",
+      "referent_kind": "facility",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "ISF means Intermediate Sanction Facility; Prison is not defined in the facility-type key.",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the Glen Ray Goodman Unit, a CID TDCJ unit with a reported male population, capacity, and street address. Listing ISF as a special treatment program shows a program at the unit, but the compound Prison/ISF label does not establish a universal intermediate-sanction class, and none is offered. No narrower established class is supported.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00369",
+        "E00376",
+        "E00378",
+        "E00380",
+        "E00389",
+        "E00403"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000054",
+      "name": "Goree",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "38",
+      "source_group": "TexasCorrections",
+      "county": "Walker",
+      "facility_identifier": "GR",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Huntsville",
+      "postal_code": "77344",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Goree unit, which TDCJ lists as a Correctional Institutions Division facility of type Prison. Confinement in custody is the supported differentia. No evidence makes it youth-only, a healthcare facility, or an organization, so only Detention Facility is used.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00210",
+        "E00211",
+        "E00212"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000055",
+      "name": "Gurney",
+      "source_type": "Prison",
+      "location": "Palestine",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "39",
+      "source_group": "TexasCorrections",
+      "county": "Anderson",
+      "facility_identifier": "ND",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Palestine",
+      "postal_code": "75803",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Gurney unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison. A Palestine-area location phrase does not alter the facility type or identify the record with the locality. Detention Facility is supported, and a narrower prison differentia is not established.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00213",
+        "E00214",
+        "E00215"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000056",
+      "name": "Halbert",
+      "source_type": "SAFPF",
+      "location": "Burnet",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "40",
+      "source_group": "TexasCorrections",
+      "county": "Burnet",
+      "county_name": "Burnet",
+      "facility_identifier": "BB",
+      "locality_name": "Burnet",
+      "official_facility_name": "Ellen Halbert Unit",
+      "official_identifier": "BB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "78611",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/bb.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "Substance Abuse Felony Punishment Facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The referent is the Ellen Halbert Unit, a CID-operated facility with a female population, capacity, and street address. Directory type SAFPF and the listed SAFPF program support the specific custodial punishment class. Sex is not a differentia. Other listed treatment or pre-release programs do not reclassify the facility as a healthcare facility or exclude the SAFPF designation.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00373",
+        "E00376",
+        "E00379",
+        "E00393",
+        "E00407"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000057",
+      "name": "Hamilton",
+      "source_type": "Pre-Release",
+      "location": "Bryan",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "41",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "J. W. Hamilton Unit",
+      "facility_identifier": "JH",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Brazos County",
+      "locality_name": "Bryan",
+      "postal_code": "77807",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/jh.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the J. W. Hamilton Unit, a CID unit typed Pre-Release, with inmate capacity and unit-specific Pre-Release Therapeutic Community and DWI Recovery Program listings. Those programs are evidenced only for this unit, so they do not define a pre-release class. Custodial confinement is supported.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00101",
+        "E00102",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000058",
+      "name": "Havins",
+      "source_type": "Pre-Release",
+      "location": "Brownwood",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "42",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Thomas R. Havins Unit",
+      "facility_identifier": "TH",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Brown County",
+      "locality_name": "Brownwood",
+      "postal_code": "76801",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/th.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Thomas R. Havins Unit, a CID unit typed Pre-Release, with inmate capacity and an In-Prison Therapeutic Community listed only for this unit. The unit-specific program does not define a type for every pre-release facility. Custodial confinement is supported.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00104",
+        "E00105",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000059",
+      "name": "Henley",
+      "source_type": "Prison/ISF",
+      "location": "Dayton",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "43",
+      "source_group": "TexasCorrections",
+      "county": "Liberty",
+      "county_name": "Liberty",
+      "facility_identifier": "LT",
+      "locality_name": "Dayton",
+      "official_facility_name": "Dempsie Henley Unit",
+      "official_identifier": "LT",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "77535",
+      "referent_kind": "facility",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "ISF means Intermediate Sanction Facility; Prison is not defined in the facility-type key.",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the Dempsie Henley Unit, a CID TDCJ unit with a reported female population, capacity, and street address. Its Prison/ISF type supports custody but not a universal intermediate-sanction or prison subclass. Listed Special Needs SAFPF and therapeutic-community programs are programs, not a SAFPF facility-type designation.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00370",
+        "E00376",
+        "E00378",
+        "E00380",
+        "E00390",
+        "E00404"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000060",
+      "name": "Hightower",
+      "source_type": "Prison",
+      "location": "Dayton",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "44",
+      "source_group": "TexasCorrections",
+      "county": "Liberty",
+      "facility_identifier": "HI",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Dayton",
+      "postal_code": "77535",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Hightower unit, listed by TDCJ as a Correctional Institutions Division facility of type Prison in Dayton. The supported direct type is Detention Facility. Facility would be overly broad, and no evidence supports youth detention or another refinement.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00216",
+        "E00217",
+        "E00218"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000061",
+      "name": "Hilltop",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "45",
+      "source_group": "TexasCorrections",
+      "county": "Coryell",
+      "facility_identifier": "HT",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Gatesville",
+      "postal_code": "76598-2996",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Hilltop unit, evidenced as a TDCJ Correctional Institutions Division facility of type Prison. A female population designation does not make the facility a biological-sex quality or a youth detention facility. The supported facility differentia remains custodial confinement.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00219",
+        "E00220",
+        "E00221"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000062",
+      "name": "Hobby",
+      "source_type": "Prison",
+      "location": "Marlin",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "46",
+      "source_group": "TexasCorrections",
+      "county": "Falls",
+      "facility_identifier": "HB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Marlin",
+      "postal_code": "76661-4685",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Hobby unit, listed as a TDCJ Correctional Institutions Division facility of type Prison. Its female designation is not an independently supported facility class, and no youth-only design is evidenced. Detention Facility is the direct type justified by custodial confinement.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00222",
+        "E00223",
+        "E00224"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000063",
+      "name": "Hodge",
+      "source_type": "DDP",
+      "location": "Rusk",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "47",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Jerry H. Hodge Unit",
+      "facility_identifier": "HD",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Cherokee County",
+      "locality_name": "Rusk",
+      "postal_code": "75785",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/hd.html",
+      "type_label_definition": "Developmental Disabilities Program",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Jerry H. Hodge Unit, a CID correctional unit with inmate capacity, not the name, site, operator, or DDP label. Developmental Disabilities Program is a special treatment program; evidence also says the unit serves general-population inmates, so an exclusive developmental-disability or healthcare type is not supported. Confinement of persons in custody is the supported differentia; Public Safety Facility and Residential Facility are not used.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00067",
+        "E00068",
+        "E00069",
+        "E00071",
+        "E00072",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000064",
+      "name": "Holliday",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "48",
+      "source_group": "TexasCorrections",
+      "county": "Walker County",
+      "locality_name": "Huntsville",
+      "official_facility_name": "Reverend C.A. Holliday Unit",
+      "facility_identifier": "NF",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Reverend C.A. Holliday Unit, a TDCJ CID material facility typed Prison with a male inmate population. A PREA report independently calls it a state prison. That supports design to confine persons in custody. Facility is overly broad. Youth Detention Facility is unsupported because the population is not restricted to persons under 18. No prison subclass is introduced: Prison is undefined, and intake or screening operations are not a differentia true of every prison.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00225",
+        "E00226",
+        "E00228"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000065",
+      "name": "Hospital Galveston",
+      "source_type": "Medical",
+      "location": "Galveston",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "49",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Hospital Galveston",
+      "facility_identifier": "HG",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Galveston County",
+      "locality_name": "Galveston",
+      "postal_code": "77555",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/hg.html",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00001098",
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes Hospital Galveston, described as a freestanding prison hospital, Joint Commission accredited as a licensed hospital, and providing inpatient hospital care and specialty clinics. Hospital is the most specific established healthcare class. CID unit status and the prison-hospital description independently support detention facility. No intersection class is introduced.",
+      "llm_plausibility": 0.88,
+      "evidence_refs": [
+        "E00084",
+        "E00085",
+        "E00087",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000066",
+      "name": "Hughes",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "50",
+      "source_group": "TexasCorrections",
+      "county": "Coryell County",
+      "locality_name": "Gatesville",
+      "official_facility_name": "Alfred D. Hughes Unit",
+      "facility_identifier": "AH",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Alfred D. Hughes Unit, a CID facility typed Prison, marked as a state facility, with a male inmate population. Those claims support confinement of persons in custody. It is not youth-only, and the undefined Prison label does not justify a narrower class. Address variation does not affect the type.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00229",
+        "E00230",
+        "E00232"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000067",
+      "name": "Huntsville",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "51",
+      "source_group": "TexasCorrections",
+      "county": "Walker County",
+      "locality_name": "Huntsville",
+      "postal_code": "77348",
+      "official_facility_name": "Huntsville Unit",
+      "facility_identifier": "HV",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Huntsville Unit, distinct from Holliday, typed Prison under CID with a male inmate population. Regional release operations do not negate custodial design or establish another facility type. Youth-only confinement and a universal prison differentia are not evidenced.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00234",
+        "E00235"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000068",
+      "name": "Hutchins",
+      "source_type": "Prison",
+      "location": "Dallas",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "52",
+      "source_group": "TexasCorrections",
+      "county": "Dallas County",
+      "locality_name": "Dallas",
+      "postal_code": "75241",
+      "official_facility_name": "Hutchins Unit",
+      "facility_identifier": "HJ",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes Hutchins Unit, currently typed Prison and operated as a CID facility with a male inmate population. A conflicting State Jail label still denotes custodial confinement, so Detention Facility is supported and a prison-versus-jail split is not.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00237",
+        "E00238",
+        "E00240"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000069",
+      "name": "Jester III",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "53",
+      "source_group": "TexasCorrections",
+      "county": "Fort Bend County",
+      "locality_name": "Richmond",
+      "postal_code": "77406",
+      "official_facility_name": "Beauford H. Jester III Unit",
+      "facility_identifier": "J3",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Beauford H. Jester III Unit, a CID facility typed Prison with a male inmate population. This supports a facility designed to confine persons in custody, but not youth-only confinement or any narrower prison differentia.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00241",
+        "E00242"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000070",
+      "name": "Johnston",
+      "source_type": "SAFPF",
+      "location": "Winnsboro",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "54",
+      "source_group": "TexasCorrections",
+      "county": "Wood",
+      "county_name": "Wood",
+      "facility_identifier": "JT",
+      "locality_name": "Winnsboro",
+      "official_facility_name": "Clyde M. Johnston Unit",
+      "official_identifier": "JT",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "75494",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/jt.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "Substance Abuse Felony Punishment Facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The referent is the Clyde M. Johnston Unit, a CID-operated facility with a male population, capacity, and street address. It is directory-typed SAFPF, and the unit page lists SAFPF and Special Needs SAFP programs. Those facts support the specific class rather than only Detention Facility. The evidence does not establish a healthcare-facility design.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00374",
+        "E00376",
+        "E00379",
+        "E00394",
+        "E00408"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000071",
+      "name": "Jordan",
+      "source_type": "Prison",
+      "location": "Pampa",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "55",
+      "source_group": "TexasCorrections",
+      "county": "Gray County",
+      "locality_name": "Pampa",
+      "postal_code": "79065",
+      "official_facility_name": "Rufe Jordan Unit",
+      "facility_identifier": "JN",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Rufe Jordan Unit, distinguished from the Pampa ISF and typed Prison under CID with a male inmate population. Custodial confinement is supported; the undefined Prison label does not justify a narrower class.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00245",
+        "E00246"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000072",
+      "name": "Kegans",
+      "source_type": "ISF",
+      "location": "Houston",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "56",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Joe Kegans Intermediate Sanction Facility",
+      "facility_identifier": "HM",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Harris County",
+      "locality_name": "Houston",
+      "postal_code": "77002",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/hm.html",
+      "type_label_definition": "Intermediate Sanction Facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes Joe Kegans Intermediate Sanction Facility, a CID unit whose page lists ISF as its special treatment program. A PREA form classifies the same facility as Prison/Jail, supporting custodial confinement, but that conflict blocks a distinct ISF differentia. No narrower class is used.",
+      "llm_plausibility": 0.81,
+      "evidence_refs": [
+        "E00078",
+        "E00079",
+        "E00081",
+        "E00083",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000073",
+      "name": "Kyle",
+      "source_type": "Prison",
+      "location": "Kyle",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "57",
+      "source_group": "TexasCorrections",
+      "county": "Hays County",
+      "locality_name": "Kyle",
+      "postal_code": "78640",
+      "official_facility_name": "Kyle Unit",
+      "facility_identifier": "KY",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes Kyle Unit, a CID facility typed Prison with a male inmate population. That supports Detention Facility. No evidence establishes youth-only confinement or a differentia separating every prison from every other custodial facility.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00248",
+        "E00249"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000074",
+      "name": "LeBlanc",
+      "source_type": "Pre-Release",
+      "location": "Beaumont",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "58",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Richard P. LeBlanc Unit",
+      "facility_identifier": "BA",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Jefferson County",
+      "locality_name": "Beaumont",
+      "postal_code": "77705",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/ba.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Richard P. LeBlanc Unit, a CID unit typed Pre-Release and given an inmate capacity, supporting detention facility. No narrower pre-release class is used without a differentia evidenced for every such unit.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00107",
+        "E00108",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000075",
+      "name": "Lewis",
+      "source_type": "Prison",
+      "location": "Woodville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "59",
+      "source_group": "TexasCorrections",
+      "county": "Tyler County",
+      "locality_name": "Woodville",
+      "postal_code": "75990",
+      "official_facility_name": "Gib Lewis Unit",
+      "facility_identifier": "GL",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Gib Lewis Unit, a CID facility typed Prison with a male inmate population. This supports design for confinement in custody and does not support a youth-only or prison-specific subclass.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00252",
+        "E00253"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000076",
+      "name": "Lindsey",
+      "source_type": "Prison",
+      "location": "Jacksboro",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "60",
+      "source_group": "TexasCorrections",
+      "county": "Jack County",
+      "locality_name": "Jacksboro",
+      "postal_code": "76458",
+      "official_facility_name": "John R. Lindsey Unit",
+      "facility_identifier": "LN",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the John R. Lindsey Unit, currently a CID facility typed Prison with a male inmate population. Its conflicting State Jail designation remains custodial, so the broad detention class is supported and a prison subclass is not. Transitional-planning operations do not change that result.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00255",
+        "E00256",
+        "E00258"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000077",
+      "name": "Lopez",
+      "source_type": "Prison",
+      "location": "Edinburg",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "61",
+      "source_group": "TexasCorrections",
+      "county": "Hidalgo County",
+      "locality_name": "Edinburg",
+      "postal_code": "78542",
+      "official_facility_name": "Reynaldo V. Lopez Unit",
+      "facility_identifier": "RL",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Reynaldo V. Lopez Unit, a CID facility typed Prison with a male inmate population. Confinement of persons in custody is supported; neither an under-18 restriction nor a universally applicable prison differentia is evidenced.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00259",
+        "E00260"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000078",
+      "name": "Luther",
+      "source_type": "Prison",
+      "location": "Navasota",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "62",
+      "source_group": "TexasCorrections",
+      "county": "Grimes County",
+      "locality_name": "Navasota",
+      "postal_code": "77868",
+      "official_facility_name": "O. L. Luther Unit",
+      "facility_identifier": "P2",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the O. L. Luther Unit, a CID facility typed Prison with a male inmate population. That supports Detention Facility and does not support Youth Detention Facility or a narrower prison class.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00262",
+        "E00263"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000079",
+      "name": "Lychner",
+      "source_type": "Prison",
+      "location": "Humble",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "63",
+      "source_group": "TexasCorrections",
+      "county": "Harris County",
+      "locality_name": "Humble",
+      "postal_code": "77396",
+      "official_facility_name": "Pam Lychner Unit",
+      "facility_identifier": "AJ",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the Pam Lychner Unit, a CID facility currently typed Prison with a male inmate population. Other sources call it a state jail or prison/jail, but every such designation remains custodial confinement. The conflict precludes a prison-only refinement and does not support youth-only confinement.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00265",
+        "E00266",
+        "E00268",
+        "E00269"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000080",
+      "name": "Lynaugh",
+      "source_type": "Prison",
+      "location": "Fort Stockton",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "64",
+      "source_group": "TexasCorrections",
+      "county": "Pecos County",
+      "locality_name": "Fort Stockton",
+      "postal_code": "79735",
+      "official_facility_name": "James Lynaugh Unit",
+      "facility_identifier": "LH",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the James Lynaugh Unit, distinct from the Fort Stockton unit and typed Prison under CID with a male inmate population. This supports confinement in custody, not youth-only confinement or an undefined prison subclass.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00270",
+        "E00271"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000081",
+      "name": "Marlin",
+      "source_type": "Prison",
+      "location": "Marlin",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "65",
+      "source_group": "TexasCorrections",
+      "county": "Falls County",
+      "locality_name": "Marlin",
+      "postal_code": "76661-6588",
+      "official_facility_name": "Marlin Unit",
+      "facility_identifier": "N1",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the current Marlin Unit, a TDCJ CID facility typed Prison with a female inmate population. Prior transfer involving TYC does not establish that its present design confines only persons under 18. Detention Facility is supported; a prison subclass is not, because Prison remains undefined.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00273",
+        "E00274"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000082",
+      "name": "McConnell",
+      "source_type": "Prison",
+      "location": "Beeville",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "66",
+      "source_group": "TexasCorrections",
+      "county": "Bee County",
+      "locality_name": "Beeville",
+      "postal_code": "78102",
+      "official_facility_name": "William G. McConnell Unit",
+      "facility_identifier": "ML",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The record denotes the William G. McConnell Unit, a CID facility typed Prison with a male inmate population. Regional-release operations do not negate custodial design. No evidenced age restriction or universal prison differentia supports a narrower target.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00276",
+        "E00277"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000083",
+      "name": "Mechler",
+      "source_type": "Prison",
+      "location": "Tulia",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "67",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Thomas R. Mechler Unit",
+      "facility_identifier": "N3",
+      "county": "Swisher",
+      "locality_name": "Tulia",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/n3.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Thomas R. Mechler Unit as a CID prison that houses inmates, so the record is a facility designed to confine persons in custody. No evidenced differentia supports youth-only confinement, healthcare design, or another narrower supplied or proposed class.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00279",
+        "E00280"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000084",
+      "name": "Memorial",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "68",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Memorial Unit",
+      "facility_identifier": "DA",
+      "county": "Brazoria",
+      "locality_name": "Rosharon",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/da.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify Memorial Unit as a CID prison that houses inmates, supporting custodial confinement as its facility design. No narrower design differentia is independently established.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00282",
+        "E00283"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000085",
+      "name": "Michael",
+      "source_type": "Prison",
+      "location": "Tennessee Colony",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "69",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Mark W. Michael Unit",
+      "facility_identifier": "MI",
+      "county": "Anderson",
+      "locality_name": "Tennessee Colony",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/mi.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Mark W. Michael Unit as a CID prison that houses inmates. The locality discrepancy does not affect the supported facility type, and no narrower class is established.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00285",
+        "E00286",
+        "E00287"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000086",
+      "name": "Middleton",
+      "source_type": "Prison",
+      "location": "Abilene",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "70",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "John Middleton Unit",
+      "facility_identifier": "NE",
+      "county": "Jones",
+      "locality_name": "Abilene",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/ne.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the John Middleton Unit as a CID prison that houses inmates, supporting design for confinement of persons in custody. No narrower supplied or proposed type is independently supported.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00288",
+        "E00289"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000087",
+      "name": "Montford",
+      "source_type": "Prison",
+      "location": "Lubbock",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "71",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "John Montford Unit",
+      "facility_identifier": "JM",
+      "county": "Lubbock",
+      "locality_name": "Lubbock",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/jm.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The John Montford Unit is listed as a CID prison that houses inmates, supporting detention facility. On-site medical, psychiatric, and geriatric descriptions, together with a separately listed medical facility, do not independently establish Healthcare Facility or Hospital for this unit record.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00291",
+        "E00292",
+        "E00293"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000088",
+      "name": "Moore, B.",
+      "source_type": "Prison",
+      "location": "Overton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "72",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Billy Moore Unit",
+      "facility_identifier": "BM",
+      "county": "Rusk",
+      "locality_name": "Overton",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/bm.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence distinguish the Billy Moore Unit as a CID prison that houses inmates. That supports confinement of persons in custody and no narrower design class.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00294",
+        "E00295"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000089",
+      "name": "Moore, C.",
+      "source_type": "Prison",
+      "location": "Bonham",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "73",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Choice Moore Unit",
+      "facility_identifier": "CM",
+      "county": "Fannin",
+      "locality_name": "Bonham",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/cm.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence distinguish the Choice Moore Unit from Billy Moore and identify it as a CID prison that houses inmates. Only the previously proposed detention facility class is independently supported.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00297",
+        "E00298"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000090",
+      "name": "Murray",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "74",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Dr. Lane Murray Unit",
+      "facility_identifier": "LM",
+      "county": "Coryell",
+      "locality_name": "Gatesville",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/lm.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Dr. Lane Murray Unit as a CID prison that houses inmates. Inmate sex does not justify a separate class, and no narrower design differentia is established.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00300",
+        "E00301"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000091",
+      "name": "Ney",
+      "source_type": "Prison",
+      "location": "Hondo",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "75",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Joe Ney Unit",
+      "facility_identifier": "HF",
+      "county": "Medina",
+      "locality_name": "Hondo",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/hf.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The Joe Ney Unit is a CID prison that houses inmates, supporting detention facility. Its in-prison therapeutic community is a special program and does not independently establish Healthcare Facility.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00303",
+        "E00304"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000092",
+      "name": "O'Daniel",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "76",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Patrick L. O'Daniel Unit",
+      "facility_identifier": "MV",
+      "county": "Coryell",
+      "locality_name": "Gatesville",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/mv.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Patrick L. O'Daniel Unit as a CID prison that houses inmates. No evidenced differentia supports youth-only confinement, healthcare design, or another narrower class.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00306",
+        "E00307"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000093",
+      "name": "Pack",
+      "source_type": "Prison",
+      "location": "Navasota",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "77",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Wallace Pack Unit",
+      "facility_identifier": "P1",
+      "county": "Grimes",
+      "locality_name": "Navasota",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/p1.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Wallace Pack Unit as a CID prison that houses inmates, supporting a facility designed to confine persons in custody. No narrower class is independently supported.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00309",
+        "E00310"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000094",
+      "name": "Plane",
+      "source_type": "Prison",
+      "location": "Dayton",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "78",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Lucile Plane Unit",
+      "facility_identifier": "LJ",
+      "county": "Liberty",
+      "locality_name": "Dayton",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/lj.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Lucile Plane Unit as a CID prison that houses inmates. That supports detention facility without establishing a narrower design differentia.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00312",
+        "E00313"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000095",
+      "name": "Polunsky",
+      "source_type": "Prison",
+      "location": "Livingston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "79",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Allan B. Polunsky Unit",
+      "facility_identifier": "TL",
+      "county": "Polk",
+      "locality_name": "Livingston",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/tl.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Allan B. Polunsky Unit as a CID prison that houses inmates, supporting custodial confinement. No supplied evidence independently supports a narrower facility class.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00315",
+        "E00316"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000096",
+      "name": "Powledge",
+      "source_type": "Prison",
+      "location": "Palestine",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "80",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Louis C. Powledge Unit",
+      "facility_identifier": "B2",
+      "county": "Anderson",
+      "locality_name": "Palestine",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/b2.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence identify the Louis C. Powledge Unit as a CID prison that houses inmates. The broader locality phrasing does not change the supported facility type.",
+      "llm_plausibility": 0.83,
+      "evidence_refs": [
+        "E00318",
+        "E00319",
+        "E00320"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000097",
+      "name": "Ramsey",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "81",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "W. F. Ramsey Unit",
+      "facility_identifier": "R1",
+      "county": "Brazoria",
+      "locality_name": "Rosharon",
+      "operating_organization": "CID",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/r1.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Directory and unit-page evidence distinguish the W. F. Ramsey Unit from Memorial and identify it as a CID prison that houses inmates. Only detention facility is independently supported.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": [
+        "E00321",
+        "E00322",
+        "E00323"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000098",
+      "name": "Roach",
+      "source_type": "Prison",
+      "location": "Childress",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "82",
+      "source_group": "TexasCorrections",
+      "county": "Childress",
+      "county_name": "Childress",
+      "facility_identifier": "RH",
+      "jurisdiction": "Texas",
+      "locality_name": "Childress",
+      "official_facility_name": "T. L. Roach Unit",
+      "official_identifier": "RH",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/rh.html",
+      "source_title": "TDCJ Unit Directory",
+      "spatial_granularity": "city",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "T. L. Roach Unit is a CID-operated TDCJ facility directory-typed Prison, and a PREA audit calls it a state prison; the unit page also lists a Special Alternative Incarceration Program. That supports a facility designed to confine persons in custody. Prison is undefined in the directory key, so a prison-only differentia is not asserted. Healthcare, educational, youth-only, site, and organization types are not independently supported.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00324",
+        "E00325",
+        "E00326",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000099",
+      "name": "Robertson",
+      "source_type": "Prison",
+      "location": "Abilene",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "83",
+      "source_group": "TexasCorrections",
+      "county": "Jones",
+      "county_name": "Jones",
+      "facility_identifier": "RB",
+      "jurisdiction": "Texas",
+      "locality_name": "Abilene",
+      "official_facility_name": "French Robertson Unit",
+      "official_identifier": "RB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/rb.html",
+      "source_title": "TDCJ Unit Directory",
+      "spatial_granularity": "city",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "French Robertson Unit is a CID-operated TDCJ facility typed Prison, with reentry planning among operations, and a PREA audit classifies the facility type as Prison / Jail. Custodial confinement is supported; the slash classification does not justify a narrower prison-only class. Program listings do not establish a healthcare or educational facility.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00327",
+        "E00328",
+        "E00329",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000100",
+      "name": "San Saba",
+      "source_type": "Prison",
+      "location": "San Saba",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "84",
+      "source_group": "TexasCorrections",
+      "county": "San Saba",
+      "county_name": "San Saba",
+      "facility_identifier": "N2",
+      "jurisdiction": "Texas",
+      "locality_name": "San Saba",
+      "official_facility_name": "San Saba Unit",
+      "official_identifier": "N2",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/n2.html",
+      "source_title": "TDCJ Unit Directory",
+      "spatial_granularity": "city",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "San Saba Unit is a CID-operated TDCJ facility typed Prison and transferred to TDCJ. Directory type Prison under Correctional Institutions Division supports a detention facility. PREA evidence confirms the named unit but not a finer function, and education and chaplaincy listings do not establish another facility kind. A prison refinement is withheld because Prison is undefined.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00330",
+        "E00331",
+        "E00332",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000101",
+      "name": "Sanchez",
+      "source_type": "Prison",
+      "location": "El Paso",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "85",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Rogelio Sanchez Unit",
+      "facility_identifier": "RZ",
+      "official_identifier": "RZ",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "El Paso",
+      "county": "El Paso",
+      "county_name": "El Paso",
+      "referent_kind": "facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "source_title": "TDCJ Unit Directory",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/rz.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Rogelio Sanchez Unit is CID-operated and directory-typed Prison, but a PREA audit names Sanchez State Jail and classifies it Prison / Jail. Both labels support confinement of persons in custody, so detention facility is supported, while neither label establishes a prison-only or jail-only differentia. Listed operations do not establish a healthcare facility.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00333",
+        "E00334",
+        "E00335",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000102",
+      "name": "Sayle",
+      "source_type": "SAFPF",
+      "location": "Breckenridge",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "86",
+      "source_group": "TexasCorrections",
+      "county": "Stephens",
+      "county_name": "Stephens",
+      "facility_identifier": "SY",
+      "locality_name": "Breckenridge",
+      "official_facility_name": "Walker Sayle Unit",
+      "official_identifier": "SY",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "76424-7301",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/sy.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_definition": "Substance Abuse Felony Punishment Facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:substance_abuse_felony_punishment_facility"
+      ],
+      "rationale": "The referent is the Walker Sayle Unit, a CID-operated facility with a male population, capacity, and street address. Directory type SAFPF and the listed SAFPF program support substance-abuse felony punishment confinement. A parole-office SAFPF label agrees, while additional therapeutic or pre-release programs do not independently support another direct type.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00375",
+        "E00376",
+        "E00379",
+        "E00395",
+        "E00409",
+        "E00412"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000103",
+      "name": "Scott",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "87",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Wayne Scott Unit",
+      "facility_identifier": "J4",
+      "official_identifier": "J4",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Richmond",
+      "county": "Fort Bend",
+      "county_name": "Fort Bend",
+      "referent_kind": "facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "source_title": "TDCJ Unit Directory",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/j4.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Wayne Scott Unit is a CID-operated TDCJ facility typed Prison; a PREA audit classifies it Prison / Jail and states TDCJ operation. Inpatient mental health and educational services are listed operations, not evidence that the facility is designed as a healthcare or educational facility. Co-location with Vance does not change the unit referent, and the audit taxonomy does not separate prison from jail.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00336",
+        "E00337",
+        "E00338",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000104",
+      "name": "Segovia",
+      "source_type": "Pre-Release",
+      "location": "Edinburg",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "88",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Manuel A. Segovia Unit",
+      "facility_identifier": "EN",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Hidalgo County",
+      "locality_name": "Edinburg",
+      "postal_code": "78542",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/en.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Manuel A. Segovia Unit, a CID unit typed Pre-Release and given an inmate capacity, supporting detention facility. The type label is not treated as a universal design differentia.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00110",
+        "E00111",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000105",
+      "name": "Skyview",
+      "source_type": "Prison",
+      "location": "Rusk",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "89",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Skyview Unit",
+      "facility_identifier": "SV",
+      "official_identifier": "SV",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Rusk",
+      "county": "Cherokee",
+      "county_name": "Cherokee",
+      "referent_kind": "facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "source_title": "TDCJ Unit Directory",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/sv.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Skyview Unit is a co-gender CID facility directory-typed Prison, with inpatient mental health beds listed among operations. The prison classification under Correctional Institutions Division supports custodial confinement. Mental-health beds do not establish that the facility is designed as a healthcare facility or hospital, and no age restriction supports youth detention. Prison remains undefined, so detention facility is the supported direct type.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00339",
+        "E00340",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000106",
+      "name": "Smith",
+      "source_type": "Prison",
+      "location": "Lamesa",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "90",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Preston E. Smith Unit",
+      "facility_identifier": "SM",
+      "official_identifier": "SM",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "locality_name": "Lamesa",
+      "county": "Dawson",
+      "county_name": "Dawson",
+      "referent_kind": "facility",
+      "type_label_source": "TDCJ Unit Directory",
+      "source_title": "TDCJ Unit Directory",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/sm.html",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Preston E. Smith Unit is a CID-operated TDCJ facility typed Prison, with reentry planning among operations, which supports confinement of persons in custody. No evidence establishes a narrower prison-versus-jail differentia, a healthcare design, or an under-18-only population. Facility is not used as the direct type because detention facility is the justified refinement.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00341",
+        "E00342",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000107",
+      "name": "Stevenson",
+      "source_type": "Prison",
+      "location": "Cuero",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "91",
+      "source_group": "TexasCorrections",
+      "county": "DeWitt",
+      "county_name": "DeWitt",
+      "facility_identifier": "SB",
+      "locality_name": "Cuero",
+      "official_facility_name": "Clarence N. Stevenson Unit",
+      "official_identifier": "SB",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/sb.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Clarence N. Stevenson Unit is a CID-operated TDCJ facility typed Prison and lists reentry planning, supporting a facility designed to confine persons in custody. The undefined Prison label and absence of a custody-status differentia that holds for every instance preclude a prison subclass. Other listed operations do not independently support another facility type.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00343",
+        "E00344",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000108",
+      "name": "Stiles",
+      "source_type": "Prison",
+      "location": "Beaumont",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "92",
+      "source_group": "TexasCorrections",
+      "county": "Jefferson",
+      "county_name": "Jefferson",
+      "facility_identifier": "ST",
+      "locality_name": "Beaumont",
+      "official_facility_name": "Mark W. Stiles Unit",
+      "official_identifier": "ST",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/st.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Mark W. Stiles Unit is a CID-operated TDCJ facility typed Prison, with reentry planning among operations. That supports detention facility and does not establish a sentenced-only prison differentia, a site or organization referent, or a healthcare or educational facility.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00345",
+        "E00346",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000109",
+      "name": "Stringfellow",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "93",
+      "source_group": "TexasCorrections",
+      "county": "Brazoria",
+      "county_name": "Brazoria",
+      "facility_identifier": "R2",
+      "jurisdiction": "Texas Department of Criminal Justice",
+      "locality_name": "Rosharon",
+      "official_facility_name": "A. M. \"Mac\" Stringfellow Unit",
+      "official_identifier": "R2",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/r2.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "A. M. Stringfellow Unit is directory-typed Prison, CID-operated, and identified by a PREA audit as a TDCJ facility. Sex-offender treatment and a Special Needs Substance Abuse Felony Punishment Facility are listed programs, which support criminal-justice confinement but do not make the unit itself a substance-abuse facility type or a prison-only subclass. Youth-only confinement is not evidenced.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00347",
+        "E00348",
+        "E00349",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000110",
+      "name": "Telford",
+      "source_type": "Prison",
+      "location": "New Boston",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "94",
+      "source_group": "TexasCorrections",
+      "county": "Bowie",
+      "county_name": "Bowie",
+      "facility_identifier": "TO",
+      "locality_name": "New Boston",
+      "official_facility_name": "Barry B. Telford Unit",
+      "official_identifier": "TO",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/to.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Barry B. Telford Unit is a CID-operated TDCJ facility typed Prison and lists reentry planning, supporting custodial confinement. No evidence defines Prison so as to exclude other custody statuses, and no independent healthcare, educational, youth, site, or organization type is supported.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00350",
+        "E00351",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000111",
+      "name": "Terrell",
+      "source_type": "Prison",
+      "location": "Rosharon",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "95",
+      "source_group": "TexasCorrections",
+      "county": "Brazoria",
+      "county_name": "Brazoria",
+      "facility_identifier": "R3",
+      "locality_name": "Rosharon",
+      "official_facility_name": "C. T. Terrell Unit",
+      "official_identifier": "R3",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/r3.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "C. T. Terrell Unit is directory-typed Prison and CID-operated, while its unit page also calls it a Type I Geriatric Facility and lists reentry planning. Prison type plus reentry supports confinement in custody. Geriatric designation is not defined here and does not establish a healthcare facility or negate detention; a geriatric subclass would be speculative.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00352",
+        "E00353",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000112",
+      "name": "Torres",
+      "source_type": "Prison",
+      "location": "Hondo",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "96",
+      "source_group": "TexasCorrections",
+      "county": "Medina",
+      "county_name": "Medina",
+      "facility_identifier": "TE",
+      "locality_name": "Hondo",
+      "official_facility_name": "Ruben M. Torres Unit",
+      "official_identifier": "TE",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/te.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Ruben M. Torres Unit is a CID-operated TDCJ facility typed Prison, with reentry planning among operations. Custodial confinement is supported. A prison refinement is not used because the directory does not define Prison and the evidence does not show a differentia true of every prison-labeled unit. Other operations do not support a second direct type.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00354",
+        "E00355",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000113",
+      "name": "Travis",
+      "source_type": "Prison",
+      "location": "Austin",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "97",
+      "source_group": "TexasCorrections",
+      "county": "Travis",
+      "county_name": "Travis",
+      "facility_identifier": "TI",
+      "locality_name": "Austin",
+      "official_facility_name": "Travis Unit",
+      "official_identifier": "TI",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/ti.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The TI unit page is a TDCJ directory page for a CID-operated facility typed Prison, headed both Travis County (TI) and Travis Unit, and lists a State Jail Substance Abuse Program. Those custody labels support a detention facility. The heading conflict and state-jail program do not establish county government, a pure state jail, or a prison-only class, so no narrower type is asserted.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00356",
+        "E00357",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000114",
+      "name": "Vance",
+      "source_type": "Prison",
+      "location": "Richmond",
+      "state": "",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "98",
+      "source_group": "TexasCorrections",
+      "county": "Fort Bend",
+      "county_name": "Fort Bend",
+      "facility_identifier": "J2",
+      "locality_name": "Richmond",
+      "official_facility_name": "Carol S. Vance Unit",
+      "official_identifier": "J2",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/j2.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "Carol S. Vance Unit is a CID-operated TDCJ facility typed Prison. A faith-based treatment program is an operation, not evidence that the facility is designed as an educational or healthcare facility. Directory Prison type under Correctional Institutions Division supports detention facility; an undefined prison differentia is not asserted.",
+      "llm_plausibility": 0.75,
+      "evidence_refs": [
+        "E00358",
+        "E00359",
+        "E00360"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000115",
+      "name": "Wainwright",
+      "source_type": "Prison",
+      "location": "Lovelady",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "99",
+      "source_group": "TexasCorrections",
+      "county": "Houston",
+      "county_name": "Houston",
+      "facility_identifier": "EA",
+      "locality_name": "Lovelady",
+      "official_facility_name": "J. Dale Wainwright Unit",
+      "official_identifier": "EA",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "75851",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/ea.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the J. Dale Wainwright Unit, a CID TDCJ unit with a reported male population, capacity, and street address, so it is a facility rather than an identifier, site, organization, or process. Population and capacity in a correctional-unit listing support design to confine persons in custody. Prison is undefined in the type key, and no established facility subclass matches.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00362",
+        "E00376",
+        "E00380",
+        "E00382",
+        "E00396"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000116",
+      "name": "Wallace",
+      "source_type": "Prison",
+      "location": "Colorado City",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "100",
+      "source_group": "TexasCorrections",
+      "county": "Mitchell",
+      "county_name": "Mitchell",
+      "facility_identifier": "WL",
+      "locality_name": "Colorado City",
+      "official_facility_name": "Daniel Webster Wallace Unit",
+      "official_identifier": "WL",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "79512",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/wl.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the Daniel Webster Wallace Unit, a CID TDCJ unit with a reported male population, capacity, and street address. A PREA report’s other unit name at the same address is an alias, not a second referent. The undefined Prison label does not support a narrower class, and no established facility subclass matches.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00363",
+        "E00376",
+        "E00380",
+        "E00383",
+        "E00397",
+        "E00410"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000117",
+      "name": "Wheeler",
+      "source_type": "Prison",
+      "location": "Plainview",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "101",
+      "source_group": "TexasCorrections",
+      "county": "Hale",
+      "county_name": "Hale",
+      "facility_identifier": "WR",
+      "locality_name": "Plainview",
+      "official_facility_name": "J.B. Wheeler Unit",
+      "official_identifier": "WR",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "79072-9682",
+      "referent_kind": "facility",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/wr.html",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the J.B. Wheeler Unit, a CID TDCJ unit with a reported male population, capacity, and street address. Those facts support a facility designed to confine persons in custody. Prison remains undefined, and the record does not support a healthcare, manufacturing, military, or other established facility subtype.",
+      "llm_plausibility": 0.82,
+      "evidence_refs": [
+        "E00364",
+        "E00376",
+        "E00380",
+        "E00384",
+        "E00398"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000118",
+      "name": "Willacy",
+      "source_type": "Prison",
+      "location": "Raymondville",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "102",
+      "source_group": "TexasCorrections",
+      "county": "Willacy",
+      "county_name": "Willacy",
+      "locality_name": "Raymondville",
+      "official_facility_name": "Willacy Unit",
+      "facility_identifier": "WI",
+      "official_identifier": "WI",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "78580",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "type_label_definition": "not defined in the facility-type key",
+      "referent_kind": "facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the Willacy Unit, not Willacy County. It is a CID TDCJ unit with a reported male population, capacity, and street address. The county heading is location context, not a site or geopolitical referent. The undefined Prison label supports no narrower type.",
+      "llm_plausibility": 0.81,
+      "evidence_refs": [
+        "E00365",
+        "E00376",
+        "E00380",
+        "E00385",
+        "E00399"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000119",
+      "name": "Woodman",
+      "source_type": "Prison",
+      "location": "Gatesville",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "103",
+      "source_group": "TexasCorrections",
+      "county": "Coryell",
+      "county_name": "Coryell",
+      "locality_name": "Gatesville",
+      "official_facility_name": "Linda Woodman Unit",
+      "facility_identifier": "WM",
+      "official_identifier": "WM",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "76528",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "type_label_definition": "not defined in the facility-type key",
+      "referent_kind": "facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the Linda Woodman Unit, a CID TDCJ unit with a reported female population, capacity, and street address, including diagnostic intake of female offenders. State-jail and Prison/Jail labels support custody but do not define a separate universal class. Substance-abuse screening is not a SAFPF facility-type designation, and the undefined Prison label supports no prison subclass.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00366",
+        "E00376",
+        "E00380",
+        "E00386",
+        "E00400",
+        "E00411",
+        "E00412"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000120",
+      "name": "Wynne",
+      "source_type": "Prison",
+      "location": "Huntsville",
+      "state": "TX",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "104",
+      "source_group": "TexasCorrections",
+      "county": "Walker",
+      "county_name": "Walker",
+      "locality_name": "Huntsville",
+      "official_facility_name": "John M. Wynne Unit",
+      "facility_identifier": "WY",
+      "official_identifier": "WY",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "postal_code": "77349",
+      "source_title": "TDCJ Unit Directory",
+      "type_label_source": "TDCJ Unit Directory",
+      "type_label_definition": "not defined in the facility-type key",
+      "referent_kind": "facility",
+      "targets": [
+        "new:detention_facility"
+      ],
+      "rationale": "The referent is the John M. Wynne Unit, a CID TDCJ unit with a reported male population, capacity, and street address. Manufacturing and logistics, including a license plate plant, are listed operations, not evidence that the facility is designed as a factory. The undefined Prison label does not justify a narrower class.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00367",
+        "E00376",
+        "E00380",
+        "E00387",
+        "E00401"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    },
+    {
+      "record_id": "rec_000121",
+      "name": "Young",
+      "source_type": "Medical",
+      "location": "Dickinson",
+      "state": "Texas",
+      "source_file": "TexasCorrections.csv",
+      "source_row": "105",
+      "source_group": "TexasCorrections",
+      "official_facility_name": "Carole S. Young Medical Facility",
+      "facility_identifier": "GC",
+      "operating_organization": "TDCJ Correctional Institutions Division",
+      "county": "Galveston County",
+      "locality_name": "Dickinson",
+      "postal_code": "77539",
+      "source_record_uri": "https://www.tdcj.texas.gov/unit_directory/gc.html",
+      "targets": [
+        "https://www.commoncoreontologies.org/ont00000055",
+        "new:detention_facility"
+      ],
+      "rationale": "Denotes the Carole S. Young Medical Facility, a CID unit described as a UTMB medical hub and as one of TDCJ's medical facilities, supporting Healthcare Facility but not Hospital: services are coordinated with Hospital Galveston, and hospital design is not stated. PREA evidence that it held adults supports confinement. The page's Type I Geriatric Facility phrase is not the directory type and is not used; sex is not used because the directory and audit disagree.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00088",
+        "E00089",
+        "E00091",
+        "E00121"
+      ],
+      "status": "proposed",
+      "mapping_origin": "record_review"
+    }
+  ],
+  "source_mappings": [],
+  "source_group_summary": [
+    {
+      "source_group": "MarylandCorrections",
+      "source_type": "Correctional Facility",
+      "record_count": 12
+    },
+    {
+      "source_group": "MarylandCorrections",
+      "source_type": "Detention Facility",
+      "record_count": 5
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "DDP",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Geriatric Facility",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "ISF",
+      "record_count": 2
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Medical",
+      "record_count": 2
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Pre-Release",
+      "record_count": 7
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Prison",
+      "record_count": 83
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Prison/ISF",
+      "record_count": 3
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "Private Multi-Use",
+      "record_count": 1
+    },
+    {
+      "source_group": "TexasCorrections",
+      "source_type": "SAFPF",
+      "record_count": 4
+    }
+  ],
+  "evidence_file": "generated/mapping_evidence.json",
+  "web_research": true,
+  "relational_patterns_file": "generated/relational_patterns.json",
+  "metadata_file": "generated/enriched_records.json"
+}
