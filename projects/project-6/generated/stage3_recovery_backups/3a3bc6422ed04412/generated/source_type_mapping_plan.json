@@ -1,0 +1,291 @@
+{
+  "new_classes": [
+    {
+      "id": "new:cathedral",
+      "label": "Cathedral",
+      "definition": "A Church that is designated as the principal cathedral and see church of a diocese.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Diocesan cathedral",
+        "See church"
+      ],
+      "rationale": "Explicit fact: GCatholic types these as churches labeled Cathedral and separates that label from Co-Cathedral, Pro-Cathedral, and Former Cathedral. Inference: ordinary designation of that label is the diocese's principal see church. This is a facility subtype, not an organization or role.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00003",
+        "E00005",
+        "E00007",
+        "E00008"
+      ]
+    },
+    {
+      "id": "new:co_cathedral",
+      "label": "Co-Cathedral",
+      "definition": "A Church that is designated as a co-cathedral, meaning an additional see church of a diocese alongside another cathedral.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Cocathedral"
+      ],
+      "rationale": "Explicit fact: GCatholic assigns Co-Cathedral rather than Cathedral to these churches. Inference: the separated label denotes an additional see church, so it is a sibling of Cathedral rather than a subclass of the principal-cathedral class.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009",
+        "E00010"
+      ]
+    },
+    {
+      "id": "new:former_cathedral",
+      "label": "Former Cathedral",
+      "definition": "A Church that was formerly designated as a cathedral of a diocese and is not the church currently designated as that diocese's cathedral.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Old cathedral"
+      ],
+      "rationale": "Explicit fact: GCatholic assigns Former Cathedral while listing a different current cathedral in the same jurisdiction. The historical designation is provisional and directory-based; it is not treated as a current cathedral.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011",
+        "E00012"
+      ]
+    },
+    {
+      "id": "new:minor_basilica",
+      "label": "Minor Basilica",
+      "definition": "A Church that is canonically regarded as a minor basilica, either by historical designation or by a later grant of the Apostolic See, rather than as a major basilica.",
+      "parent": "https://www.commoncoreontologies.org/ont00000032",
+      "alternative_labels": [
+        "Minor basilica church"
+      ],
+      "rationale": "The hosted study explicitly states that churches called basilicas other than the major basilicas are minor basilicas, including both historical designations and later grants. This is a designation subtype of Church and need not exclude other church designations.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00013"
+      ]
+    },
+    {
+      "id": "new:national_shrine",
+      "label": "National Shrine",
+      "definition": "A Religious Facility that is designated as a national shrine for public devotion of nationally recognized religious significance.",
+      "parent": "https://www.commoncoreontologies.org/ont00000052",
+      "alternative_labels": [],
+      "rationale": "Explicit fact: the combined directory type includes National Shrine. Inference from ordinary Catholic directory usage supplies the differentia; no formal definition is stated, so this proposal remains provisional and is not claimed to be disjoint from cathedral or basilica designations.",
+      "llm_plausibility": 0.51,
+      "evidence_refs": [
+        "E00010"
+      ]
+    },
+    {
+      "id": "new:catholic_parish",
+      "label": "Catholic Parish",
+      "definition": "A Group of Persons that is a congregation established as a parish of a Catholic diocese.",
+      "parent": "https://www.commoncoreontologies.org/ont00000914",
+      "alternative_labels": [
+        "Catholic parish congregation"
+      ],
+      "rationale": "Shared evidence explicitly presents the listings as congregations in a Catholic diocesan parishes directory. They are therefore modeled as groups of persons, not as CCO Church facilities; incorporation is not stated.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ]
+    },
+    {
+      "id": "new:episcopal_diocese_of_kansas_parish",
+      "label": "Episcopal Diocese of Kansas Parish",
+      "definition": "An Incorporated Organization that is a congregation incorporated under Kansas law, admitted into union with the Convention of the Episcopal Diocese of Kansas, and governed as a parish under that diocese's canons.",
+      "parent": "https://www.commoncoreontologies.org/ont00000010",
+      "alternative_labels": [
+        "Parish of the Episcopal Diocese of Kansas"
+      ],
+      "rationale": "The diocesan canon explicitly defines these parishes as incorporated congregations admitted into convention union. The class is intentionally limited to that stated canonical kind rather than generalized to every Episcopal parish.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ]
+    }
+  ],
+  "source_mappings": [
+    {
+      "group_id": "G001",
+      "normalized_label": "Cathedral",
+      "targets": [
+        "new:cathedral"
+      ],
+      "rationale": "Shared evidence supports only that each listed church bears the Cathedral type as distinct from co-cathedral, pro-cathedral, and former-cathedral types. The principal-see differentia is inferred, not stated on the list page.",
+      "llm_plausibility": 0.64,
+      "evidence_refs": [
+        "E00008"
+      ]
+    },
+    {
+      "group_id": "G002",
+      "normalized_label": "Catholic parish",
+      "targets": [
+        "new:catholic_parish"
+      ],
+      "rationale": "Although the source type is Church, shared evidence says the directory lists congregations in a Catholic parishes directory. That supports a parish congregation, not the established Church facility class.",
+      "llm_plausibility": 0.73,
+      "evidence_refs": [
+        "E00004"
+      ]
+    },
+    {
+      "group_id": "G003",
+      "normalized_label": "Co-cathedral",
+      "targets": [
+        "new:co_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Co-Cathedral rather than Cathedral to both churches. No further shared definition is given, so only the provisional co-cathedral facility class is used.",
+      "llm_plausibility": 0.62,
+      "evidence_refs": [
+        "E00009"
+      ]
+    },
+    {
+      "group_id": "G004",
+      "normalized_label": "Co-cathedral, minor basilica, and national shrine",
+      "targets": [
+        "new:co_cathedral",
+        "new:minor_basilica",
+        "new:national_shrine"
+      ],
+      "rationale": "The combined type explicitly asserts three concurrent designations. Minor basilica has direct canonical support; co-cathedral and national shrine are provisional inferences from the assigned labels and ordinary purpose. The classes are not treated as disjoint.",
+      "llm_plausibility": 0.6,
+      "evidence_refs": [
+        "E00010",
+        "E00013"
+      ]
+    },
+    {
+      "group_id": "G005",
+      "normalized_label": "Former cathedral",
+      "targets": [
+        "new:former_cathedral"
+      ],
+      "rationale": "Shared evidence assigns Former Cathedral and contrasts each church with a different current cathedral. That supports a former-cathedral facility designation, not current cathedral status.",
+      "llm_plausibility": 0.68,
+      "evidence_refs": [
+        "E00011"
+      ]
+    },
+    {
+      "group_id": "G006",
+      "normalized_label": "Former cathedral and minor basilica",
+      "targets": [
+        "new:former_cathedral",
+        "new:minor_basilica"
+      ],
+      "rationale": "The combined type and basilica study support both a former-cathedral designation and minor-basilica status. Current cathedral status is explicitly assigned to a different church.",
+      "llm_plausibility": 0.74,
+      "evidence_refs": [
+        "E00012",
+        "E00013"
+      ]
+    },
+    {
+      "group_id": "G007",
+      "normalized_label": "Episcopal Diocese of Kansas parish",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish"
+      ],
+      "rationale": "Shared canon and directory evidence define and present these records as incorporated congregations admitted as parishes. The default is organizational; facility type is not asserted for the whole group.",
+      "llm_plausibility": 0.76,
+      "evidence_refs": [
+        "E00001",
+        "E00002"
+      ]
+    },
+    {
+      "group_id": "G008",
+      "normalized_label": "Synagogue",
+      "targets": [],
+      "rationale": "No shared evidence defines this directory type or establishes that every listed record is a facility designed for Judaic worship. The source label alone is insufficient, so the default is abstained.",
+      "llm_plausibility": 0.84,
+      "evidence_refs": []
+    }
+  ],
+  "record_overrides": [
+    {
+      "record_id": "rec_000015",
+      "targets": [
+        "new:catholic_parish",
+        "new:cathedral"
+      ],
+      "rationale": "Record-specific evidence describes this listing as both a parish community and the mother church and cathedral of the Diocese of Wichita. The parish default remains, with cathedral facility status added.",
+      "llm_plausibility": 0.75,
+      "evidence_refs": [
+        "E00005",
+        "E00006",
+        "E00007"
+      ]
+    },
+    {
+      "record_id": "rec_000030",
+      "targets": [
+        "new:episcopal_diocese_of_kansas_parish",
+        "new:cathedral"
+      ],
+      "rationale": "The canon states that the cathedral church is a parish and constitutes Grace Church in Topeka as the Cathedral Church of the diocese. This record therefore bears both the parish organization type and cathedral facility designation.",
+      "llm_plausibility": 0.77,
+      "evidence_refs": [
+        "E00001",
+        "E00002",
+        "E00003"
+      ]
+    },
+    {
+      "record_id": "rec_000031",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a York Rite body in an undefined synagogue result list. No synagogue classification is supported, and no finer class is assigned from the name alone.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ]
+    },
+    {
+      "record_id": "rec_000033",
+      "targets": [],
+      "rationale": "Scoped evidence identifies an individual professional listing rather than a synagogue. Classification is abstained, without recording personal details.",
+      "llm_plausibility": 0.86,
+      "evidence_refs": [
+        "E00014"
+      ]
+    },
+    {
+      "record_id": "rec_000037",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a Jewish federation rather than a synagogue. The record is individually abstained instead of being forced under the unresolved group label.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ]
+    },
+    {
+      "record_id": "rec_000038",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a missionary temple rather than a synagogue. The name is not treated as sufficient for a positive facility classification.",
+      "llm_plausibility": 0.78,
+      "evidence_refs": [
+        "E00014"
+      ]
+    },
+    {
+      "record_id": "rec_000075",
+      "targets": [],
+      "rationale": "Scoped evidence identifies a Torah learning center rather than a synagogue. Individual abstention is used rather than inferring a worship-facility type.",
+      "llm_plausibility": 0.79,
+      "evidence_refs": [
+        "E00014"
+      ]
+    },
+    {
+      "record_id": "rec_000080",
+      "targets": [],
+      "rationale": "Scoped evidence identifies an organization other than a synagogue. No established or provisional class is assigned from that identification alone.",
+      "llm_plausibility": 0.8,
+      "evidence_refs": [
+        "E00014"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "status": "passed",
+  "stages": [
+    {
+      "stage": "1",
+      "script": "ingest_csv.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 0.294
+        }
+      ],
+      "report": "reports/ingestion_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 0.297
+    },
+    {
+      "stage": "2",
+      "script": "inventory_ontology.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 1.665
+        }
+      ],
+      "report": "reports/ontology_inventory_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 1.667
+    },
+    {
+      "stage": "3",
+      "script": "propose_mappings_llm.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 709.443
+        }
+      ],
+      "report": "reports/mapping_proposals_report.json",
+      "stage_report_status": "passed_provisional",
+      "elapsed_seconds": 709.452
+    },
+    {
+      "stage": "3 recovery",
+      "script": "recover_stage3_gaps.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 467.494
+        }
+      ],
+      "report": "reports/mapping_proposals_report.json",
+      "stage_report_status": "passed_provisional",
+      "elapsed_seconds": 467.502
+    },
+    {
+      "stage": "4",
+      "script": "generate_candidate_axioms.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 94.26
+        }
+      ],
+      "report": "reports/candidate_axioms_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 94.27
+    },
+    {
+      "stage": "5",
+      "script": "split_train_valid.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 79.342
+        }
+      ],
+      "report": "reports/train_valid_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 79.352
+    },
+    {
+      "stage": "6",
+      "script": "train_mowl.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 158.244
+        }
+      ],
+      "report": "reports/stage6_report.json",
+      "stage_report_status": "passed_pending_stage7",
+      "elapsed_seconds": 158.253
+    },
+    {
+      "stage": "7",
+      "script": "filter_candidates_hybrid.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 36.703
+        }
+      ],
+      "report": "reports/hybrid_filter_report.json",
+      "stage_report_status": "passed_pending_stage8_reasoning",
+      "elapsed_seconds": 36.71
+    },
+    {
+      "stage": "8",
+      "script": "merge_and_reason.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 169.641
+        }
+      ],
+      "report": "reports/merge_reason_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 169.646
+    },
+    {
+      "stage": "9",
+      "script": "generate_knowledge_graph.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 86.064
+        }
+      ],
+      "report": "reports/knowledge_graph_report.json",
+      "stage_report_status": "passed_pending_stage10",
+      "elapsed_seconds": 86.069
+    },
+    {
+      "stage": "10",
+      "script": "generate_qc_llm.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 1,
+          "elapsed_seconds": 110.199
+        },
+        {
+          "attempt": 2,
+          "exit_code": 0,
+          "elapsed_seconds": 362.053
+        }
+      ],
+      "report": "reports/qc_generation_report.json",
+      "stage_report_status": "passed_pending_stage11",
+      "elapsed_seconds": 482.263
+    },
+    {
+      "stage": "11",
+      "script": "validate_outputs.py",
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "elapsed_seconds": 260.334
+        }
+      ],
+      "report": "reports/final_validation_report.json",
+      "stage_report_status": "passed",
+      "elapsed_seconds": 260.341
+    }
+  ],
+  "published": true,
+  "resumed_from_stage": "10",
+  "previous_elapsed_seconds": 2192.722,
+  "elapsed_seconds": 2935.338,
+  "outputs": [
+    "output/neomodule.ttl",
+    "output/kgout.ttl"
+  ]
+}

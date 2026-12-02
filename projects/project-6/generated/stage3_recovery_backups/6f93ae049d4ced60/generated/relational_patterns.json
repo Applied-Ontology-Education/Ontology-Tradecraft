@@ -1,0 +1,191 @@
+{
+  "version": "production_semantic_v1",
+  "status": "provisional",
+  "proposals": {
+    "new_classes": [
+      {
+        "id": "support:specialized_offender_treatment_artifact_function",
+        "label": "Specialized Offender Treatment Artifact Function",
+        "definition": "An Artifact Function that inheres in a material artifact designed to deliver specialized treatment to offenders, including services for serious mental illness.",
+        "parent": "https://www.commoncoreontologies.org/ont00000323",
+        "alternative_labels": [],
+        "rationale": "The source explicitly assigns specialized treatment, including serious-mental-illness services. Broader program offerings are not reduced to healthcare alone.",
+        "llm_plausibility": 0.74,
+        "evidence_refs": [
+          "E00004"
+        ]
+      },
+      {
+        "id": "support:correctional_medical_care_artifact_function",
+        "label": "Correctional Medical Care Artifact Function",
+        "definition": "A Healthcare Artifact Function that inheres in a material artifact designated to provide medical care to persons in correctional custody.",
+        "parent": "https://www.commoncoreontologies.org/ont00000309",
+        "alternative_labels": [],
+        "rationale": "Medical facility management supports correctional medical care as the intended function. Hospital versus infirmary arrangement is not necessary at this level.",
+        "llm_plausibility": 0.72,
+        "evidence_refs": [
+          "E00011",
+          "E00018"
+        ]
+      },
+      {
+        "id": "support:correctional_medical_housing_artifact_function",
+        "label": "Correctional Medical Housing Artifact Function",
+        "definition": "A Correctional Medical Care Artifact Function that inheres in a material artifact designated to confine offenders for medical, mental health, or hospice care, including infirmary or assisted-living care.",
+        "parent": "support:correctional_medical_care_artifact_function",
+        "alternative_labels": [],
+        "rationale": "The record states medical confinement with infirmary and assisted-living care. Sex composition and pregnancy housing are not included.",
+        "llm_plausibility": 0.8,
+        "evidence_refs": [
+          "E00020"
+        ]
+      },
+      {
+        "id": "support:correctional_psychiatric_care_artifact_function",
+        "label": "Correctional Psychiatric Care Artifact Function",
+        "definition": "A Healthcare Artifact Function that inheres in a material artifact designated to provide psychiatric care to persons in correctional custody.",
+        "parent": "https://www.commoncoreontologies.org/ont00000309",
+        "alternative_labels": [],
+        "rationale": "Psychiatric purpose is independently evidenced and is not inferred from a prison label. Inpatient status is not required for every such function.",
+        "llm_plausibility": 0.73,
+        "evidence_refs": [
+          "E00027",
+          "E00028"
+        ]
+      },
+      {
+        "id": "support:inpatient_correctional_psychiatric_care_artifact_function",
+        "label": "Inpatient Correctional Psychiatric Care Artifact Function",
+        "definition": "A Correctional Psychiatric Care Artifact Function that inheres in a material artifact designated to provide inpatient psychiatric care.",
+        "parent": "support:correctional_psychiatric_care_artifact_function",
+        "alternative_labels": [],
+        "rationale": "Inpatient psychiatric designation is explicit for this narrower function and is not generalized to every psychiatric unit.",
+        "llm_plausibility": 0.78,
+        "evidence_refs": [
+          "E00028"
+        ]
+      }
+    ],
+    "restrictions": [
+      {
+        "subject": "new:specialized_offender_treatment_facility",
+        "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+        "filler": "support:specialized_offender_treatment_artifact_function",
+        "rationale": "Specialized treatment, including serious-mental-illness services, is an explicit additional purpose and need not be realized at every time.",
+        "llm_plausibility": 0.74,
+        "evidence_refs": [
+          "E00004"
+        ]
+      },
+      {
+        "subject": "new:correctional_medical_facility",
+        "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+        "filler": "support:correctional_medical_care_artifact_function",
+        "rationale": "Management as a medical facility kind warrants correctional medical-care function. Housing arrangement is not forced into the shared axiom.",
+        "llm_plausibility": 0.71,
+        "evidence_refs": [
+          "E00011",
+          "E00018"
+        ]
+      },
+      {
+        "subject": "new:correctional_medical_housing_facility",
+        "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+        "filler": "support:correctional_medical_housing_artifact_function",
+        "rationale": "Medical, mental-health, or hospice confinement with infirmary or assisted-living care is the stated purpose. Sex composition is excluded.",
+        "llm_plausibility": 0.79,
+        "evidence_refs": [
+          "E00020"
+        ]
+      },
+      {
+        "subject": "new:correctional_psychiatric_facility",
+        "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+        "filler": "support:correctional_psychiatric_care_artifact_function",
+        "rationale": "The psychiatric purpose warrants this function. Inpatient status is withheld because it is not stated for every cited unit.",
+        "llm_plausibility": 0.72,
+        "evidence_refs": [
+          "E00027",
+          "E00028"
+        ]
+      },
+      {
+        "subject": "new:inpatient_correctional_psychiatric_facility",
+        "property": "http://purl.obolibrary.org/obo/BFO_0000196",
+        "filler": "support:inpatient_correctional_psychiatric_care_artifact_function",
+        "rationale": "The explicit inpatient psychiatric designation warrants this narrower function without requiring patients to be present.",
+        "llm_plausibility": 0.77,
+        "evidence_refs": [
+          "E00028"
+        ]
+      }
+    ],
+    "anchors": [],
+    "omissions": [
+      {
+        "subject": "new:booking_and_intake_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:correctional_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:correctional_innovation_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:detention_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:developmental_disabilities_program_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:federal_pretrial_detention_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:geriatric_confinement_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:intermediate_sanction_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:multi_use_correctional_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:pretrial_intake_and_classification_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:prison",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:prison_isf_compound_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:secure_custody_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:state_jail_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:substance_abuse_felony_punishment_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      },
+      {
+        "subject": "new:youth_detention_facility",
+        "reason": "All proposed restrictions withheld by independent semantic review or dependencies"
+      }
+    ]
+  }
+}
