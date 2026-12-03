@@ -94,10 +94,8 @@ def create_import_free_copy(source_path, destination_path):
 
 def load_dataset():
     """
-    Load the training and validation ontologies.
-
-    The training ontology contains 92 subclass relationships.
-    The validation ontology contains 18 held-out relationships.
+    Load the training and validation ontologies produced by
+    split_ontology.py (deductive-closure split).
     """
 
     temporary_directory = tempfile.TemporaryDirectory()
