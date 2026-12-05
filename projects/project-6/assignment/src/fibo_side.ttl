@@ -96,11 +96,11 @@ fibo-be-ge-ge:Legislature a owl:Class ;
 fibo-be-ge-ge:MunicipalEntity a owl:Class ;
     rdfs:label "municipal entity" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
-            owl:someValuesFrom fibo-be-ge-ge:MunicipalGovernment ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-be-ge-ge:hasSovereigntyOver ;
             owl:someValuesFrom cmns-loc:Municipality ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
+            owl:someValuesFrom fibo-be-ge-ge:MunicipalGovernment ],
         fibo-be-ge-ge:Polity ;
     skos:definition "polity that typically represents a city, township, or other administrative subdivision having corporate status and powers of self-government or jurisdiction" ;
     cmns-av:explanatoryNote "Municipal entity in the sense of a legal entity, that is, what it is that incurs debt for a municipality, as distinct from the Municipal government. A municipal entity has a Government which sets laws applicable within the geographical area corresponding to its jurisdiction." ;
@@ -109,11 +109,11 @@ fibo-be-ge-ge:MunicipalEntity a owl:Class ;
 fibo-be-ge-ge:RegionalSovereignty a owl:Class ;
     rdfs:label "regional sovereignty" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
-            owl:someValuesFrom fibo-be-ge-ge:RegionalGovernment ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-be-ge-ge:hasSharedSovereigntyOver ;
             owl:someValuesFrom cmns-loc:GeopoliticalEntity ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
+            owl:someValuesFrom fibo-be-ge-ge:RegionalGovernment ],
         fibo-be-ge-ge:Polity ;
     skos:definition "legal person that corresponds to an administrative division, administrative unit, administrative entity or country subdivision (or, sometimes, geopolitical division or subnational entity), that has the capacity to incur debt, issue contracts, and enter into relations with other similar entities" ;
     skos:example "A country may be divided into provinces, which, in turn, are divided into counties, which, in turn, may be divided in whole or in part into municipalities; and so on." .
@@ -121,11 +121,11 @@ fibo-be-ge-ge:RegionalSovereignty a owl:Class ;
 fibo-be-ge-ge:SupranationalEntity a owl:Class ;
     rdfs:label "supranational entity" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-be-ge-ge:hasSharedSovereigntyOver ;
-            owl:someValuesFrom cmns-loc:Country ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
             owl:someValuesFrom fibo-be-ge-ge:GovernmentBody ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-ge-ge:hasSharedSovereigntyOver ;
+            owl:someValuesFrom cmns-loc:Country ],
         fibo-be-ge-ge:Polity ;
     skos:definition "governmental or non-governmental entity that is established by international law or treaty or incorporated at an international level" ;
     cmns-av:adaptedFrom "ISO 20275:2017, Financial services - Entity legal forms (ELF), First Edition, July 2017.",
@@ -135,11 +135,11 @@ fibo-be-ge-ge:SupranationalEntity a owl:Class ;
 fibo-be-ge-ge:TribalEntity a owl:Class ;
     rdfs:label "tribal entity" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-be-ge-ge:hasSharedSovereigntyOver ;
-            owl:someValuesFrom fibo-be-ge-ge:TribalArea ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
             owl:someValuesFrom fibo-be-ge-ge:TribalGovernment ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-ge-ge:hasSharedSovereigntyOver ;
+            owl:someValuesFrom fibo-be-ge-ge:TribalArea ],
         fibo-be-ge-ge:Polity ;
     skos:definition "legal entity that represents fundamental unit of sovereign tribal (indigenous) government" ;
     cmns-av:explanatoryNote "Any indigenous group or community which is recognized as having rights and obligations independent of the central government." .
@@ -488,6 +488,9 @@ fibo-fnd-pas-pas:Sale a owl:Class ;
     rdfs:label "sale" ;
     rdfs:isDefinedBy fibo-fnd-pas-pas: ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-acc-cur:hasPrice ;
+            owl:someValuesFrom fibo-fnd-acc-cur:MonetaryAmount ],
+        [ a owl:Restriction ;
             owl:onProperty fibo-fnd-pas-pas:hasSeller ;
             owl:someValuesFrom fibo-fnd-pas-pas:Seller ],
         [ a owl:Restriction ;
@@ -496,9 +499,6 @@ fibo-fnd-pas-pas:Sale a owl:Class ;
         [ a owl:Restriction ;
             owl:onProperty cmns-cxtdsg:appliesTo ;
             owl:someValuesFrom fibo-fnd-pas-pas:Product ],
-        [ a owl:Restriction ;
-            owl:onProperty fibo-fnd-acc-cur:hasPrice ;
-            owl:someValuesFrom fibo-fnd-acc-cur:MonetaryAmount ],
         fibo-fnd-pas-pas:TransactionEvent,
         cmns-pts:Situation ;
     skos:definition "exchange of goods or services for money" .
@@ -707,11 +707,11 @@ fibo-be-ge-ge:MunicipalGovernment a owl:Class ;
 fibo-be-ge-ge:SovereignState a owl:Class ;
     rdfs:label "sovereign state" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-be-ge-ge:hasFullSovereigntyOver ;
-            owl:someValuesFrom cmns-loc:Country ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-be-ge-ge:isRepresentedBy ;
             owl:someValuesFrom fibo-be-ge-ge:NationalGovernment ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-ge-ge:hasFullSovereigntyOver ;
+            owl:someValuesFrom cmns-loc:Country ],
         fibo-be-ge-ge:Polity ;
     skos:definition "non-physical juridical entity that is represented by one centralized government that has sovereignty over a geographic area" ;
     cmns-av:explanatoryNote "A legal entity that is represented by one centralized government, has a permanent population, defined territory, and the capacity to enter into relations with other sovereign states." .
@@ -856,12 +856,12 @@ fibo-fnd-aap-ppl:BirthCertificateIdentificationScheme a owl:Class ;
 fibo-fnd-aap-ppl:ContactRecord a owl:Class ;
     rdfs:label "contact record" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onClass fibo-fnd-aap-ppl:Contact ;
-            owl:onProperty cmns-dsg:denotes ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
             owl:onClass fibo-fnd-pty-pty:PartyRoleIdentifier ;
             owl:onProperty cmns-col:comprises ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass fibo-fnd-aap-ppl:Contact ;
+            owl:onProperty cmns-dsg:denotes ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         cmns-doc:Record ;
     skos:definition "record about a party in a specific communicative or liaison role" ;
@@ -950,7 +950,15 @@ fibo-fnd-aap-ppl:PersonName a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onDataRange cmns-txt:Text ;
+            owl:onProperty fibo-fnd-aap-ppl:hasNameSuffix ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onDataRange cmns-txt:Text ;
             owl:onProperty fibo-fnd-aap-ppl:hasFullLegalName ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass fibo-fnd-aap-ppl:Person ;
+            owl:onProperty cmns-dsg:isNameOf ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onDataRange cmns-txt:Text ;
@@ -959,14 +967,6 @@ fibo-fnd-aap-ppl:PersonName a owl:Class ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onDataRange cmns-txt:Text ;
             owl:onProperty fibo-fnd-aap-ppl:hasNamePrefix ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onDataRange cmns-txt:Text ;
-            owl:onProperty fibo-fnd-aap-ppl:hasNameSuffix ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass fibo-fnd-aap-ppl:Person ;
-            owl:onProperty cmns-dsg:isNameOf ],
         cmns-cxtdsg:ContextualName ;
     skos:definition "designation by which someone is known in some context" .
 
@@ -1150,12 +1150,12 @@ fibo-fnd-pas-pas:ServiceAgreement a owl:Class ;
     rdfs:label "service agreement" ;
     rdfs:isDefinedBy fibo-fnd-pas-pas: ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cmns-rga:governs ;
-            owl:someValuesFrom cmns-org:Service ],
-        [ a owl:Restriction ;
             owl:onClass cmns-org:ServiceProvider ;
             owl:onProperty fibo-fnd-agr-ctr:hasContractParty ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onProperty cmns-rga:governs ;
+            owl:someValuesFrom cmns-org:Service ],
         fibo-fnd-agr-ctr:WrittenContract ;
     skos:definition "written contract between a client and service provider whereby the service provider supplies some service in the form of time, effort, and/or expertise in exchange for compensation" ;
     cmns-av:synonym "service contract" .
@@ -1268,12 +1268,12 @@ cmns-org:OrganizationIdentifier a owl:Class ;
     rdfs:label "organisation identifier"@en-GB,
         "organization identifier"@en-US ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-id:identifies ;
+            owl:someValuesFrom cmns-org:Organization ],
+        [ a owl:Restriction ;
             owl:onClass cmns-org:OrganizationIdentificationScheme ;
             owl:onProperty cmns-col:isMemberOf ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-            owl:onProperty cmns-id:identifies ;
-            owl:someValuesFrom cmns-org:Organization ],
         cmns-id:Identifier ;
     skos:definition "identifier assigned to an organization within an organization identification scheme, and unique within that scheme" ;
     skos:prefLabel "organization identifier" ;
@@ -1284,12 +1284,12 @@ cmns-org:OrganizationName a owl:Class ;
         "organization name"@en-US ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onDataRange cmns-txt:Text ;
-            owl:onProperty fibo-be-le-lei:hasTransliteratedName ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-org:Organization ;
             owl:onProperty cmns-dsg:isNameOf ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onDataRange cmns-txt:Text ;
+            owl:onProperty fibo-be-le-lei:hasTransliteratedName ],
         cmns-cxtdsg:ContextualName ;
     skos:definition "designation by which some organization is known in some context" ;
     skos:prefLabel "organization name" .
@@ -1565,12 +1565,12 @@ fibo-fnd-aap-ppl:DateOfDeath a owl:Class ;
 fibo-fnd-aap-ppl:DeathCertificateIdentifier a owl:Class ;
     rdfs:label "death certificate identifier" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onClass fibo-fnd-aap-ppl:DeathCertificateIdentificationScheme ;
-            owl:onProperty cmns-dsg:isDefinedIn ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
             owl:onClass fibo-fnd-aap-ppl:DeathCertificate ;
             owl:onProperty cmns-id:identifies ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass fibo-fnd-aap-ppl:DeathCertificateIdentificationScheme ;
+            owl:onProperty cmns-dsg:isDefinedIn ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         cmns-id:Identifier ;
     skos:definition "identifier associated with a vital record documenting the death of an individual" ;
@@ -1610,12 +1610,12 @@ fibo-fnd-aap-ppl:NationalIdentificationNumber a owl:Class ;
             owl:onProperty fibo-fnd-rel-rel:isIssuedBy ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
-            owl:onClass fibo-fnd-aap-ppl:NationalIdentificationNumberScheme ;
-            owl:onProperty cmns-dsg:isDefinedIn ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
             owl:onClass fibo-fnd-aap-ppl:Person ;
             owl:onProperty cmns-id:identifies ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass fibo-fnd-aap-ppl:NationalIdentificationNumberScheme ;
+            owl:onProperty cmns-dsg:isDefinedIn ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         cmns-id:Identifier ;
     skos:definition "number or text which appears on an identity document issued by a country or jurisdiction" ;
@@ -1838,12 +1838,12 @@ cmns-rlcmp:Composition a owl:Class ;
             owl:allValuesFrom cmns-col:Constituent ;
             owl:onProperty cmns-col:hasConstituent ],
         [ a owl:Restriction ;
+            owl:allValuesFrom cmns-rlcmp:Role ;
+            owl:onProperty cmns-rlcmp:hasRole ],
+        [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-cxtdsg:Context ;
-            owl:onProperty cmns-cxtdsg:isApplicableIn ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom cmns-rlcmp:Role ;
-            owl:onProperty cmns-rlcmp:hasRole ] ;
+            owl:onProperty cmns-cxtdsg:isApplicableIn ] ;
     skos:definition "distinct thing resulting from bringing together other things, possibly in specific roles, for a particular purpose" ;
     cmns-av:adaptedFrom "ISO/IEC 18384-1:2016, Information technology - Reference Architecture for Service Oriented Architecture (SOA RA) - Part 1: Terminology and concepts for SOA, clause 2.5 and ISO/IEC 18384-3:2016, Information technology - Reference Architecture for Service Oriented Architecture (SOA RA) - Part 3: Service Oriented Architecture ontology, clause 8.2",
         "ISO/TS 19807-1:2019(en), Nanotechnologies - Magnetic nanomaterials - Part 1: Specification of characteristics and measurements for magnetic nanosuspensions, clause 3.4" ;
@@ -1861,22 +1861,18 @@ fibo-be-le-lei:AccountingFramework a owl:Class ;
 fibo-be-le-lei:EntityLegalForm a owl:Class ;
     rdfs:label "entity legal form" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onDataRange cmns-txt:Text ;
-            owl:onProperty cmns-dsg:hasTextualName ],
-        [ a owl:Restriction ;
-            owl:onProperty cmns-cls:classifies ;
-            owl:someValuesFrom cmns-org:LegalPerson ],
-        [ a owl:Restriction ;
             owl:onProperty cmns-dsg:isDefinedIn ;
             owl:someValuesFrom fibo-be-le-lei:EntityLegalFormScheme ],
         [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onDataRange cmns-txt:Text ;
-            owl:onProperty fibo-be-le-lei:hasTransliteratedName ],
-        [ a owl:Restriction ;
             owl:onProperty cmns-cxtdsg:isApplicableIn ;
             owl:someValuesFrom cmns-rga:Jurisdiction ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onDataRange cmns-txt:Text ;
+            owl:onProperty fibo-be-le-lei:hasTransliteratedLegalFormAbbreviation ],
+        [ a owl:Restriction ;
+            owl:onProperty cmns-cls:classifies ;
+            owl:someValuesFrom cmns-org:LegalPerson ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onDataRange cmns-txt:Text ;
@@ -1884,7 +1880,11 @@ fibo-be-le-lei:EntityLegalForm a owl:Class ;
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onDataRange cmns-txt:Text ;
-            owl:onProperty fibo-be-le-lei:hasTransliteratedLegalFormAbbreviation ],
+            owl:onProperty fibo-be-le-lei:hasTransliteratedName ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onDataRange cmns-txt:Text ;
+            owl:onProperty cmns-dsg:hasTextualName ],
         cmns-cls:Classifier ;
     skos:definition "a classifier for a legal entity that indicates the nature of that entity as defined from a legal or regulatory perspective, in the jurisdiction in which it was established" ;
     cmns-av:adaptedFrom "https://www.gleif.org/en/about-lei/common-data-file-format/lei-cdf-format/lei-cdf-format-version-2-1"^^xsd:anyURI,
@@ -1924,14 +1924,14 @@ fibo-be-le-lei:isConsolidatedBy a owl:ObjectProperty ;
 fibo-fnd-aap-ppl:Contact a owl:Class ;
     rdfs:label "contact" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cmns-id:isIdentifiedBy ;
-            owl:someValuesFrom fibo-fnd-pty-pty:PartyRoleIdentifier ],
+            owl:onProperty cmns-dsg:isSignifiedBy ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:ContactRecord ],
         [ a owl:Restriction ;
             owl:onProperty cmns-rlcmp:isPlayedBy ;
             owl:someValuesFrom cmns-pts:Party ],
         [ a owl:Restriction ;
-            owl:onProperty cmns-dsg:isSignifiedBy ;
-            owl:someValuesFrom fibo-fnd-aap-ppl:ContactRecord ],
+            owl:onProperty cmns-id:isIdentifiedBy ;
+            owl:someValuesFrom fibo-fnd-pty-pty:PartyRoleIdentifier ],
         cmns-pts:PartyRole ;
     skos:definition "role or associated with a party serving as a designated point of communication, typically within a system or process" .
 
@@ -2078,6 +2078,14 @@ fibo-be-ge-ge:hasSovereigntyOver a owl:ObjectProperty ;
 fibo-fnd-aap-ppl:IdentityDocument a owl:Class ;
     rdfs:label "identity document" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass cmns-dt:Date ;
+            owl:onProperty fibo-fnd-arr-doc:hasExpirationDate ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass cmns-dt:Date ;
+            owl:onProperty cmns-dt:hasDateOfIssuance ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
             owl:onProperty cmns-id:identifies ;
             owl:someValuesFrom fibo-fnd-aap-ppl:Person ],
         [ a owl:Restriction ;
@@ -2087,14 +2095,6 @@ fibo-fnd-aap-ppl:IdentityDocument a owl:Class ;
         [ a owl:Restriction ;
             owl:onClass fibo-be-ge-ge:Government ;
             owl:onProperty fibo-fnd-rel-rel:isIssuedBy ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-            owl:onClass cmns-dt:Date ;
-            owl:onProperty cmns-dt:hasDateOfIssuance ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-            owl:onClass cmns-dt:Date ;
-            owl:onProperty fibo-fnd-arr-doc:hasExpirationDate ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         cmns-doc:LegalDocument ;
     skos:definition "any legal document which may be used to verify aspects of a person's identity" ;
@@ -2177,16 +2177,16 @@ cmns-org:Service a owl:Class ;
     rdfs:label "service" ;
     rdfs:seeAlso <https://unstats.un.org/unsd/nationalaccount/glossresults.asp?gID=501> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass cmns-org:ServiceProvider ;
-            owl:onProperty fibo-fnd-pas-pas:isProvisionedBy ],
+            owl:onProperty cmns-org:isProvidedBy ;
+            owl:someValuesFrom cmns-org:ServiceProvider ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-org:Capability ;
             owl:onProperty cmns-org:provides ],
         [ a owl:Restriction ;
-            owl:onProperty cmns-org:isProvidedBy ;
-            owl:someValuesFrom cmns-org:ServiceProvider ] ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass cmns-org:ServiceProvider ;
+            owl:onProperty fibo-fnd-pas-pas:isProvisionedBy ] ;
     skos:definition "intangible activity performed by some party for the benefit of another party" ;
     skos:example "Services include intangible products, such as accounting, banking, cleaning, consultancy, education, insurance, expertise, medical treatment, or transportation services." ;
     cmns-av:explanatoryNote "Sometimes services are difficult to identify because they are closely associated with a good; such as the combination of a diagnosis with the administration of a medicine. No transfer of possession or ownership takes place when services are sold, and they (1) cannot be stored or transported, (2) are instantly perishable, and (3) come into existence at the time they are bought and consumed.",
@@ -2198,12 +2198,12 @@ cmns-pts:Agent a owl:Class ;
         "http://www.jamesodell.com/WhyShouldWeCareAboutAgents.pdf"^^xsd:anyURI ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onDataRange cmns-txt:Text ;
-            owl:onProperty cmns-dsg:hasTextualName ],
+            owl:onClass cmns-cxtdsg:ContextualName ;
+            owl:onProperty cmns-dsg:hasName ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass cmns-cxtdsg:ContextualName ;
-            owl:onProperty cmns-dsg:hasName ] ;
+            owl:onDataRange cmns-txt:Text ;
+            owl:onProperty cmns-dsg:hasTextualName ] ;
     owl:disjointWith cmns-rlcmp:Role ;
     skos:definition "something autonomous that can adapt to and interact with its environment" ;
     skos:note "Agents can be human beings, organizations, software agents, robots and living things other than plants. They are defined as having the following three important properties: autonomy, interactive behavior, and adaptability. (1) Autonomy - an agent is capable of acting without direct external intervention. This includes software or other agents that have some degree of control over their internal state and can act based on their own experiences. They can also possess their own set of internal responsibilities and capabilities that enable them to act without any external choreography. This definition excludes agents that act on on behalf of (or as a proxy for) some person or thing (see AgentRole). (2) Interactive behavior - they are capable of exchanging communicating with other things in their environment. This includes, in the case of software agents, messages that can support requests for services and other kinds of resources, as well as event detection and notification. They can be synchronous or asynchronous in nature. The interaction can also be conversational in nature, such as negotiating contracts, marketplace-style bidding, or simply making a query. (3) Adaptability - an agent is capable of responding to other agents and/or its environment. Agents can react to communications and events and then respond appropriately. Software agents can be designed to make difficult decisions and even modify their behavior based on their experiences. In other words, they can learn and evolve.",
@@ -2251,11 +2251,11 @@ cmns-org:Membership a owl:Class ;
     rdfs:label "membership"@en ;
     rdfs:seeAlso <https://www.w3.org/TR/vocab-org/#class-membership> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cmns-org:hasOrganizationMember ;
-            owl:someValuesFrom cmns-org:OrganizationMember ],
-        [ a owl:Restriction ;
             owl:onProperty cmns-org:hasMembership ;
             owl:someValuesFrom cmns-org:MemberBearingOrganization ],
+        [ a owl:Restriction ;
+            owl:onProperty cmns-org:hasOrganizationMember ;
+            owl:someValuesFrom cmns-org:OrganizationMember ],
         cmns-pts:Situation ;
     skos:definition "situation, corresponding to an n-ary relation, in which some group or organization has at least one member (person or organization) for some period of time" .
 
@@ -2266,12 +2266,12 @@ cmns-org:ServiceProvider a owl:Class ;
             owl:onClass cmns-sfc:Facility ;
             owl:onProperty fibo-fnd-pas-pas:provisions ],
         [ a owl:Restriction ;
+            owl:onProperty cmns-org:provides ;
+            owl:someValuesFrom cmns-org:Service ],
+        [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-org:Service ;
             owl:onProperty fibo-fnd-pas-pas:provisions ],
-        [ a owl:Restriction ;
-            owl:onProperty cmns-org:provides ;
-            owl:someValuesFrom cmns-org:Service ],
         cmns-pts:AgentRole,
         cmns-rlcmp:FunctionalRole ;
     skos:definition "role of an agent that provides some service, including but not limited to commercial or professional services" ;
@@ -2299,39 +2299,39 @@ fibo-fnd-org-fm:Employee a owl:Class ;
     rdfs:label "employee" ;
     rdfs:seeAlso <https://www.bls.gov/opub/mlr/2002/01/art1full.pdf> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-fnd-org-fm:isEmployeeOf ;
-            owl:someValuesFrom fibo-fnd-org-fm:Employer ],
-        [ a owl:Restriction ;
             owl:onProperty cmns-rlcmp:isPlayedBy ;
             owl:someValuesFrom fibo-fnd-aap-ppl:Person ],
         [ a owl:Restriction ;
             owl:onProperty fibo-fnd-org-fm:isEmployedIn ;
             owl:someValuesFrom fibo-fnd-org-fm:Employment ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-org-fm:isEmployeeOf ;
+            owl:someValuesFrom fibo-fnd-org-fm:Employer ],
         cmns-org:OrganizationMember ;
     skos:definition "person in the service of another under any contract of hire, express or implied, oral or written, where the employer has the right to control and direct that person in the material details of how the work is to be performed" .
 
 fibo-fnd-org-fm:Employer a owl:Class ;
     rdfs:label "employer" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-rlcmp:isPlayedBy ;
+            owl:someValuesFrom cmns-org:LegalPerson ],
+        [ a owl:Restriction ;
             owl:onProperty fibo-fnd-org-fm:hasEmployee ;
             owl:someValuesFrom fibo-fnd-org-fm:Employee ],
         [ a owl:Restriction ;
             owl:onProperty fibo-fnd-org-fm:isEmployingParty ;
             owl:someValuesFrom fibo-fnd-org-fm:Employment ],
-        [ a owl:Restriction ;
-            owl:onProperty cmns-rlcmp:isPlayedBy ;
-            owl:someValuesFrom cmns-org:LegalPerson ],
         cmns-org:MemberBearingOrganization ;
     skos:definition "party that provides compensation, including wages or a salary and potentially other benefits, in exchange for work performed by one or more people, and that has the right to control and direct the employee in the material details of how the work is to be performed" .
 
 fibo-fnd-org-fm:Employment a owl:Class ;
     rdfs:label "employment"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty fibo-fnd-org-fm:hasEmployedParty ;
-            owl:someValuesFrom fibo-fnd-org-fm:Employee ],
-        [ a owl:Restriction ;
             owl:onProperty fibo-fnd-org-fm:hasEmployingParty ;
             owl:someValuesFrom fibo-fnd-org-fm:Employer ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-org-fm:hasEmployedParty ;
+            owl:someValuesFrom fibo-fnd-org-fm:Employee ],
         cmns-org:Membership ;
     skos:definition "situation representing the state of being employed, i.e., the relationship that holds between an employer and employee for some period of time" ;
     skos:scopeNote "This definition does not include workers in contingent arrangements, such as independent contractors, leased employees, temporary employees, on-call workers, and others that do not have a direct contractual relationship with the employer. The distinction is important for legal reasons, particularly for regulatory reporting with respect to responsible parties such as corporate officers, lending officers, others authorized or licensed to perform certain tasks, and traders, for example." ;
@@ -2453,13 +2453,13 @@ cmns-rlcmp:playsRole a owl:ObjectProperty ;
 fibo-be-ge-ge:Government a owl:Class ;
     rdfs:label "government" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-rga:governs ;
+            owl:someValuesFrom cmns-loc:GeopoliticalEntity ],
+        [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass [ a owl:Class ;
                     owl:unionOf ( fibo-be-ge-ge:BranchOfGovernment fibo-be-ge-ge:GovernmentAgency fibo-be-ge-ge:GovernmentDepartment ) ] ;
             owl:onProperty cmns-col:hasMember ],
-        [ a owl:Restriction ;
-            owl:onProperty cmns-rga:governs ;
-            owl:someValuesFrom cmns-loc:GeopoliticalEntity ],
         fibo-be-fct-fct:FunctionalEntity ;
     owl:disjointWith fibo-be-ge-ge:Instrumentality ;
     skos:definition "system by which a state or community is controlled" ;
@@ -2483,12 +2483,12 @@ cmns-id:Identifier a owl:Class ;
 cmns-org:LegalPerson a owl:Class ;
     rdfs:label "legal person"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cmns-rga:isRecognizedIn ;
-            owl:someValuesFrom cmns-rga:Jurisdiction ],
-        [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass fibo-be-le-lei:LegalEntityIdentifier ;
             owl:onProperty cmns-id:isIdentifiedBy ],
+        [ a owl:Restriction ;
+            owl:onProperty cmns-rga:isRecognizedIn ;
+            owl:someValuesFrom cmns-rga:Jurisdiction ],
         cmns-pts:Party ;
     skos:definition "party that is recognized as having rights and obligations under the law, including but not limited to the right to sue and be sued, enter into contracts, own property, and incur financial and other obligations" ;
     cmns-av:explanatoryNote "To have legal personality means to be capable of having legal rights and duties within a certain legal system, such as to enter into contracts, sue, and be sued. Legal personality is a prerequisite to legal capacity, the ability of any legal person to amend (enter into, transfer, etc.) rights and obligations." .
@@ -2502,11 +2502,11 @@ cmns-org:Organization a owl:Class ;
             owl:onClass fibo-fnd-gao-obj:Goal ;
             owl:onProperty fibo-fnd-gao-obj:hasGoal ],
         [ a owl:Restriction ;
-            owl:allValuesFrom cmns-org:Organization ;
-            owl:onProperty cmns-col:hasPart ],
-        [ a owl:Restriction ;
             owl:allValuesFrom cmns-pts:Party ;
             owl:onProperty cmns-col:hasMember ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom cmns-org:Organization ;
+            owl:onProperty cmns-col:hasPart ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-org:OrganizationName ;
@@ -2525,12 +2525,12 @@ cmns-pts:Party a owl:Class ;
 cmns-pts:Situation a owl:Class ;
     rdfs:label "situation" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cmns-pts:hasSubjectRole ;
-            owl:someValuesFrom cmns-rlcmp:Role ],
-        [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-dt:DatePeriod ;
             owl:onProperty cmns-pts:holdsDuring ],
+        [ a owl:Restriction ;
+            owl:onProperty cmns-pts:hasSubjectRole ;
+            owl:someValuesFrom cmns-rlcmp:Role ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-rlcmp:Role ;
@@ -2557,17 +2557,17 @@ cmns-id:identifies a owl:FunctionalProperty,
 cmns-org:LegalEntity a owl:Class ;
     rdfs:label "legal entity" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass fibo-be-le-lei:EntityLegalForm ;
-            owl:onProperty fibo-be-le-lei:hasLegalForm ],
+            owl:onClass cmns-rga:Jurisdiction ;
+            owl:onProperty cmns-rga:isOrganizedIn ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
             owl:onClass fibo-fnd-plc-adr:ConventionalStreetAddress ;
             owl:onProperty fibo-be-le-lei:hasLegalAddress ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
-            owl:onClass cmns-rga:Jurisdiction ;
-            owl:onProperty cmns-rga:isOrganizedIn ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass fibo-be-le-lei:EntityLegalForm ;
+            owl:onProperty fibo-be-le-lei:hasLegalForm ],
         cmns-org:FormalOrganization,
         cmns-org:LegalPerson ;
     skos:definition "legal person that is a partnership, corporation, or other organization having the capacity to negotiate contracts, assume financial obligations, and pay off debts, organized under the laws of some jurisdiction" ;
@@ -2590,8 +2590,20 @@ cmns-org:LegalEntity a owl:Class ;
 fibo-fnd-aap-ppl:Person a owl:Class ;
     rdfs:label "person"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass fibo-fnd-aap-ppl:DateOfBirth ;
+            owl:onProperty fibo-fnd-aap-ppl:hasDateOfBirth ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass fibo-fnd-aap-ppl:PersonName ;
+            owl:onProperty cmns-dsg:hasName ],
+        [ a owl:Restriction ;
             owl:onClass fibo-fnd-aap-ppl:PlaceOfBirth ;
             owl:onProperty fibo-fnd-aap-ppl:hasPlaceOfBirth ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty fibo-fnd-aap-ppl:hasGender ;
             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
@@ -2599,28 +2611,16 @@ fibo-fnd-aap-ppl:Person a owl:Class ;
             owl:onProperty fibo-fnd-aap-ppl:hasResidence ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass fibo-fnd-aap-ppl:PersonName ;
-            owl:onProperty cmns-dsg:hasName ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass fibo-fnd-dt-fd:Age ;
-            owl:onProperty fibo-fnd-dt-fd:hasAge ],
-        [ a owl:Restriction ;
-            owl:onClass fibo-fnd-aap-ppl:DateOfBirth ;
-            owl:onProperty fibo-fnd-aap-ppl:hasDateOfBirth ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass fibo-fnd-aap-ppl:DateOfDeath ;
             owl:onProperty fibo-fnd-aap-ppl:hasDateOfDeath ],
-        [ a owl:Restriction ;
-            owl:onDataRange xsd:string ;
-            owl:onProperty fibo-fnd-aap-ppl:hasGender ;
-            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-loc:Country ;
             owl:onProperty fibo-fnd-aap-ppl:hasCitizenship ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass fibo-fnd-dt-fd:Age ;
+            owl:onProperty fibo-fnd-dt-fd:hasAge ],
         cmns-pts:Party ;
     skos:definition "individual human being, with consciousness of self" ;
     cmns-av:synonym "natural person" .
@@ -2629,12 +2629,12 @@ cmns-pts:PartyRole a owl:Class ;
     rdfs:label "party role" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-            owl:onClass cmns-dt:DatePeriod ;
-            owl:onProperty cmns-cxtdsg:hasApplicablePeriod ],
-        [ a owl:Restriction ;
-            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
             owl:onClass cmns-pts:Party ;
             owl:onProperty cmns-rlcmp:isPlayedBy ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass cmns-dt:DatePeriod ;
+            owl:onProperty cmns-cxtdsg:hasApplicablePeriod ],
         cmns-pts:AgentRole ;
     skos:definition "role played by an organization or individual that may be time bound" ;
     skos:example "Examples include organization member, employee, issuer, owner, partner in a partnership, shareholder, and so forth." ;

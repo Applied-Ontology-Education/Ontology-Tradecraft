@@ -61,10 +61,10 @@ if not ROBOT_JAR.exists(): #check to see if it is installed
     ROBOT_JAR.parent.mkdir(exist_ok=True) #create the tools folder if it does not exist
     urllib.request.urlretrieve(ROBOT_URL, ROBOT_JAR) #download the robot.jar file from the ROBOT_URL and save it to ROBOT_JAR path.
 
-# 5) merge  accepted axioms into the module and reason with ELK
+# 5) merge  accepted axioms into the module and reason with HermiT, saving the augmented module to reports/merged_mapped_reasoned.ttl
 #    --remove-redundant-subclass-axioms false keeps our new axioms in the output,
-#    even when ELK can already infer them through the hierarchy.
-print("\n=== Step 7: ROBOT merge + reason (ELK) -> src/module_augmented.ttl ===", flush=True)
+#   
+print("\n=== Step 7: ROBOT merge + reason (HermiT) -> reports/merged_mapped_reasoned.ttl ===", flush=True)
 robot = subprocess.run([
     "java", "-jar", str(ROBOT_JAR),
     "merge", "--input", str(MODULE), "--input", str(ACCEPTED), #combine the original module and the accepted axioms into one ontology

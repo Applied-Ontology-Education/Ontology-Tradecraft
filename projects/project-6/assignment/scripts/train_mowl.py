@@ -21,6 +21,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+random.seed(42)
+np.random.seed(42)
+torch.manual_seed(42)
 import rdflib
 from rdflib import RDF, RDFS, OWL, URIRef
 
