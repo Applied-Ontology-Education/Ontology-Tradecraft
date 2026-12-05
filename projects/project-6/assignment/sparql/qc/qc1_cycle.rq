@@ -1,0 +1,8 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# QC1: cycles. A is under B, and B is (directly or indirectly) under A.
+# Expected: 0 rows.
+SELECT ?a ?b WHERE {
+  ?a rdfs:subClassOf ?b .
+  ?b rdfs:subClassOf+ ?a .
+  FILTER(?a != ?b)
+}

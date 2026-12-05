@@ -1,0 +1,19 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix map:  <https://example.org/project6/mapping#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# Shape 1: each record is complete and has a subject, object, relation, and rationale
+map:RecordCompleteShape a sh:NodeShape ;
+    sh:targetClass map:MappingRecord ;
+    sh:property [ sh:path map:subject  ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path map:object   ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path map:relation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( rdfs:subClassOf owl:equivalentClass ) ] ;
+    sh:property [ sh:path map:rationale ; sh:minCount 1 ] .
+
+# Shape 2: check that the hybrid score exists and is between 0 and 1
+map:ScoreRangeShape a sh:NodeShape ;
+    sh:targetClass map:MappingRecord ;
+    sh:property [ sh:path map:hybridScore ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:minInclusive 0 ; sh:maxInclusive 1 ] .

@@ -1,0 +1,66 @@
+#bridge.ttl 
+#Create top level bridge file
+#CMNS.Party subClassOf Independent Continuant <<software agent question>>
+# Composition subClassOf Independet Continuant
+    # no sublcasses --> leave out
+#Designation subClassOf GDC
+#Role subClassOf SDC.Realizable Entity
+#Service subClassOf Process
+#Situation subClassOf SDC
+
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix obo:        <http://purl.obolibrary.org/obo/> .
+@prefix cmns-pts:   <https://www.omg.org/spec/Commons/PartiesAndSituations/> .
+@prefix cmns-dsg:   <https://www.omg.org/spec/Commons/Designators/> .
+@prefix cmns-rlcmp: <https://www.omg.org/spec/Commons/RolesAndCompositions/> .
+@prefix cmns-org:   <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix p6:         <https://example.org/project6/> .
+
+p6:bridge a owl:Ontology ;
+    rdfs:label "Project 6 bridge axioms (OMG Commons to BFO)" .
+
+cmns-dsg:Designation a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ; #GDC
+    skos:editorialNote "B1 bridge: Commons designation is a BFO generically dependent continuant." ;
+    rdfs:comment "Commits: names and identifiers (including the LEI) are copyable information. Without it: an LEI could be mapped to a material thing and the reasoner would not object." .
+
+obo:BFO_0000031 a owl:Class .
+
+cmns-pts:Party a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000004 ; #Parties and Situations
+    skos:editorialNote "B2 bridge: Commons Parties and Situations is a BFO Independent continuant." ;
+    rdfs:comment "Commits: every person and organization in Commons and FIBO (including LEI registered entities and business entities) is an independent continuant, a thing that exists on its own. Without it: a party could be mapped to a role or a quality and the reasoner would not object." .
+
+obo:BFO_0000004 a owl:Class .
+
+cmns-org:Service a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000015 ; #Organization
+    skos:editorialNote "B3 bridge: Organizations is a BFO Process." ;
+    rdfs:comment "Commits: a Commons service is something that happens over time, not a thing or a role. Without it: a service could be mapped to the organization that provides it and the reasoner would not object." .
+
+obo:BFO_0000015 a owl:Class .
+
+
+cmns-rlcmp:Role a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000017 ; #Roles is a Realizable Entity
+    skos:editorialNote "B4 bridge: Roles and Composition is a BFO Realizable Entity." ;
+    rdfs:comment "Commits: every Commons role (including employer, employee, service provider) exists only because something bears it, and can be realized in a process. Not BFO role (BFO_0000023), because Commons FunctionalRole is closer to a BFO function. Without it: a role could be mapped to an organization or person and the reasoner would not object." .
+
+obo:BFO_0000017 a owl:Class .
+
+
+cmns-pts:Situation a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000020 ;
+    skos:editorialNote "B5 bridge: Commons situation is a BFO specifically dependent continuant." ;
+    rdfs:comment "Commits: a situation (including membership and employment) exists only while the parties in it exist, and is not itself a process. Without it: employment could be mapped to a process and the reasoner would not object. Limitation: 'setting' in the Commons definition does not fit a dependent continuant well; BFO relational quality (BFO_0000145) would be more specific for membership and employment." .
+
+obo:BFO_0000020 a owl:Class .
+
+cmns-rlcmp:isPlayedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf obo:BFO_0000197 ;  #BFO inheres in
+    skos:editorialNote "B6 bridge: Commons is played by is a sub property of BFO inheres in " ;
+    rdfs:comment "Commits: whenever a commons role is played by something that the role inheres in, the reasoner can link to FIBO roles like employee to the beaer of the role." .
+
+obo:BFO_0000197 a owl:ObjectProperty .
