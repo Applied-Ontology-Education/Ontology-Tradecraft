@@ -1,0 +1,18 @@
+PREFIX dpv-owl: <https://w3id.org/dpv/owl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?root ?class ?label ?definition ?parent
+WHERE {
+  VALUES ?root { dpv-owl:Processing dpv-owl:Data }
+  ?class rdfs:subClassOf* ?root .
+  ?class skos:prefLabel ?label .
+  OPTIONAL { ?class skos:definition ?definition . }
+  OPTIONAL {
+    ?class rdfs:subClassOf ?parent .
+    FILTER(isIRI(?parent))
+  }
+}
+ORDER BY ?label
+
+
