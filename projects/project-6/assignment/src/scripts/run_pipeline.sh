@@ -23,7 +23,7 @@ robot merge \
 echo "== 4b. Reason (ELK); fails if any class is unsatisfiable"
 robot reason --reasoner ELK \
   --input outputs/merged.ttl \
-  --dump-unsatisfiable outputs/unsatisfiable.txt \
+  --dump-unsatisfiable outputs/unsatisfiable.owl \
   --output outputs/reasoned.ttl
 
 echo "== 4c. Leaf comparison and positive test"

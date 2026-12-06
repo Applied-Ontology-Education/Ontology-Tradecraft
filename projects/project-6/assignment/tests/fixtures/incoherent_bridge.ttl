@@ -1,0 +1,19 @@
+# Negative fixture: a bridge with one deliberately wrong mapping.
+# The reasoner MUST find dpv-owl:Collect unsatisfiable:
+#   Collect ⊑ Obtain ⊑ Processing ⊑ process (an occurrent)      [DPV + correct anchor]
+#   Collect ⊑ information content entity (a continuant)          [the planted error]
+#   continuant and occurrent are disjoint in BFO                 [cco-merged.ttl]
+@prefix cco:     <https://www.commoncoreontologies.org/> .
+@prefix dpv-owl: <https://w3id.org/dpv/owl#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/ontology-tradecraft/p6/fixture/incoherent-bridge> a owl:Ontology .
+
+# The two correct anchors
+dpv-owl:Processing rdfs:subClassOf obo:BFO_0000015 .     # process
+dpv-owl:Data       rdfs:subClassOf cco:ont00000958 .     # information content entity
+
+# The planted error
+dpv-owl:Collect    rdfs:subClassOf cco:ont00000958 .     # Collect as information: wrong
