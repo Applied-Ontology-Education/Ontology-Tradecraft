@@ -53,7 +53,7 @@ Left out on purpose: Profiling (a loaded term that would distract from the proje
 Every proposal gets one question: is this placement already entailed by DPV + CCO + the bridge? If yes, the proposal is checked against it (confirmed or conflict). If no, it becomes a new mapping. Where DPV's hierarchy is uniform, only the branch tops are mapped (Processing → process; Data → information content entity) and every class below is confirmed through DPV's own hierarchy. Nothing is chosen in advance.
 
 **Branches that mix kinds are mapped class by class.**
-Some DPV branches mix kinds under one parent (Organisational Measure holds activities such as Audit and documents such as Notice). A proposal can mark such a class "no single placement": it is not mapped itself, and each class below it is mapped on its own.
+Some DPV branches mix kinds under one parent (Organisational Measure holds activities such as Audit and documents such as Notice). A proposal can mark such a class "no single placement": it is not mapped itself, and each class below it is mapped on its own. Tested with real proposals; see the Organisational Measure result under Validation.
 
 **LLM proposes placements without seeing DPV's hierarchy.**
 If the LLM can see DPV's parent classes, it mostly repeats them, and agreement means nothing. Working from definitions only, its proposals are an independent check against where DPV's hierarchy places each class.
@@ -178,6 +178,13 @@ All proposal rounds live in `data/batches/` (batch_01 = the first 16). Demo batc
 - Share as information content entity: conflict (DPV places Share under Processing, so the reasoner says process). CI fails.
 - A test batch with Purpose and Commercial Purpose: Purpose became a new mapping and Commercial Purpose was confirmed beneath it, with no decision made in advance. A proposal with no answer was held and failed the build.
 Note: a failing check is a signal, not a lock; GitHub only blocks the merge if branch protection requires passing checks, which a production setup would turn on.
+
+**Result: a mixed branch, tested with real LLM proposals (Organisational Measure, 12 classes, Sonnet).**
+- Mapping the branch top fails either way: as process, 6 document-like classes conflict; as information content entity, 3 activities conflict. The gate catches the mixed branch on its own.
+- Marked "no single placement," 8 classes are mapped one by one (3 as process; 5 as information entities such as Certificate and Prescriptive ICE), all coherent.
+- The LLM gave no usable answer for exactly the three classes that are hardest to place: Organisational Measure, Assessment ("the document, plan, or process") and Governance Procedures. They are held, and Policy, which sits below Governance Procedures, waits with them.
+- Cost: class-by-class mapping makes every class a new mapping, so a person reviews each one. A uniform branch costs one review; a mixed branch costs one per class.
+Evidence: `data/samples/org_measures_candidates.csv` (kept out of `data/batches/`, so CI is unaffected).
 
 **Limitation: if a batch contains a class but not its unplaced root, the class itself becomes the new mapping.** Finding the true root would need a query over DPV's hierarchy.
 
