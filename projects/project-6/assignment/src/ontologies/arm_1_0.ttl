@@ -1,0 +1,939 @@
+@prefix arm: <https://w3id.org/arm/ontology/1.0/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/arm/core/ontology/> a owl:Ontology ;
+    rdfs:label "Art and Rare Materials Core Ontology"@en ;
+    dcterms:issued "2020-11-11T00:00:00-04:00" ;
+    dcterms:modified "2010-11-11T00:00:00-04:00" ;
+    dcterms:title "Art and Rare Materials Core Ontology"@en ;
+    vann:preferredNamespacePrefix "arm" ;
+    voaf:extends <http://id.loc.gov/ontologies/bibframe/> ;
+    voaf:specializes <http://id.loc.gov/ontologies/bibframe/> ;
+    owl:versionIRI arm: ;
+    owl:versionInfo """Version
+			1.0"""^^xsd:string ;
+    skos:definition """The Art and Rare Materials Core Ontology provides specialized
+			modeling of bibliographic metadata in the art and rare materials domains. It is an
+			extension to the BIBFRAME ontology for general bibliographic
+			description."""@en .
+
+arm:Annotation a owl:Class ;
+    rdfs:label "Annotation"@en ;
+    dcterms:issued "2020-11-14T00:00:00-04:00" ;
+    dcterms:modified "2020-11-14T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """Remarks, notes, highlighting, or symbols that describe,
+			explain, evaluate, or otherwise reflect an agent’s interaction with an object or that
+			document the history or provenance of the object."""@en .
+
+arm:Autograph a owl:Class ;
+    rdfs:label "Autograph"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition "A person's name written on a resource in their own hand."@en ;
+    skos:example "A binder's signature"@en .
+
+arm:AwardCitation a owl:Class ;
+    rdfs:label "Award citation" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition "The specific nature of the award receipt is citation." .
+
+arm:AwardHonoraryMention a owl:Class ;
+    rdfs:label "Award honorary mention" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition """The specific nature of the award receipt is honorary
+			mention.""" .
+
+arm:AwardLonglist a owl:Class ;
+    rdfs:label "Award longlist" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition "The specific nature of the award receipt is longlist." .
+
+arm:AwardNominee a owl:Class ;
+    rdfs:label "Award nominee" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition "The specific nature of the award receipt is nominee." .
+
+arm:AwardShortlist a owl:Class ;
+    rdfs:label "Award shortlist" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition """The specific nature of the award receipt is award
+			shortlist.""" .
+
+arm:AwardWinner a owl:Class ;
+    rdfs:label "Award winner" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:AwardReceipt ;
+    skos:definition "The specific nature of the award receipt is award winner." .
+
+arm:BindersTicket a owl:Class ;
+    rdfs:label "Binder's ticket"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """Small engraved or printed label, usually found on the upper
+			outside corner of one of the front flyleaves, giving the name and usually the address of
+			the bookbinder; common in the 18th and early 19th centuries."""@en .
+
+arm:Binding a owl:Class ;
+    rdfs:label "Binding"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Enclosure ;
+    skos:definition """Covering of a book which holds the sheets together to provide
+			protection, and collectively all the parts of a book applied in the process of attaching
+			the leaves and covering them."""@en .
+
+arm:Bookplate a owl:Class ;
+    rdfs:label "Bookplate"@en ;
+    dcterms:issued "2020-11-14T00:00:00-04:00" ;
+    dcterms:modified "2020-11-14T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """Labels affixed to a book to indicate ownership or used for
+			identification. They may be printed or engraved, frequently with a distinctive design,
+			tipped in or pasted on the inside of the upper or lower cover or
+			flyleaf."""@en .
+
+arm:BoundCollection a owl:Class ;
+    rdfs:label "Bound collection"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf <http://id.loc.gov/ontologies/bibframe/Item> ;
+    skos:definition """An artificial gathering of two or more items physically into
+			or on a single carrier, whether bound, affixed, or otherwise brought together into a
+			single bound unit, and lacking a collective title. Includes only collections gathered
+			subsequent to publication, rather than issued or reissued together by the
+			publisher."""@en .
+
+arm:Citation a owl:Class ;
+    rdfs:label "Citation"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A single citation within a bibliographic
+			source."""@en .
+
+arm:ConditionAssessment a owl:Class ;
+    rdfs:label "Condition assessment"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    skos:definition """Assessment and/or documentation of the physical condition of
+			an item, including damage, material vulnerabilities, special storage requirements, etc.
+			The assessment is generally the output of a condition assessment, and may or
+			may not result in a conservator contribution."""@en .
+
+arm:ConservationHistory a owl:Class ;
+    rdfs:label "Conservation history"@en ;
+    dcterms:issued "2021-03-13T00:00:00-00:00" ;
+    dcterms:modified "2021-03-13T00:00:00-00:00" ;
+    rdfs:subClassOf arm:ItemHistory ;
+    skos:definition "Entity that aggregates all of the conservation events for a resource."@en .
+
+arm:CustodialHistory a owl:Class ;
+    rdfs:label "Custodial history"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2021-03-13T00:00:00-04:00" ;
+    rdfs:subClassOf arm:ItemHistory ;
+    skos:definition "Entity that aggregates all of the custodial events for a resource."@en ;
+    skos:scopeNote "A resource has a single CustodialHistory, which is composed of one or more CustodialEvent resources. The Item is directly linked only to its CustodialHistory." .
+
+arm:Entry a owl:Class ;
+    rdfs:label "Entry"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A specific entry within a bibliographic
+			resource."""@en ;
+    skos:example """An entry locating a citation within a bibliographic
+			source."""@en,
+        """An exhibition catalog entry describing a specific item in the
+			exhibition."""@en ;
+    skos:scopeNote """Used in parsing out hierarchically structured location
+			designators for citations."""@en .
+
+arm:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    dcterms:issued "2020-11-14T00:00:00-04:00" ;
+    dcterms:modified "2020-11-14T00:00:00-04:00" ;
+    skos:definition """Optional mechanism to provide granular documentation of
+			events on resources. May include conservation activities, exhibits, provenance
+			information, or physical condition."""@en .
+
+arm:ExhibitionHistory a owl:Class ;
+    rdfs:label "Exhibition history"@en ;
+    dcterms:issued "2021-03-13T00:00:00-00:00" ;
+    dcterms:modified "2021-03-13T00:00:00-00:00" ;
+    rdfs:subClassOf arm:ItemHistory ;
+    skos:definition "Entity that aggregates all of the exhibition events for a resource."@en .
+
+arm:FontStyle a owl:Class ;
+    rdfs:label "Font style"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition "Style of the font, e.g. bold, italic"@en .
+
+arm:Frame a owl:Class ;
+    rdfs:label "Frame"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Mount ;
+    skos:definition """A supportive structure that surrounds or encloses an
+			item."""@en .
+
+arm:Handwriting a owl:Class ;
+    rdfs:label "Handwriting"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A specific example of a handwriting found in a textual
+			resource. A handwriting can have a particular HandWritingType."""@en .
+
+arm:Inscription a owl:Class ;
+    rdfs:label "Inscription"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """Words, texts, lettering or symbols written or engraved on a
+			resource, often reflecting commemoration or presentation."""@en .
+
+arm:Label a owl:Class ;
+    rdfs:label "Label"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """A piece of paper, leather, fabric, or other material
+			inscribed, printed, or engraved with information and affixed to a resource or part of a
+			resource for identification or description."""@en .
+
+arm:Marginalia a owl:Class ;
+    rdfs:label "Marginalia"@en ;
+    dcterms:issued "2021-10-06T00:00:00-04:00" ;
+    dcterms:modified "2021-10-06T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition "Notes or symbols written or printed in the margins of a page."@en .
+
+arm:Page a owl:Class ;
+    rdfs:label "Page"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment """Used in any page-level description, as well as in parsing out
+			hierarchically structured location designators for citations."""@en ;
+    skos:definition "A single page within a resource."@en .
+
+arm:PaginationFoliation a owl:Class ;
+    rdfs:label "Pagination foliation"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf <http://id.loc.gov/ontologies/bibframe/Extent> ;
+    skos:definition """Sequential numbering of individual leaves, plates, pages
+			(numbering on both sides), or columns (used as a sequence of numbering) of a
+			resource."""@en .
+
+arm:Pedestal a owl:Class ;
+    rdfs:label "Pedestal"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Mount ;
+    skos:definition """A solid, fixed base or support on which an item or part of an
+			item is mounted."""@en .
+
+arm:PhysicalPresentation a owl:Class ;
+    rdfs:label "Physical Presentation"@en ;
+    dcterms:issued "2020-12-16T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    skos:definition "The physical state of the resource (e.g., rolled, folded, unframed) when a measurement is taken."@en .
+
+arm:PreferredCitation a owl:Class ;
+    rdfs:label "Preferred citation"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf <http://id.loc.gov/ontologies/bibframe/Note> ;
+    skos:definition """A note providing a specific citation format for citing the
+			resource."""@en .
+
+arm:Seal a owl:Class ;
+    rdfs:label "Seal"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """An impression that has been made in wax, clay, or another
+			soft material by the impact of a hard engraved surface with monograms, writing, numbers,
+			symbols, or design in intaglio, generally used to authenticate documents or for
+			decoration."""@en .
+
+arm:Stamp a owl:Class ;
+    rdfs:label "Stamp"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """A mark that is impressed, printed, perforated, or embossed,
+			made by a hard object, especially a die, block, or other tool, on a softer material such
+			as paper or wax."""@en .
+
+arm:StylePeriod a owl:Class ;
+    rdfs:label "Style/Period"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A defined style, historical or artistic period, movement,
+			group, or school whose characteristics are represented in a work."""@en .
+
+arm:TextBlock a owl:Class ;
+    rdfs:label "Text block"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:disjointWith arm:Enclosure ;
+    skos:definition """Those parts of a book consisting of the stack of leaves or
+			gatherings to be bound, exclusive of the materials, such as endpapers or boards, that
+			are added in binding."""@en ;
+    skos:scopeNote """The measurements of a book may include the binding or not. A
+			text block resource can be used in the specification of measurements exclusive of the
+			binding."""@en .
+
+arm:Volume a owl:Class ;
+    rdfs:label "Volume"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment """Used in any volume-level description, as well as in parsing out
+			hierarchically structured location designators for citations."""@en ;
+    skos:definition """A single bibliographic or physical volume of a
+			resource."""@en .
+
+arm:Watermark a owl:Class ;
+    rdfs:label "Watermark"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subClassOf arm:Marking ;
+    skos:definition """A faint design or device incorporated into paper as it is
+			made and appearing as translucent or shaded areas visual only through transmitted light.
+			Often used to give the name of the manufacturer and the date of the paper's manufacture;
+			a symbol, seal, or initials are also common. Often used to detect and prevent
+			counterfeiting and forgery."""@en .
+
+arm:endDate a owl:Datatype ;
+    rdfs:label "end date"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2020-11-11T00:00:00-04:00" ;
+    skos:definition """The end date of a resource, such as an
+			event."""@en .
+
+arm:hasHandwritingType a owl:ObjectProperty ;
+    rdfs:label "has handwriting type"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment "Use on a :Handwriting"@en ;
+    rdfs:range arm:HandwritingType ;
+    skos:definition """A relationship between a resource that includes handwriting
+			and the type of writing hand, e.g. Gothic, Secretary, Carolingian minuscule, and
+			Sütterlin."""@en .
+
+arm:hasItemHistory a owl:ObjectProperty ;
+    rdfs:label "has item history"@en ;
+    dcterms:issued "2020-12-16T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    owl:inverseOf arm:isInputTo ;
+    skos:definition "Links an item history from an Item."@en .
+
+arm:hasOrigin a owl:ObjectProperty ;
+    rdfs:label "has origin"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """Specifies the physical location from which this resource
+			(e.g., a title) originates, such as spine, cover, container, etc."""@en ;
+    skos:scopeNote """Distinct from
+			https://w3id.org/arm/ontology/1.0/hasSource, which specifies an external
+			organization or scheme from which the resource was obtained."""@en .
+
+arm:hasPhysicalPresentation a owl:ObjectProperty ;
+    rdfs:label "has physical presentation"@en ;
+    dcterms:issued "2020-12-16T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    skos:definition """Relates an object or collection of objects to information
+			about its organization or how the item is arranged/presented at the time of measuring."""@en ;
+    skos:example """For a scroll, the physical presentation may be rolled or
+			unrolled."""@en .
+
+arm:hasRelatedEvent a owl:ObjectProperty ;
+    rdfs:label "related event"@en ;
+    dcterms:issued "2020-12-16T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    skos:definition """This property allows implementers to link together events
+			with an unspecified relationship."""@en .
+
+arm:hasSignatureStatement a owl:ObjectProperty ;
+    rdfs:label "has signature statement"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:SignatureStatement ;
+    skos:definition """Relationship between a Resource and a signature
+			statement."""@en .
+
+arm:hasStyle a owl:ObjectProperty ;
+    rdfs:label "has style"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment """Style vocabularies will vary depending on the type of resource.
+			For example, in the context of Fonts, styles include bold, italic, etc. A resource may
+			have more than one style; e.g., a font may be both bold and italic, with two separate
+			hasStyle assertions."""@en ;
+    skos:definition """A relationship between a resource and a
+			style."""@en .
+
+arm:hasType a owl:ObjectProperty ;
+    rdfs:label "type"@en ;
+    dcterms:issued "2020-12-16T00:00:00-04:00" ;
+    dcterms:modified "2021-03-13T00:00:00-00:00" ;
+    skos:definition """This property allows implementers to choose an appropriate
+			vocabulary to type a resource"""@en ;
+    skos:scopeNote "Can be used on any resource (e.g.: arm:Typeface--arm:hasType--gothic-antique OR arm:Event--arm:hasType--Exhibition)"@en .
+
+arm:hasTypeface a owl:ObjectProperty ;
+    rdfs:label "has typeface"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Font ;
+    rdfs:range arm:Typeface ;
+    skos:definition """A relationship between a Font and its design or “font
+			family”"""@en .
+
+arm:isAppliedMaterialOf a owl:ObjectProperty ;
+    rdfs:label "is applied material of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2021-06-23T00:00:00-04:00" ;
+    owl:inverseOf <http://rdaregistry.info/Elements/u/P60159> ;
+    skos:definition "Relates a material to the resource it was applied to."@en .
+
+arm:isBaseMaterialOf a owl:ObjectProperty ;
+    rdfs:label "is base material of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2021-06-23T00:00:00-04:00" ;
+    owl:inverseOf <http://rdaregistry.info/Elements/u/P60596> ;
+    skos:definition "Relates a material to the resource it is the base of."@en .
+
+arm:isColorContentOf a owl:ObjectProperty ;
+    rdfs:label "is color content of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf <http://rdaregistry.info/Elements/u/P60596> ;
+    skos:definition "Relates a color content to a resource."@en-us .
+
+arm:markedBy a owl:ObjectProperty ;
+    rdfs:label "marked by"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Marking ;
+    skos:definition """A resource’s relationship to a Marking it
+			bears."""@en .
+
+arm:marks a owl:ObjectProperty ;
+    rdfs:label "marks"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Marking ;
+    skos:definition """A Marking’s relationship to the resource it is on or
+			in."""@en .
+
+arm:notates a owl:ObjectProperty ;
+    rdfs:label "notates"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain <http://id.loc.gov/ontologies/bibframe/Note> ;
+    owl:inverseOf <http://id.loc.gov/ontologies/bibframe/note> ;
+    skos:definition """A Note's relationship to the resource it
+			notates."""@en .
+
+arm:startDate a owl:Datatype ;
+    rdfs:label "start date"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """The start date of a resource, such as an
+			event."""@en .
+
+arm:subjectOf a owl:ObjectProperty ;
+    rdfs:label "subject of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """The relationship between a resource and another resource of
+			which it is the subject."""@en .
+
+arm:writtenIn a owl:ObjectProperty ;
+    rdfs:label "written in"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment "Use with BF Instance or Item"@en ;
+    skos:definition """The relationship between a resource containing text and the
+			Font or HandWriting the textual information is displayed in."""@en .
+
+arm:Font a owl:Class ;
+    rdfs:label "Font"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A font is the digital representation of a typeface. It is a
+			collection of all the characters of a typeface in one size (12pt/1in) and one style
+			(bold/italic). For example, Arial in 12pt size is a font, Arial in 18pt size is a font,
+			and Arial bold in 24pt is also a font."""@en .
+
+arm:HandwritingType a owl:Class ;
+    rdfs:label "Handwriting type"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A type of writing hand; not the same as a writing system or a
+			handwriting style (such as cursive or block letters). Examples include Gothic,
+			Secretary, Carolingian minuscule, and Sütterlin."""@en .
+
+arm:SignatureStatement a owl:Class ;
+    rdfs:label "Signature statement"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A formulaic statement describing the pattern followed in
+			assembling the sheets of the book, as expressed in its signatures. Signatures are
+			letters, numerals, symbols, or a group of such characters printed at the foot of the
+			rectos of the first few leaves of each gathering (quire) to aid the binder in correctly
+			assembling the sections."""@en .
+
+arm:Typeface a owl:Class ;
+    rdfs:label "Typeface"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:comment """BIBFRAME uses bf:Script to refer to writing
+			systems"""@en ;
+    skos:definition """A design or “font family” created by a typographer or type
+			designer. It defines specific stylistic features to determine the type display of a
+			writing system."""@en .
+
+arm:atLocation a owl:ObjectProperty ;
+    rdfs:label "at location"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isLocationOf ;
+    skos:definition """The resource being described is at the specified
+			location."""@en .
+
+arm:carries a owl:ObjectProperty ;
+    rdfs:label "carries"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isOnCarrier ;
+    skos:definition """A particular physical form, such as a volume, a sheet of
+			paper, or a computer disk, contains or has on it the resource being
+			described."""@en .
+
+arm:citedBy a owl:ObjectProperty ;
+    rdfs:label "cited by"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subPropertyOf <http://id.loc.gov/ontologies/bibframe/relatedTo> ;
+    owl:inverseOf arm:cites ;
+    skos:definition """Visual citation is an artistic process/practice in which a
+			creator reproduces the totality or a section of a (well-known) work of art (here, the
+			subject) to incorporate it into a new visual creation (here, the
+			object)."""@en .
+
+arm:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:subPropertyOf <http://id.loc.gov/ontologies/bibframe/relatedTo> ;
+    owl:inverseOf arm:citedBy ;
+    skos:definition """Visual citation is an artistic process/practice in which a
+			creator reproduces the totality or a section of a (well-known) work of art (here, the
+			object) to incorporate it a new visual creation (here, the subject)."""@en .
+
+arm:coveredIn a owl:ObjectProperty ;
+    rdfs:label "covered in"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:covers ;
+    skos:definition """Specifies a resource whose content covers this time period or
+			location."""@en .
+
+arm:covers a owl:ObjectProperty ;
+    rdfs:label "covers"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:coveredIn ;
+    skos:definition """Specifies a time period or location covered in the content of
+			this resource."""@en .
+
+arm:describedBy a owl:ObjectProperty ;
+    rdfs:label "described by"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:describes ;
+    skos:definition """This resource is described by another, for example a
+			PhysicalCondition is described by a ConditionAssessment"""@en .
+
+arm:describes a owl:ObjectProperty ;
+    rdfs:label "describes"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:describedBy ;
+    skos:definition """This resource provides a description of another, for example
+			a ConditionAssessment describes a PhysicalCondition."""@en .
+
+arm:hasAward a owl:ObjectProperty ;
+    rdfs:label "has award" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:AwardReceipt ;
+    rdfs:range <http://vivoweb.org/ontology/core#Award> ;
+    owl:inverseOf arm:isAwardOf ;
+    skos:definition """This resource is a receipt of the specified award or
+			honor.""" .
+
+arm:hasCitation a owl:ObjectProperty ;
+    rdfs:label "has citation"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isCitationOf ;
+    skos:definition """The resource that is the focus of description (e.g., a
+			bf:Item or bf:Instance) has a citation located in a standard reference
+			source."""@en .
+
+arm:hasExhibition a owl:ObjectProperty ;
+    rdfs:label "has exhibition"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:Exhibition ;
+    owl:inverseOf arm:isExhibitionOf ;
+    skos:definition """Relates an item to the Exhibition resource representing the
+			relationship between the item and an ExhibitionEvent."""@en .
+
+arm:hasInput a owl:ObjectProperty ;
+    rdfs:label "has input"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    owl:inverseOf arm:isInputTo ;
+    skos:definition """One resource has another resource as input, for example when
+			one resource is informed or acted on by another. A Contribution with type of Conservator has input from a
+			ConditionAssessment."""@en .
+
+arm:hasMeasurement a owl:ObjectProperty ;
+    rdfs:label "has measurement"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:Measurement ;
+    owl:inverseOf arm:isMeasurementOf ;
+    skos:definition """The relationship of a reasourse to a
+			measurement."""@en .
+
+arm:hasMeasurementGroup a owl:ObjectProperty ;
+    rdfs:label "has measurement group"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:MeasurementGroup ;
+    owl:inverseOf arm:isMeasurementGroupOf ;
+    skos:definition """The relationship of a resource to a measurement group,
+			indicating that the measurement group applies to the resource."""@en .
+
+arm:hasPhysicalCondition a owl:ObjectProperty ;
+    rdfs:label "has physical condition"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:PhysicalCondition ;
+    owl:inverseOf arm:isPhysicalConditionOf ;
+    skos:definition """Relates an object or part of an object to a specific aspect
+			of its physical condition."""@en .
+
+arm:hasPreferredTitle a owl:ObjectProperty ;
+    rdfs:label "has preferred title"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range <http://id.loc.gov/ontologies/bibframe/Title> ;
+    rdfs:subPropertyOf <http://id.loc.gov/ontologies/bibframe/title> ;
+    owl:inverseOf arm:isPreferredTitleOf ;
+    skos:definition """Specifies the preferred title of this
+			resource."""@en ;
+    skos:scopeNote """A resource may have multiple directly linked titles, among
+			which this is the preferred title."""@en .
+
+arm:hasSource a owl:ObjectProperty ;
+    rdfs:label "has source"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isSourceOf ;
+    skos:definition """Relates this resource to the source from which it was
+			derived."""@en ;
+    skos:scopeNote """Has general applicability to many types of sources and
+			resources."""@en .
+
+arm:hasStylePeriod a owl:ObjectProperty ;
+    rdfs:label "has style/period"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isStylePeriodOf ;
+    skos:definition """A resource’s relationship to a style/period it
+			represents."""@en ;
+    skos:editorialNote """Range is unspecified to allow values from controlled
+			vocabularies not typed as arm:StylePeriod without unwanted
+			entailments."""@en .
+
+arm:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has unit"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:isUnitOf ;
+    skos:definition """Relationship between the measurement and the unit used to
+			express the measurement."""@en .
+
+arm:isAwardOf a owl:ObjectProperty ;
+    rdfs:label "is award of" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain <http://vivoweb.org/ontology/core#Award> ;
+    rdfs:range arm:AwardReceipt ;
+    owl:inverseOf arm:hasAward ;
+    skos:definition "Links a specified award or honor to its receipt." .
+
+arm:isCitationOf a owl:ObjectProperty ;
+    rdfs:label "is citation of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    owl:inverseOf arm:hasCitation ;
+    skos:definition "Links a citation to the Item being cited."@en .
+
+arm:isExhibitionOf a owl:ObjectProperty ;
+    rdfs:label "is exhibition of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Exhibition ;
+    owl:inverseOf arm:hasExhibition ;
+    skos:definition """Relates an Exhibition resource representing the relationship
+			between an item and an ExhibitionEvent to the item."""@en .
+
+arm:isLocationOf a owl:ObjectProperty ;
+    rdfs:label "is location of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:atLocation ;
+    skos:definition """The specified resource is at the location being
+			described."""@en .
+
+arm:isMeasurementGroupOf a owl:ObjectProperty ;
+    rdfs:label "is measurement group of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:MeasurementGroup ;
+    owl:inverseOf arm:hasMeasurementGroup ;
+    skos:definition """The relationship of a measurement group to a resource,
+			indicating that the measurement group applies to the resource."""@en .
+
+arm:isMeasurementOf a owl:ObjectProperty ;
+    rdfs:label "is measurement of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Measurement ;
+    owl:inverseOf arm:hasMeasurement ;
+    skos:definition """The relationship of a measurement to a
+			resource."""@en .
+
+arm:isOnCarrier a owl:ObjectProperty ;
+    rdfs:label "is on carrier"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:carries ;
+    skos:definition """The resource being described is on or contained in a
+			particular physical form, such as a volume, a sheet of paper, or a computer
+			disk."""@en .
+
+arm:isPhysicalConditionOf a owl:ObjectProperty ;
+    rdfs:label "is physical condition of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:PhysicalCondition ;
+    owl:inverseOf arm:hasPhysicalCondition ;
+    skos:definition """Relates a specific physical condition to an object or part of
+			an object."""@en .
+
+arm:isPreferredTitleOf a owl:ObjectProperty ;
+    rdfs:label "is preferred title of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain <http://id.loc.gov/ontologies/bibframe/Title> ;
+    rdfs:subPropertyOf arm:titleOf ;
+    owl:inverseOf arm:hasPreferredTitle ;
+    skos:definition """Specifies the resource for which this is the preferred
+			title."""@en ;
+    skos:scopeNote """A resource may have multiple directly linked titles, among
+			which this is the preferred title."""@en .
+
+arm:isSourceOf a owl:ObjectProperty ;
+    rdfs:label "is source of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:hasSource ;
+    skos:definition """Relates this resource to a resource of which it is the
+			source."""@en ;
+    skos:scopeNote """Has general applicability to many types of sources and
+			resources."""@en .
+
+arm:isStylePeriodOf a owl:ObjectProperty ;
+    rdfs:label "is style/period of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:hasStylePeriod ;
+    skos:definition """A resource’s relationship to a style/period representing
+			it."""@en ;
+    skos:editorialNote """Domain is unspecified to allow subjects from controlled
+			vocabularies not typed as arm:StylePeriod without unwanted
+			entailments."""@en .
+
+arm:isUnitOf a owl:ObjectProperty ;
+    rdfs:label "is unit of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    owl:inverseOf arm:hasUnit ;
+    skos:definition """Relationship between the unit and the measurement used to
+			express the measurement."""@en .
+
+arm:measuredBy a owl:ObjectProperty ;
+    rdfs:label "measured by"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:Measurement ;
+    owl:inverseOf arm:measures ;
+    skos:definition """The relationship between a dimension or other aspect of a
+			resource and the Measurement that measures it. For example, the length, height, weight,
+			file size, etc. of a resource may be the aspect that is measured by a particular
+			Measurement."""@en .
+
+arm:measures a owl:ObjectProperty ;
+    rdfs:label "measures"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:Measurement ;
+    owl:inverseOf arm:measuredBy ;
+    skos:definition """The relationship between a Measurement and the dimension or
+			other aspect of a resource that is measured by this Measurement. For example, a
+			Measurement may specify the length, height, weight, file size, etc. of a
+			resource."""@en .
+
+arm:receivedBy a owl:ObjectProperty ;
+    rdfs:label "received by" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain arm:AwardReceipt ;
+    owl:inverseOf arm:receives ;
+    skos:definition """This AwardReceipt was received by the specified award recipient (such as an
+			Agent or Work).""" .
+
+arm:receives a owl:ObjectProperty ;
+    rdfs:label "receives" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:range arm:AwardReceipt ;
+    owl:inverseOf arm:receivedBy ;
+    skos:definition """This resource, such as an Agent or Work, is the recipient of the specified
+			AwardReceipt.""" .
+
+arm:titleOf a owl:ObjectProperty ;
+    rdfs:label "title of"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    rdfs:domain <http://id.loc.gov/ontologies/bibframe/Title> ;
+    owl:inverseOf <http://id.loc.gov/ontologies/bibframe/title> ;
+    skos:definition "Resource that this title belongs to."@en .
+
+arm:Enclosure a owl:Class ;
+    rdfs:label "Enclosure"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition "Covering or container to provide protection, identification, and/or keep constitutent parts together."@en ;
+    skos:scopeNote """This class includes containers, such as a box containing a
+			paper doll set."""@en .
+
+arm:Exhibition a owl:Class ;
+    rdfs:label "Exhibition"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """The relationship between an ExhibitionEvent and an Item in
+			that event."""@en ;
+    skos:scopeNote """Used to attach information to this relationship, such as
+			title, dates, activities such as curatorship, exhibit number, physical arrangement, etc.
+			which does not properly attach to the Item in and of itself."""@en .
+
+arm:MeasurementGroup a owl:Class ;
+    rdfs:label "Measurement Group" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A set of measurements pertaining to a specific resource,
+			part of a resource, or resource in a particular physical presentation. For example, a book may
+			have a specified height, width, length, and/or weight, which are all attached to a
+			MeasurementGroup; the binding may have measurements specified independently, which would
+			constitute another MeasurementGroup. A MeasurementGroup has one or more specific
+			Measurements attached to it."""@en-us .
+
+arm:Mount a owl:Class ;
+    rdfs:label "Mount"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """An item placed on a pedestal or a case, or otherwise attached
+			to a print, photographic image, or document protected by framing, usually against a
+			backing material."""@en .
+
+arm:PhysicalCondition a owl:Class ;
+    rdfs:label "Physical Condition"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """One specific aspect of the condition of an object or part of
+			an object, including perceptible or measurable characteristics such as physical
+			appearance, level of damage, quality, or completeness."""@en .
+
+arm:isInputTo a owl:ObjectProperty ;
+    rdfs:label "is input to"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2020-12-16T00:00:00-04:00" ;
+    owl:inverseOf arm:hasInput ;
+    skos:definition """One resource provides input to another. For example, a
+			ConditionAssessment provides input to a Contribution with a type of Conservator."""@en .
+
+arm:ItemHistory a owl:Class ;
+    rdfs:label "Item History"@en ;
+    dcterms:issued "2020-11-14T00:00:00-04:00" ;
+    dcterms:modified "2020-11-14T00:00:00-04:00" ;
+    skos:definition """Optional superclass to gather all events for a resource
+			together as needed."""@en .
+
+arm:Measurement a owl:Class ;
+    rdfs:label "Measurement" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """The measurement of a single aspect of a resource,
+			including value, units, and the dimension measured. For example, a book may have a
+			height (aspect) of 10 (value) centimeters (units). Each such measurement is attached to
+			a MeasurementGroup."""@en-us .
+
+arm:AwardReceipt a owl:Class ;
+    rdfs:label "Award receipt" ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """The bestowal of an award, honor, or distinction to an Agent or Work. The
+			award bestowed should be represented with the Award class. The AwardReceipt is a context
+			node between the award and the recipient which may contain further information, such as
+			date.""" .
+
+arm:Marking a owl:Class ;
+    rdfs:label "Marking"@en ;
+    dcterms:issued "2018-04-27T00:00:00-04:00" ;
+    dcterms:modified "2018-04-27T00:00:00-04:00" ;
+    skos:definition """A symbol, notation, or other mark present in or applied to an
+			object during or after creation."""@en ;
+    skos:editorialNote """As currently defined, contrasts with marginialia and other
+			unofficial markings applied by individual users outside the creation or production
+			process or custodial history of an object. This distinction may at times be subtle, and
+			is subject to future review."""@en .
+

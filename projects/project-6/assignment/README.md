@@ -81,7 +81,7 @@ ARM Technical Subteam. (2026). *ARM as a BIBFRAME extension: Position paper for 
 
 Basic Formal Ontology. (2020). *BFO 2020* [Ontology]. http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
 
-Common Core Ontologies. (2024). *Common Core Ontologies merged* (Version 2.0) [Ontology]. https://github.com/CommonCoreOntology/CommonCoreOntologies
+Common Core Ontologies. (2026). *Common Core Ontologies merged* (Version 2.2) [Ontology]. https://github.com/CommonCoreOntology/CommonCoreOntologies
 
 Dobbs, Z. (2026, September 10). *Thoughts and questions on the "ARM as a BIBFRAME extension" position paper* [Unpublished manuscript].
 
