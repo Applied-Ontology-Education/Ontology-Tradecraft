@@ -8,10 +8,10 @@ status=0
 echo "== Fixture 1: malformed record must be rejected by the SHACL intake check"
 out=$(python src/scripts/validate_mappings.py tests/fixtures/malformed_record.ttl)
 code=$?
-if [ $code -ne 0 ] && echo "$out" | grep -q "Rule 2:"; then
-  echo "   PASS: intake check rejected it (exit $code), including the invalid status"
+if [ $code -ne 0 ] && echo "$out" | grep -q "Rule 3:"; then
+  echo "   PASS: intake check rejected it (exit $code), including the target that is not on the closed list"
 else
-  echo "   FAIL: expected a SHACL failure that reports the invalid status (exit was $code)"
+  echo "   FAIL: expected a SHACL failure that reports the off-list target (exit was $code)"
   status=1
 fi
 

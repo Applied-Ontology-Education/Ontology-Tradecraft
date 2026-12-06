@@ -46,7 +46,7 @@ The sample is a test set, not a representative slice of DPV. Classes not in the 
 
 | Chunk | Classes | What it tests |
 |---|---|---|
-| Anchors | Processing, Data | The two commitments everything else inherits |
+| Branch tops | Processing, Data | The two mappings everything else inherits |
 | Process/product pairs | Collect / Collected Data, Derive / Derived Data, Infer / Inferred Data, Observe / Observed Data | Whether act and result are separated even when the words are nearly the same (tests whether the LLM reads definitions or matches words) |
 | Inheritance depth | Obtain | Placement carrying through an intermediate level (Collect → Obtain → Processing) |
 | Overlays | Personal Data, Sensitive Data, Confidential Data | Overlays keep the right genus. Personal: definable from facts (data about a person). Sensitive: conferred by external authority (law). Confidential: conferred by internal authority (organizational standards) |
@@ -55,8 +55,8 @@ The sample is a test set, not a representative slice of DPV. Classes not in the 
 
 Left out on purpose: Profiling (a loaded term that would distract from the project's focus).
 
-**Anchor high, test low.**
-We map only the top of each branch (Processing → BFO process; Data → CCO information content entity). DPV's own hierarchy then carries every subclass down automatically. The lower classes become the tests.
+**Map only what the reasoner cannot already place.**
+Every proposal gets one question: is this placement already entailed by DPV + CCO + the bridge? If yes, the proposal is checked against it (confirmed or conflict). If no, it becomes a new mapping. Where DPV's hierarchy is strong, this means only the branch tops are mapped (Processing → process; Data → information content entity), and every class below is confirmed through DPV's own hierarchy. Where a source's hierarchy is weak or missing, more classes become new mappings. Nothing has to be chosen in advance.
 
 **LLM proposes placements without seeing DPV's hierarchy.**
 If the LLM can see DPV's parent classes, it mostly repeats them, and agreement means nothing. Working from definitions only, its proposals are an independent check against where DPV's hierarchy places each class.
@@ -108,13 +108,15 @@ Both mapped all 16 classes using the same 2a rewrites, so the model is the only 
 - **Sonnet** placed every Data class under information content entity (0.7–0.8) and every Processing class under process (0.8–0.85), consistently.
 - Caveat: higher confidence is not better evidence. Haiku gave Processing 0.5 because its definition is circular; Sonnet gave it 0.85 without noting the circularity. The stronger model gave steadier answers, not better-grounded ones.
 
-**Anchors are accepted.**
+**The bridge holds two mappings.**
 - `dpv:Processing rdfs:subClassOf bfo:process` (BFO_0000015)
 - `dpv:Data rdfs:subClassOf cco:InformationContentEntity` (ont00000958)
-Both models proposed these as first choices. The decision rests on the reviewer's judgment, since both anchor definitions are thin (Processing's is circular; Data's genus is "broad concept"). The reviewer's decisions and reasons are recorded in `data/review_decisions.csv`.
+Both models proposed these as first choices, and they are the only proposals the reasoner could not already place. Both definitions are thin (Processing's is circular; Data's genus is "broad concept"), so they were reviewed directly:
+- Data: ICE, because the unit of regulation is information about something that persists across copies; aboutness distinguishes it from GDC, and generic dependence matches how obligations follow data across bearers.
+- Processing: process, because the intent is to represent an act of data processing, an occurrent that has temporal parts and participants. A narrower mapping to CCO's planned act is a future improvement (see below).
 
 **Limitation: Processing is more specifically an intentional or planned act, but the target list could not say so.**
-Processing in the regulatory sense is an act of data processing: it has a beginning and an end, temporal parts and participants (so it is a BFO process), and it is done intentionally, for a purpose. CCO models this with its act classes (intentional / planned act), but those live in CCO's Event module, not the Information Entity module, so the closed target list offered only BFO's `process` on the Processing side. The target list was scoped for the Data side's needs. Noted, not fixed: adding CCO's act classes would let the reviewer anchor Processing at planned act (the review file already supports a target override), and the processing leaves would then compare as "more general" rather than "exact."
+Processing in the regulatory sense is an act of data processing: it has a beginning and an end, temporal parts and participants (so it is a BFO process), and it is done intentionally, for a purpose. CCO models this with its act classes (intentional / planned act), but those live in CCO's Event module, not the Information Entity module, so the closed target list offered only BFO's `process` on the Processing side. The target list was scoped for the Data side's needs. Noted, not fixed: adding CCO's act classes to the target list would let Processing be mapped to planned act (by changing its row in the batch), and the processing leaves would then compare as "more general" rather than "exact."
 
 **Note on Data → information content entity.** In the privacy context data is the unit of regulation: information about something (aboutness, which separates ICE from the broader generically dependent continuant) that persists across copies (generic dependence matches how obligations follow data across bearers). The regulatory categories (personal, sensitive, special category) sit on top of that unit as overlays.
 
@@ -128,18 +130,19 @@ Nearly every class landed on process or information content entity. In this slic
 With 16 classes, every definition can be read directly. At scale this would become a deterministic profiling step (Project 4's QC queries). One query is kept as evidence: `no_self-referential_def.rq` flags up to ~160 of DPV's definitions as containing their own label. It is unclear how much this would actually improve definitions, since a substring check also matches short labels inside other words, and it misses variants (derive / derivative).
 
 **Every proposal is stored as a mapping record.**
-A record holds the subject, object, relation, confidence, justification, and status. The records are the decision log; the bridge is the short list of decisions.
+A record holds the subject, object, relation, confidence, justification and the batch it came from. Records describe proposals; they are not axioms.
 
-**Record status values.**
-- `accepted` – an anchor the reviewer approved. Only these go into the bridge.
-- `test` – a proposal for a class under an existing anchor. Not added to the bridge; compared with the placement the reasoner infers.
-- `held` – needs review (conflict, "none fits", invalid target, or a failed LLM call).
-- `rejected` – reviewed and turned down.
+**Outcomes.** Each proposal ends up as one of:
+- `confirmed` – the reasoner already places the class, and the proposal agrees (exact, more general or more specific).
+- `new` – the reasoner cannot place the class yet; the proposal becomes a bridge axiom. If a class and its ancestor are both unplaced, only the topmost is added; the class below is then checked on the next pass.
+- `conflict` – the reasoner places the class elsewhere, or the bridge makes a class unsatisfiable. The build fails.
+- `held` – the LLM gave no usable answer, or the class sits under one that did not. The build fails; a person decides.
 
-New classes under an existing anchor never change the bridge; they become tests. The bridge grows only when a new root (e.g., Purpose) is reviewed and accepted as a new anchor.
+**New mappings become axioms in a separate bridge file (`bridge.ttl`). DPV, BFO and CCO files are never edited.**
+The bridge is generated from the batches on every run and committed. CI checks that the committed bridge matches what the batches produce, so it cannot be edited by hand.
 
-**Accepted mappings become axioms in a separate bridge file (`bridge.ttl`). DPV, BFO and CCO files are never edited.**
-The bridge holds only our own commitments, in one place. The source ontologies can be updated without touching our work.
+**Review happens in the pull request.**
+A batch arrives as a pull request. If it adds new mappings, the bridge diff shows exactly which axioms. Merging accepts them; not merging rejects them. To change a target, edit that row in the batch file; git keeps the history.
 
 **No enrichment axioms in the bridge.**
 An earlier version hand-wrote one (`Collected Data ⊑ is output of some Collect`). Removed: it skipped the records, intake and review that every other bridge axiom goes through, and the positive test passes without it. Future work: generate these axioms systematically with the Project 5 step and review them like the anchors.
@@ -153,34 +156,37 @@ So a reasoner would accept "Collected Data is the output of some Collect," while
 
 ## Validation
 
-**Decided: the pipeline order is records → SHACL intake check → bridge → reason → compare.**
-The intake check runs on every proposal before anything is built from it, and before anchors are chosen. It checks form, not correctness. Four rules, all violations (the pipeline stops):
+**Pipeline order: records → SHACL intake check → classify (reason, sort the outcomes, build the bridge).**
+The intake check runs on every proposal before anything is built from it. It checks form, not correctness. Four rules, all violations (the pipeline stops):
 1. Each record names exactly one DPV class.
-2. Each record has exactly one status from a set list with a set spelling: accepted, test, held, rejected. (A typo such as "acceptd" would otherwise silently drop an anchor from the bridge.)
-3. A proposed target must be on the closed target list; accepted and test records need a target, a confidence between 0 and 1, and a rationale.
-4. The relation is rdfs:subClassOf.
+2. The relation is rdfs:subClassOf.
+3. A proposed target must be on the closed target list.
+4. An answered proposal has a target, a confidence between 0 and 1, and a rationale.
 A low-confidence warning was considered and dropped: confidence is already in the records, and with 16 proposals every one is read directly. At scale it would be worth adding.
 
 **Decided: two layers of checks.**
-SHACL checks that each mapping record is well formed (the input format). The reasoner checks that the accepted axioms do not contradict BFO, CCO or DPV.
+SHACL checks that each mapping record is well formed (the input format). The reasoner places each class and checks that the bridge does not contradict BFO, CCO or DPV.
 
-**Result: green.** On the real data the intake check conforms, ELK finds no unsatisfiable classes, all 14 test proposals are entailed by the two anchors (exact match), and the positive test passes (Collected Data is inferred under information content entity without being asserted). Run against the Haiku proposals, the same comparison reports 8 exact, 5 more general and 1 more specific, which shows the comparison can tell the cases apart.
+**Result: green.** On the real data the intake check conforms, ELK finds no unsatisfiable classes, 2 proposals become new mappings (Processing, Data) and the other 14 are confirmed, all exact. Run against the Haiku proposals, the same 2 mappings result, and the confirmed proposals split 8 exact, 5 more general and 1 more specific, which shows the comparison can tell the cases apart.
 
 **Result: both negative fixtures are caught for the right reason.**
-- `tests/fixtures/malformed_record.ttl` is rejected by the intake check, including the invalid status.
+- `tests/fixtures/malformed_record.ttl` is rejected by the intake check, including the target that is not on the closed list.
 - `tests/fixtures/incoherent_bridge.ttl` (Collect ⊑ information content entity) makes ELK fail, and Collect appears in the unsatisfiable-class dump.
 `src/scripts/check_negative_fixtures.sh` passes only if both are caught for those reasons.
 
-**Result: the pipeline catches a bad new batch, end to end, in CI.**
-All proposal rounds live in `data/batches/` (batch_01 = the first 16). A demo batch, `batch_02.csv`, proposed a new class, Share, as an information content entity. On a throwaway branch with a pull request inside the fork: intake passed it (well formed), the bridge was unchanged (it is a test, not accepted), reasoning passed, and the comparison reported Share as a **conflict** (proposed information content entity; inferred process), so CI failed (exact 14, conflict 1). The PR was closed without merging, so `project-6` never received the bad batch. Note: a failing check is a signal, not a lock; GitHub only blocks the merge if branch protection requires passing checks, which a production setup would turn on.
+**Result: new batches behave as expected.**
+All proposal rounds live in `data/batches/` (batch_01 = the first 16). Demo batches, hand-written and labeled as such:
+- Store as process: confirmed (DPV places Store under Processing). The bridge is unchanged; CI stays green.
+- Share as information content entity: conflict (DPV places Share under Processing, so the reasoner says process). CI fails.
+- A test batch with Purpose and Commercial Purpose: Purpose became a new mapping and Commercial Purpose was confirmed beneath it, with no decision made in advance. A proposal with no answer was held and failed the build.
+Note: a failing check is a signal, not a lock; GitHub only blocks the merge if branch protection requires passing checks, which a production setup would turn on.
 
-**Decided: reviewer decisions live in `data/review_decisions.csv`.**
-One row per decided class (accept / hold / reject, optional target override, note). Classes not listed become tests automatically, so routine new batches need no review entry; only anchor decisions (e.g., a new root) do.
+**Limitation: if a batch contains a class but not its unplaced root, the class itself becomes the new mapping.** Finding the true root would need a query over DPV's hierarchy.
 
 **Result: CI is green.** `.github/workflows/project6-tests.yml` runs the pipeline and the negative-fixture check on every push touching Project 6 (first run: 48 seconds). No API key is used.
 
 **Decided: the reasoner shows coherence, not correctness.**
-A wrong mapping that contradicts nothing will pass. The blind comparison and human review exist to catch those.
+A wrong mapping that contradicts nothing will pass. The blind comparison and the pull-request review exist to catch those.
 
 **Decided: permanent test fixtures, including ones that are supposed to fail.**
 A known-good set (should pass), a malformed record (SHACL should reject it), and a well-formed but contradictory mapping, Collect as an information entity (the reasoner should flag Collect as unsatisfiable). The failing tests prove the checks still work.
@@ -196,7 +202,7 @@ ELK is fast but skips axioms outside OWL 2 EL, including one BFO axiom on contin
 Its outputs are committed, so every build gives the same result and needs no API key.
 
 **Decided: CI runs every step except the LLM, following the Project 4 pattern.**
-In Project 4, adding a new data file triggered the whole pipeline (ETL, RDF build, SPARQL QC, SHACL). Here, adding a new batch of LLM proposals to `data/batches/` triggers the deterministic steps (batches + review decisions → mapping records → SHACL intake → bridge) and then the checks (reasoner, comparison). Only the LLM call itself stays outside CI.
+In Project 4, adding a new data file triggered the whole pipeline (ETL, RDF build, SPARQL QC, SHACL). Here, adding a new batch of LLM proposals to `data/batches/` triggers the deterministic steps (batches → mapping records → SHACL intake → classify and build the bridge). Only the LLM call itself stays outside CI.
 
 **Decided: follow the Project 4 conventions for checks.**
 - Each SPARQL QC query is its own `.rq` file that **returns the offending items**; an empty result means the check passes.

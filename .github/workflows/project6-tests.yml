@@ -50,8 +50,11 @@ jobs:
           chmod +x "$HOME/bin/robot"
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
-      - name: Run the pipeline (records -> SHACL intake -> bridge -> reason -> compare)
+      - name: Run the pipeline (records -> SHACL intake -> classify and build the bridge)
         run: bash src/scripts/run_pipeline.sh
+
+      - name: Check the committed bridge matches what the batches produce
+        run: git diff --exit-code -- src/ontology/bridge.ttl
 
       - name: Check the negative fixtures (each must be caught)
         run: bash src/scripts/check_negative_fixtures.sh
