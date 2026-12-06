@@ -2,14 +2,16 @@
 """Stage 3a: turn the LLM proposals into mapping records (the input to the intake check).
 
 Input:   data/mapping_candidates.csv     (Stage 2b output; primary run is Sonnet)
+         data/review_decisions.csv       (the reviewer's decisions: accept / hold / reject, with notes)
          data/target_list.csv            (closed target list)
 Outputs: src/ontology/mappings.ttl       one record per DPV class, with a status
          src/ontology/allowed_targets.ttl  the closed target list as RDF, used by the SHACL intake check
 
 Status rules (see docs/DECISIONS.md):
-  accepted - the reviewer-approved anchors listed in ANCHORS
+  accepted / held / rejected - set by the reviewer in data/review_decisions.csv
   test     - any other proposal the LLM answered successfully
-  held     - none_fits, invalid_target or llm_error
+  held     - also any proposal the LLM could not answer (none_fits, invalid_target, llm_error)
+For an accepted class, the reviewer's target is used if one is given; otherwise the LLM's first choice.
 Deterministic: same input, same output. Never calls an LLM.
 """
 from pathlib import Path
@@ -19,6 +21,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
 
 ROOT     = Path(__file__).resolve().parent.parent.parent       # projects/project-6/assignment
 IN_CSV   = ROOT / "data" / "mapping_candidates.csv"
+REVIEW   = ROOT / "data" / "review_decisions.csv"
 TARGETS  = ROOT / "data" / "target_list.csv"
 MAPPINGS = ROOT / "src" / "ontology" / "mappings.ttl"
 ALLOWED  = ROOT / "src" / "ontology" / "allowed_targets.ttl"
@@ -29,16 +32,28 @@ OBO = Namespace("http://purl.obolibrary.org/obo/")
 P6  = Namespace("https://example.org/ontology-tradecraft/p6#")
 MODEL = "claude-sonnet-5-5"                                     # model of the primary 2b run
 
-# ---------- Reviewer decision (Briana): the accepted anchors ----------
-ANCHORS = {DPV.Processing, DPV.Data}
+DECISION_TO_STATUS = {"accept": "accepted", "hold": "held", "reject": "rejected"}
 
-def status_for(dpv_iri, llm_status):
-    if llm_status != "ok":
-        return "held"
-    return "accepted" if URIRef(dpv_iri) in ANCHORS else "test"
+def load_review():
+    """The reviewer's decisions, keyed by DPV IRI. Fails loudly on anything malformed."""
+    review = pd.read_csv(REVIEW, dtype=str).fillna("")
+    for r in review.itertuples():
+        if r.decision not in DECISION_TO_STATUS:
+            raise SystemExit(f"[mappings] review_decisions.csv: unknown decision '{r.decision}' for {r.dpv_iri} "
+                             f"(allowed: {', '.join(DECISION_TO_STATUS)})")
+    return {r.dpv_iri: r for r in review.itertuples()}
+
+def status_for(dpv_iri, llm_status, review):
+    if dpv_iri in review:
+        return DECISION_TO_STATUS[review[dpv_iri].decision]
+    return "test" if llm_status == "ok" else "held"
 
 def main():
     df = pd.read_csv(IN_CSV)
+    review = load_review()
+    unknown = set(review) - set(df["dpv_iri"])
+    if unknown:
+        raise SystemExit(f"[mappings] review_decisions.csv names classes not in the proposals: {sorted(unknown)}")
     g = Graph()
     for prefix, ns in (("p6", P6), ("dpv-owl", DPV), ("cco", CCO), ("obo", OBO), ("dcterms", DCTERMS)):
         g.bind(prefix, ns)
@@ -58,11 +73,24 @@ def main():
         g.add((rec, P6.subject_id, URIRef(r.dpv_iri)))
         g.add((rec, P6.subject_label, Literal(r.dpv_label)))
         g.add((rec, P6.predicate_id, RDFS.subClassOf))
-        g.add((rec, P6.status, Literal(status_for(r.dpv_iri, r.status))))
+        status = status_for(r.dpv_iri, r.status, review)
+        g.add((rec, P6.status, Literal(status)))
         g.add((rec, P6.mapping_tool, Literal(MODEL)))
         if pd.notna(r.genus_2a):
             g.add((rec, P6.genus_2a, Literal(str(r.genus_2a))))
-        if pd.notna(r.target_1_iri) and r.target_1_iri:
+        decision = review.get(r.dpv_iri)
+        if decision is not None and decision.note:
+            g.add((rec, P6.review_note, Literal(decision.note)))
+        override = decision is not None and decision.target_iri and decision.target_iri != r.target_1_iri
+        if override:
+            # The reviewer chose a different target than the LLM; keep the LLM's choice for the record.
+            g.add((rec, P6.object_id, URIRef(decision.target_iri)))
+            g.add((rec, P6.llm_object_id, URIRef(r.target_1_iri)))
+            g.add((rec, P6.reviewer_override, Literal(True)))
+            if pd.notna(r.confidence_1):
+                g.add((rec, P6.confidence, Literal(str(r.confidence_1), datatype=XSD.decimal)))
+            g.add((rec, P6.mapping_justification, Literal(r.rationale_1 if pd.notna(r.rationale_1) else "")))
+        elif pd.notna(r.target_1_iri) and r.target_1_iri:
             g.add((rec, P6.object_id, URIRef(r.target_1_iri)))
             g.add((rec, P6.object_label, Literal(r.target_1_label)))
             g.add((rec, P6.confidence, Literal(str(r.confidence_1), datatype=XSD.decimal)))
@@ -80,7 +108,7 @@ def main():
         allowed.add((URIRef(iri), RDF.type, P6.AllowedTarget))
     allowed.serialize(ALLOWED, format="turtle")
 
-    counts = pd.Series([status_for(r.dpv_iri, r.status) for r in df.itertuples()]).value_counts().to_dict()
+    counts = pd.Series([status_for(r.dpv_iri, r.status, review) for r in df.itertuples()]).value_counts().to_dict()
     print(f"[mappings] {len(df)} records -> {MAPPINGS.name}  status: {counts}")
 
 if __name__ == "__main__":
