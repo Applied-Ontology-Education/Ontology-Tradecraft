@@ -1,0 +1,151 @@
+@prefix : <https://example.org/project6/test#> .
+@prefix p6: <https://example.org/project6/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix cmns-dsg: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix cmns-org: <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix cmns-pts: <https://www.omg.org/spec/Commons/PartiesAndSituations/> .
+@prefix cmns-rlcmp: <https://www.omg.org/spec/Commons/RolesAndCompositions/> .
+@base <https://example.org/project6/test#> .
+
+#Project 6 test individuals
+#Is Played by - to support the ability to assume a role
+##Buys From - (role to role --> Seller and Customer
+##Employs - thing to thing (organization to person)""" 
+
+<https://example.org/project6/test> rdf:type owl:Ontology ;
+    rdfs:label "Project 6 Test Individuals" .
+
+# Declare each property used.
+# ROBOT will read this file. 
+#An undeclared property is read as an annotation, and the reasoner ignores it.
+cmns-rlcmp:isPlayedBy a owl:ObjectProperty .
+<https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> a owl:ObjectProperty .
+<https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/employs> a owl:ObjectProperty .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/p6/test#Charlotte
+<http://example.org/p6/test#Charlotte> rdf:type owl:NamedIndividual ,
+                                                <https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/MunicipalEntity> .
+
+
+###  http://example.org/p6/test#Charlotte_customer_role
+<http://example.org/p6/test#Charlotte_customer_role> rdf:type owl:NamedIndividual ,
+                                                              <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                     <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Wells_Fargo_seller> ;
+                                                     cmns-rlcmp:isPlayedBy <http://example.org/p6/test#Charlotte> .
+
+
+###  http://example.org/p6/test#Google
+<http://example.org/p6/test#Google> rdf:type owl:NamedIndividual ,
+                                             <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/BusinessEntity> ;
+                                    <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/employs> <http://example.org/p6/test#mark> .
+
+
+###  http://example.org/p6/test#Google_seller
+<http://example.org/p6/test#Google_seller> rdf:type owl:NamedIndividual ,
+                                                    <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Seller> ;
+                                           cmns-rlcmp:isPlayedBy <http://example.org/p6/test#Google> .
+
+
+###  http://example.org/p6/test#Univ_of_Buffalo
+<http://example.org/p6/test#Univ_of_Buffalo> rdf:type owl:NamedIndividual ,
+                                                      cmns-org:FormalOrganization .
+
+
+###  http://example.org/p6/test#Univ_of_Buffalo_customer_role
+<http://example.org/p6/test#Univ_of_Buffalo_customer_role> rdf:type owl:NamedIndividual ,
+                                                                    <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                           <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Wells_Fargo_seller> ;
+                                                           cmns-rlcmp:isPlayedBy <http://example.org/p6/test#Univ_of_Buffalo> .
+
+
+###  http://example.org/p6/test#Wells_Fargo
+<http://example.org/p6/test#Wells_Fargo> rdf:type owl:NamedIndividual ,
+                                                  <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/BusinessEntity> ;
+                                         <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/employs> <http://example.org/p6/test#john> ,
+                                                                                                                                   <http://example.org/p6/test#shannon> .
+
+
+###  http://example.org/p6/test#Wells_Fargo_customer_role
+<http://example.org/p6/test#Wells_Fargo_customer_role> rdf:type owl:NamedIndividual ,
+                                                                <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                       <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Google_seller> ;
+                                                       cmns-rlcmp:isPlayedBy <http://example.org/p6/test#Wells_Fargo> .
+
+
+###  http://example.org/p6/test#Wells_Fargo_seller
+<http://example.org/p6/test#Wells_Fargo_seller> rdf:type owl:NamedIndividual ,
+                                                         <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Seller> ;
+                                                cmns-rlcmp:isPlayedBy <http://example.org/p6/test#Wells_Fargo> .
+
+
+###  http://example.org/p6/test#john
+<http://example.org/p6/test#john> rdf:type owl:NamedIndividual ,
+                                           <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> .
+
+
+###  http://example.org/p6/test#john_employee_role
+<http://example.org/p6/test#john_employee_role> rdf:type owl:NamedIndividual ,
+                                                         <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employee> ;
+                                                cmns-rlcmp:isPlayedBy <http://example.org/p6/test#john> .
+
+
+###  http://example.org/p6/test#lucy
+<http://example.org/p6/test#lucy> rdf:type owl:NamedIndividual ,
+                                           <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> .
+
+
+###  http://example.org/p6/test#lucy_customer_role
+<http://example.org/p6/test#lucy_customer_role> rdf:type owl:NamedIndividual ,
+                                                         <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Wells_Fargo_seller> ;
+                                                cmns-rlcmp:isPlayedBy <http://example.org/p6/test#lucy> .
+
+
+###  http://example.org/p6/test#mark
+<http://example.org/p6/test#mark> rdf:type owl:NamedIndividual ,
+                                           <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> .
+
+
+###  http://example.org/p6/test#mark_customer_role
+<http://example.org/p6/test#mark_customer_role> rdf:type owl:NamedIndividual ,
+                                                         <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Wells_Fargo_seller> ;
+                                                cmns-rlcmp:isPlayedBy <http://example.org/p6/test#mark> .
+
+
+###  http://example.org/p6/test#mark_employee_role
+<http://example.org/p6/test#mark_employee_role> rdf:type owl:NamedIndividual ,
+                                                         <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employee> ;
+                                                cmns-rlcmp:isPlayedBy <http://example.org/p6/test#mark> .
+
+
+###  http://example.org/p6/test#shannon
+<http://example.org/p6/test#shannon> rdf:type owl:NamedIndividual ,
+                                              <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> .
+
+
+###  http://example.org/p6/test#shannon_customer_role
+<http://example.org/p6/test#shannon_customer_role> rdf:type owl:NamedIndividual ,
+                                                            <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/Customer> ;
+                                                   <https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/buysFrom> <http://example.org/p6/test#Wells_Fargo_seller> ;
+                                                   cmns-rlcmp:isPlayedBy <http://example.org/p6/test#shannon> .
+
+
+###  http://example.org/p6/test#shannon_employee_role
+<http://example.org/p6/test#shannon_employee_role> rdf:type owl:NamedIndividual ,
+                                                            <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employee> ;
+                                                   cmns-rlcmp:isPlayedBy <http://example.org/p6/test#shannon> .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

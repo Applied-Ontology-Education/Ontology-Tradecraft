@@ -1,0 +1,22 @@
+PREFIX map: <https://example.org/project6/mapping#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+# QC2: one term is mapped as equivalent to two different targets
+#      that the ontology does not say are equivalent to each other.
+# Expected: 0 rows.
+SELECT ?term ?target1 ?target2 WHERE {
+  # record 1: ?term is equivalent to ?target1 (term can be on either side)
+  ?r1 map:relation owl:equivalentClass .
+  { ?r1 map:subject ?term ; map:object ?target1 . }
+  UNION
+  { ?r1 map:object ?term ; map:subject ?target1 . }
+
+  # record 2: the same ?term is equivalent to ?target2
+  ?r2 map:relation owl:equivalentClass .
+  { ?r2 map:subject ?term ; map:object ?target2 . }
+  UNION
+  { ?r2 map:object ?term ; map:subject ?target2 . }
+
+  FILTER(STR(?target1) < STR(?target2))      # each pair once, and never a target with itself
+  FILTER NOT EXISTS { ?target1 owl:equivalentClass ?target2 . }
+  FILTER NOT EXISTS { ?target2 owl:equivalentClass ?target1 . }
+}

@@ -1,0 +1,11 @@
+PREFIX map: <https://example.org/project6/mapping#>
+# QC4: two records for the same subject, object and relation.
+# Expected: 0 rows.
+SELECT ?subject ?relation ?object (COUNT(?record) AS ?records) WHERE {
+  ?record a map:MappingRecord ;
+          map:subject ?subject ;
+          map:relation ?relation ;
+          map:object ?object .
+}
+GROUP BY ?subject ?relation ?object
+HAVING (COUNT(?record) > 1)

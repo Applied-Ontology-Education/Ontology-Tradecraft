@@ -1,0 +1,20 @@
+PREFIX map:  <https://example.org/project6/mapping#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+# QC3: a mapping that crosses a BFO split
+#   independent continuant (person, organization)  BFO_0000004
+#   specifically dependent continuant (role)        BFO_0000020
+#   continuant BFO_0000002 vs. occurrent (act)      BFO_0000003
+# Expected: 0 rows (Step 6 should already have rejected these).
+SELECT ?record ?subject ?object WHERE {
+  ?record a map:MappingRecord ;
+          map:subject ?subject ;
+          map:object ?object .
+  { ?subject rdfs:subClassOf* obo:BFO_0000004 . ?object rdfs:subClassOf* obo:BFO_0000020 . }
+  UNION
+  { ?subject rdfs:subClassOf* obo:BFO_0000020 . ?object rdfs:subClassOf* obo:BFO_0000004 . }
+  UNION
+  { ?subject rdfs:subClassOf* obo:BFO_0000002 . ?object rdfs:subClassOf* obo:BFO_0000003 . }
+  UNION
+  { ?subject rdfs:subClassOf* obo:BFO_0000003 . ?object rdfs:subClassOf* obo:BFO_0000002 . }
+}

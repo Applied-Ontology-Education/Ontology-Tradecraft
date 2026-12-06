@@ -1,0 +1,242 @@
+@prefix map: <https://example.org/project6/mapping#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+map:hybridScore a owl:DatatypeProperty .
+
+map:llmConfidence a owl:DatatypeProperty .
+
+map:mowlCosine a owl:DatatypeProperty .
+
+map:object a owl:ObjectProperty .
+
+map:rationale a owl:DatatypeProperty .
+
+map:record_001 a map:MappingRecord ;
+    rdfs:label "LEI registered entity subclass of Agent"@en ;
+    map:hybridScore 0.214 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.049 ;
+    map:object <https://www.commoncoreontologies.org/ont00001017> ;
+    map:rationale "A LEI registered entity is a legal person, which is a material entity and, as a legal person, can act, so it would bear agent capability. Not every agent (e.g., a human or animal without a LEI) is a LEI registered entity, so Agent is plausibly the broader class."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LEIRegisteredEntity> .
+
+map:record_002 a map:MappingRecord ;
+    rdfs:label "Commercial Role subclass of agent role"@en ;
+    map:hybridScore 0.73 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.785 ;
+    map:object <https://www.omg.org/spec/Commons/PartiesAndSituations/AgentRole> ;
+    map:rationale "Commercial Role is a kind of role tied to for-profit organizations, which is a specific kind of role. Agent role is a broader role played by any agent, so every commercial role is an agent role in the sense that it is borne by an organization (an agent), but not every agent role is commercial. This suggests subclass_of, though the definitions are sparse and the rules call for caution."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000485> .
+
+map:record_003 a map:MappingRecord ;
+    rdfs:label "Commercial Role subclass of functional role"@en ;
+    map:hybridScore 0.732 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.788 ;
+    map:object <https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole> ;
+    map:rationale "A commercial role is a role held by an organization because it is a for-profit business, and that role amounts to a functionality the organization is expected to perform, so it fits under the broader functional role. Not every functional role is commercial, so A is plausibly a subclass of B, though the definitions don't state this outright."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000485> .
+
+map:record_004 a map:MappingRecord ;
+    rdfs:label "Contractor Role subclass of agent role"@en ;
+    map:hybridScore 0.653 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.568 ;
+    map:object <https://www.omg.org/spec/Commons/PartiesAndSituations/AgentRole> ;
+    map:rationale "A contractor role is defined as a role inhering in an agent or group of agents through a contract to provide materials or labor, so it is a kind of agent role. Not every agent role involves a contract to provide services, so the relation is subclass_of rather than equivalent."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000506> .
+
+map:record_005 a map:MappingRecord ;
+    rdfs:label "Contractor Role subclass of service provider"@en ;
+    map:hybridScore 0.575 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.564 ;
+    map:object <https://www.omg.org/spec/Commons/Organizations/ServiceProvider> ;
+    map:rationale "A contractor role requires entering a contract to provide labor or materials to perform a service or complete a task, which fits the service provider role's realization by providing a service. A service provider role does not require a contract, so not every service provider is a contractor, making contractor role a likely subclass. The 'materials' element adds some uncertainty about whether every contractor role is strictly a service."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000506> .
+
+map:record_006 a map:MappingRecord ;
+    rdfs:label "Contractor Role subclass of functional role"@en ;
+    map:hybridScore 0.576 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.566 ;
+    map:object <https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole> ;
+    map:rationale "Contractor Role is a role inhering in agents by virtue of entering a contract to provide labor or materials, which is a specific kind of role. Functional role is a broader notion of a function something is expected to perform, so every contractor role plausibly falls under functional role, but not every functional role is a contractor role. This suggests subclass_of, with moderate confidence given the abstract wording of both definitions."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000506> .
+
+map:record_007 a map:MappingRecord ;
+    rdfs:label "polity subclass of Government"@en ;
+    map:hybridScore 0.838 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.94 ;
+    map:object <https://www.commoncoreontologies.org/ont00001335> ;
+    map:rationale "Term B defines a polity as a government body, so polities appear to fall under the broader government category. Government is not necessarily a polity, since it could cover non-state authorities, so the relation looks like superclass_of, though the definitions leave some ambiguity."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Polity> .
+
+map:record_008 a map:MappingRecord ;
+    rdfs:label "Government subclass of organisation"@en ;
+    map:hybridScore 0.881 ;
+    map:llmConfidence 0.8 ;
+    map:mowlCosine 0.916 ;
+    map:object <https://www.omg.org/spec/Commons/Organizations/Organization> ;
+    map:rationale "A government is defined as a kind of Organization with supreme authority in a domain, so every government fits B's definition of an organisation as a party with a framework of authority for collective purposes. Not every organisation is a government, since most lack that highest legitimate executive, legislative, or judicial authority, so A is a subclass of B."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00001335> .
+
+map:record_009 a map:MappingRecord ;
+    rdfs:label "Government Organization equivalent to government agency"@en ;
+    map:hybridScore 0.922 ;
+    map:llmConfidence 0.8 ;
+    map:mowlCosine 0.975 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentAgency> ;
+    map:rationale "Both definitions describe an organization that is part of government and oversees or administers specific governmental functions. Term B adds that it is permanent or semi-permanent and often an appointed commission, which is a refinement rather than a clear restriction, so the two classes appear to largely coincide, though a temporary government organization could fit A but not B."@en ;
+    map:relation owl:equivalentClass ;
+    map:subject <https://www.commoncoreontologies.org/ont00000408> .
+
+map:record_010 a map:MappingRecord ;
+    rdfs:label "Government Organization subclass of government body"@en ;
+    map:hybridScore 0.879 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.998 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentBody> ;
+    map:rationale "Term A describes a part of government that oversees or administers specific governmental functions, which makes it a kind of government agency or body covered by Term B. Term B is broader, covering any agency, instrumentality, or body at any level of government, so some B items (such as bodies with general rather than specific functions) may not fit A."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000408> .
+
+map:record_011 a map:MappingRecord ;
+    rdfs:label "Group of Agents subclass of group"@en ;
+    map:hybridScore 0.686 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.723 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Group> ;
+    map:rationale "Term A is an aggregate whose members are only agents, which fits within Term B's collection of agents considered as a unit. Term B does not restrict members to agents only, so a mixed collection could be a B but not an A, making A a subclass of B."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000300> .
+
+map:record_012 a map:MappingRecord ;
+    rdfs:label "Group of Organizations subclass of group"@en ;
+    map:hybridScore 0.542 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.41 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Group> ;
+    map:rationale "Every group whose only member parts are organizations is a collection of agents considered as a unit, so it falls under Term B. Term B also admits groups of people or software agents, which Term A excludes, so the relation is subclass_of rather than equivalent."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00001239> .
+
+map:record_013 a map:MappingRecord ;
+    rdfs:label "Group of Persons subclass of group"@en ;
+    map:hybridScore 0.77 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.736 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Group> ;
+    map:rationale "Term A is a group of agents restricted to persons as members, so every instance of A is a collection of agents viewed as a unit, which is Term B. Term B allows members that are organizations or software agents, so not every B is an A, making A a subclass of B."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000914> .
+
+map:record_014 a map:MappingRecord ;
+    rdfs:label "Incorporated Organization subclass of organisation"@en ;
+    map:hybridScore 0.562 ;
+    map:llmConfidence 0.8 ;
+    map:mowlCosine 0.46 ;
+    map:object <https://www.omg.org/spec/Commons/Organizations/Organization> ;
+    map:rationale "An incorporated organization is formed by law, has continuous existence and distinct powers, and so falls under the broader notion of an organisation as a party with a framework of authority. Not every organisation is incorporated, since unincorporated groups also fit Term B, so Term A is a subclass of Term B."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000010> .
+
+map:record_015 a map:MappingRecord ;
+    rdfs:label "Incorporated Organization subclass of legal person"@en ;
+    map:hybridScore 0.556 ;
+    map:llmConfidence 0.8 ;
+    map:mowlCosine 0.452 ;
+    map:object <https://www.omg.org/spec/Commons/Organizations/LegalPerson> ;
+    map:rationale "An incorporated organization is an organization formed by law with a continuous existence and distinct powers and liabilities, which makes it a party recognized under law with rights and obligations, so every incorporated organization is a legal person. Term B is broader, covering other kinds of legal parties beyond incorporated organizations, so the relation is subclass_of."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000010> .
+
+map:record_016 a map:MappingRecord ;
+    rdfs:label "Occupation Role subclass of agent role"@en ;
+    map:hybridScore 0.689 ;
+    map:llmConfidence 0.82 ;
+    map:mowlCosine 0.633 ;
+    map:object <https://www.omg.org/spec/Commons/PartiesAndSituations/AgentRole> ;
+    map:rationale "An occupation role inheres in an agent, so it is a role played by an agent, meaning every occupation role is an agent role. Agent roles cover many other roles, such as owner or parent, that are not tied to employment, so the converse fails."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000984> .
+
+map:record_017 a map:MappingRecord ;
+    rdfs:label "Occupation Role subclass of functional role"@en ;
+    map:hybridScore 0.66 ;
+    map:llmConfidence 0.72 ;
+    map:mowlCosine 0.634 ;
+    map:object <https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole> ;
+    map:rationale "An occupation role is defined by responsibilities an agent is expected to fulfill in employment, which is a specific kind of expected functionality, so every occupation role fits the functional role definition. Functional roles are broader, covering processes and services as well as employment, so not every functional role is an occupation role."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000984> .
+
+map:record_018 a map:MappingRecord ;
+    rdfs:label "Organization subclass of group"@en ;
+    map:hybridScore 0.748 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.705 ;
+    map:object <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Group> ;
+    map:rationale "Term A defines an Organization as a Group of Agents with added properties (bearing roles, having members, having organization rules), so every Organization is a group. Term B is broader and does not require roles or rules, so not every group is an Organization."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00001180> .
+
+map:record_019 a map:MappingRecord ;
+    rdfs:label "formal organisation subclass of Organization"@en ;
+    map:hybridScore 0.855 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.857 ;
+    map:object <https://www.commoncoreontologies.org/ont00001180> ;
+    map:rationale "Every formal organisation is an organization with roles, members, and rules, since being legally recognized is an added condition. Not every organization is legally recognized, so Term B is a narrower kind of Term A."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.omg.org/spec/Commons/Organizations/FormalOrganization> .
+
+map:record_020 a map:MappingRecord ;
+    rdfs:label "Organization Member Role subclass of agent role"@en ;
+    map:hybridScore 0.7 ;
+    map:llmConfidence 0.85 ;
+    map:mowlCosine 0.635 ;
+    map:object <https://www.omg.org/spec/Commons/PartiesAndSituations/AgentRole> ;
+    map:rationale "Every organization member role is a role inhering in an agent, so it is a role played by some agent. Not every agent role, however, is tied to membership in an organization, so Term A is a proper subclass of Term B."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000175> .
+
+map:record_021 a map:MappingRecord ;
+    rdfs:label "Organization Member Role equivalent to organisation member"@en ;
+    map:hybridScore 0.539 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.513 ;
+    map:object <https://www.omg.org/spec/Commons/Organizations/OrganizationMember> ;
+    map:rationale "Both definitions describe a role borne by an agent or party because of its membership in an organization, so every instance of one appears to be an instance of the other. The wording differs (responsibilities versus a membership role), so the match is not certain."@en ;
+    map:relation owl:equivalentClass ;
+    map:subject <https://www.commoncoreontologies.org/ont00000175> .
+
+map:record_022 a map:MappingRecord ;
+    rdfs:label "Organization Member Role subclass of functional role"@en ;
+    map:hybridScore 0.626 ;
+    map:llmConfidence 0.6 ;
+    map:mowlCosine 0.637 ;
+    map:object <https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole> ;
+    map:rationale "An organization member role is defined by the responsibilities an agent is expected to fulfill as a member, which is a kind of expected functionality, so it falls under functional role. Not every functional role is tied to organizational membership, since Term B also covers persons, processes, and services, so the relation is one-directional."@en ;
+    map:relation rdfs:subClassOf ;
+    map:subject <https://www.commoncoreontologies.org/ont00000175> .
+
+map:relation a owl:ObjectProperty .
+
+map:subject a owl:ObjectProperty .
+
+map:MappingRecord a owl:Class ;
+    rdfs:label "mapping record"@en .
+
