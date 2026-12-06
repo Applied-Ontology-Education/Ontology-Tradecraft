@@ -18,8 +18,8 @@ import hashlib, json, os, re, sys, time
 import pandas as pd
 
 ROOT   = Path(__file__).resolve().parent.parent.parent       # projects/project-6/assignment
-IN_CSV = ROOT / "data" / "sample_classes.csv"
-OUT_CSV = ROOT / "data" / "definitions_enriched.csv"
+IN_CSV = ROOT / os.environ.get("P6_SAMPLE", "data/sample_classes.csv")
+OUT_CSV = ROOT / os.environ.get("P6_ENRICHED", "data/definitions_enriched.csv")
 CACHE  = ROOT / "data" / "cache" / "enrich_cache.json"
 
 MODEL      = os.environ.get("P6_MODEL", "claude-haiku-5-5")  # override to compare models

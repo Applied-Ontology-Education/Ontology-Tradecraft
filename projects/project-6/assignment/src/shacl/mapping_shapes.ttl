@@ -41,8 +41,9 @@ p6:MappingRecordShape a sh:NodeShape ;
 
     # Rule 4b: an answered proposal ("ok") carries a target, a confidence and a rationale.
     # Unanswered ones (none fits, LLM error) may lack them; they are held for a person.
+    # "no_single_placement" marks a class that mixes kinds; it is not mapped itself.
     sh:or (
-        [ sh:path p6:llm_status ; sh:minCount 1 ; sh:in ( "none_fits" "invalid_target" "llm_error" ) ]
+        [ sh:path p6:llm_status ; sh:minCount 1 ; sh:in ( "none_fits" "invalid_target" "llm_error" "no_single_placement" ) ]
         [ sh:and (
             [ sh:path p6:llm_status ; sh:minCount 1 ; sh:hasValue "ok" ]
             [ sh:path p6:object_id ; sh:minCount 1 ]

@@ -20,9 +20,9 @@ import hashlib, json, os, re, sys, time
 import pandas as pd
 
 ROOT        = Path(__file__).resolve().parent.parent.parent      # projects/project-6/assignment
-IN_CSV      = ROOT / "data" / "definitions_enriched.csv"
+IN_CSV      = ROOT / os.environ.get("P6_ENRICHED", "data/definitions_enriched.csv")
 TARGETS_CSV = ROOT / "data" / "target_list.csv"
-OUT_CSV     = ROOT / "data" / "mapping_candidates.csv"
+OUT_CSV     = ROOT / os.environ.get("P6_CANDIDATES", "data/mapping_candidates.csv")
 CACHE       = ROOT / "data" / "cache" / "map_cache.json"
 
 MODEL   = os.environ.get("P6_MODEL", "claude-haiku-5-5")

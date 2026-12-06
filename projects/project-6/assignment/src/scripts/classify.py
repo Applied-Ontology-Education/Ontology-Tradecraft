@@ -7,6 +7,8 @@ The rule: ask the reasoner whether the proposed placement is already entailed.
   conflict  - the reasoner places the class somewhere else, or the mapping makes a class unsatisfiable
   new       - the reasoner cannot place the class yet; the proposal is added to the bridge
   held      - the LLM gave no usable answer, or the class sits under a held class; a person must look
+  not mapped - the proposal says "no_single_placement": the class mixes kinds (e.g. documents and
+              activities), so it is never mapped itself, and each class below it is mapped on its own
 
 When a class and its ancestor are both "new", only the topmost goes into the bridge; the reasoner
 then places the class below it, which is checked on the next pass. Passes repeat until nothing
@@ -50,6 +52,7 @@ def load_proposals():
             "batch": str(m.value(rec, P6.batch)),
             "target": target,
             "answered": str(m.value(rec, P6.llm_status)) == "ok" and target is not None,
+            "mixed": str(m.value(rec, P6.llm_status)) == "no_single_placement",
         })
     return sorted(rows, key=lambda p: p["label"])
 
@@ -135,8 +138,9 @@ def main():
             finish(report)
             sys.exit(1)
         new_iris = {p["iri"] for p in new}
-        unplaced = [p for p in proposals if p["iri"] not in new_iris and nearest_target(g, p["iri"], targets) is None]
-        unplaced_iris = {p["iri"] for p in unplaced}
+        unplaced = [p for p in proposals if p["iri"] not in new_iris and not p["mixed"]
+                    and nearest_target(g, p["iri"], targets) is None]
+        unplaced_iris = {p["iri"] for p in unplaced}   # a mixed class never blocks the classes below it
         # Only the topmost unplaced classes become new mappings; the rest wait for them.
         topmost = [p for p in unplaced if p["answered"] and not (ancestors(g, p["iri"]) & unplaced_iris)]
         print(f"[classify] pass {n}: {len(unplaced)} not yet placed, {len(topmost)} added to the bridge")
@@ -152,6 +156,8 @@ def main():
         row["inferred"] = labels.get(str(inferred), "") if inferred else ""
         if p in new:
             row["outcome"], row["detail"] = "new", "added to the bridge"
+        elif p["mixed"]:
+            row["outcome"], row["detail"] = "not mapped", "no single placement; classes below are mapped individually"
         elif not p["answered"]:
             row["outcome"], row["detail"] = "held", "no usable proposal; a person must decide"
         elif inferred is None:
