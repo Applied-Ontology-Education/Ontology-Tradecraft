@@ -1,5 +1,7 @@
 # ARM-CCO Exploration Project
 
+Note: Option 2 selected, Ontology Mapping Pipeline
+
 ## Background
 
 ### What is BIBFRAME?
@@ -50,7 +52,7 @@ This project is an exploratory attempt. It tests one outside model against one A
 |1|Set up|P4|Create folders, copy CCO merged ttl file from P4, convert the ARM 1.0 ontology (`arm_1.0.rdf`) to ttl, write requirements.txt|Set up necessary files|
 |2|Test Records|P2|Write the guidelines' measurement examples in ttl|ARM data prep|
 |3|Terms|P3, P5|List the 12 ARM measurement terms (3 classes, 9 properties) and the CCO/BFO terms from the P4 measurement design pattern with labels and definitions in CSV|Defines the comparison set; prep for Step 4 and Step 5|
-| 4 | Hand mapping | P3 | I decide each ARM → CCO correspondence and write it two ways: SKOS links only, and OWL axioms | Answers RQ1 (Alignment); sets up the commitment test |
+| 4 | Hand mapping | P3 | I decide each ARM → CCO correspondence and write it two ways: SKOS links, and OWL axioms | Answers RQ1 (Alignment); sets up the commitment test |
 | 5 | LLM definitions and candidate mappings | P5 | The LLM rewrites each ARM definition in CCO form ("An X is a Y that Z"), picks a parent class, and proposes a CCO match with a rationale; I review each one | The LLM's proposals are compared with my hand mapping in Step 4 |
 | 6 | Reason | P3, P5 | Merge ARM + CCO + test records with each mapping version; run HermiT and ELK; check consistency and list new inferences | Answers RQ3 (Commitment); tests the paper's "no partial commitment" warning on real data |
 | 7 | Transform | P4 | Convert the test records into the CCO measurement pattern | Shows whether CCO can model ARM's data and where it cannot |
