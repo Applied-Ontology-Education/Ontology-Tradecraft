@@ -1,42 +1,32 @@
 # Decisions
 
-A running record of what this project uses and why, in plain language.
 **Decided** = settled. **Planned** = the current plan, to confirm when we get there. **Open** = not yet decided.
-
----
-
-## The task
-
-**Decided: Option 2, an ontology mapping pipeline.**
-The pipeline aligns part of the Data Privacy Vocabulary (DPV) to BFO and the Common Core Ontologies (CCO). An LLM proposes mappings; logic-based tools (SHACL, a reasoner, SPARQL checks) decide whether they hold up; a person reviews anything doubtful.
-
-**Decided: keep it a minimum viable version.**
-The goal is to understand each step well, not to build the biggest version.
 
 ---
 
 ## Sources
 
-**Decided: DPV version 2.3, OWL version (not the SKOS version).**
+**DPV version 2.3, OWL version (not the SKOS version).**
 A reasoner can only work with OWL classes and axioms. DPV's SKOS version describes terms as concepts in a scheme, which gives a reasoner nothing to check.
 
-**Decided: use the term IRIs exactly as the DPV file declares them (`https://w3id.org/dpv/owl#...`).**
+**Use the term IRIs exactly as the DPV file declares them (`https://w3id.org/dpv/owl#...`).**
 Mappings have to point at the IRIs the reasoner actually loads. Some DPV documentation shows a different form, so we went by the file, not the docs.
 
-**Decided: CCO merged file (release 2026-08-13) as the target for reasoning.**
+**CCO merged file (release 2026-08-13) as the target for reasoning.**
 It contains all of CCO plus BFO 2020 in one file with no imports. That means one consistent release, nothing to fetch from the web while reasoning, and CI that does not depend on the network.
 
-**Decided: the CCO Information Entity module is used only to choose target classes.**
+**CCO Information Entity module is used only to choose target classes.**
 It defines which CCO classes count as "information entities" when we build the list of classes the LLM may map to. It is read with rdflib (which ignores imports) and is not loaded into the reasoner.
 
-**Decided: no separate BFO file.**
+Note: using the IE module only was a limitation. 
+
+**No separate BFO file.**
 BFO 2020 is already inside the CCO merged file, so a second copy would be redundant.
 
-**Decided: source files are committed to the repository, with their versions and origins recorded here.**
+**Source files are committed to the repository, with their versions and origins recorded here.**
 - DPV 2.3 (OWL): https://w3c-cg.github.io/dpv/2.3/dpv/dpv-owl.ttl
 - CCO merged and Information Entity module, release 2026-08-13: CommonCoreOntology/CommonCoreOntologies on GitHub (`src/cco-merged/CommonCoreOntologiesMerged.ttl`, `src/cco-modules/InformationEntityOntology.ttl`). License: BSD 3-Clause (CUBRC, Inc.).
 
-Committed copies mean CI runs without the network.
 
 **Deferred: a script that downloads the sources from pinned URLs and checks their versions.**
 It would let anyone recreate the inputs with one command. Left for later if time allows, because the remaining step (finding the exact CCO commit for the 2026-08-13 release) is not needed for the pipeline to work.
@@ -45,13 +35,13 @@ It would let anyone recreate the inputs with one command. Left for later if time
 
 ## Scope of the mapping
 
-**Decided: two DPV branches, Processing and Data.**
+**Two DPV branches, Processing and Data.**
 Processing terms are activities (BFO occurrents). Data terms are information (BFO continuants). Having both sides of BFO's top-level split is what lets the reasoner catch mistakes: a class placed on both sides is a contradiction. With one branch alone, nothing could contradict anything.
 
-**Decided: Data rather than Technical Measure as the second branch.**
+**Data rather than Technical Measure as the second branch.**
 Data connects directly to the CCO Information Entity module and to the Collect / Collected Data test pair. Technical Measure would bring harder modeling questions that are out of scope.
 
-**Decided: a 16-class sample, chosen in chunks, each testing one claim about the BFO substrate.**
+**16-class sample, chosen in chunks, each testing one claim about the BFO substrate.**
 The sample is a test set, not a representative slice of DPV. Classes not in the sample are still placed by the reasoner; they just are not compared with an LLM proposal.
 
 | Chunk | Classes | What it tests |
@@ -63,18 +53,18 @@ The sample is a test set, not a representative slice of DPV. Classes not in the 
 | Crossed facets | Collected Personal Data | Two DPV parents, one substrate identity |
 | DPV inconsistency | Anonymised Data | Defined as personal data but placed under Non-Personal Data |
 
-Left out on purpose: Profiling (a professionally loaded term that would distract from the project's focus).
+Left out on purpose: Profiling (a loaded term that would distract from the project's focus).
 
-**Decided: anchor high, test low.**
+**Anchor high, test low.**
 We map only the top of each branch (Processing → BFO process; Data → CCO information content entity). DPV's own hierarchy then carries every subclass down automatically. The lower classes become the tests.
 
-**Decided: the LLM proposes placements without seeing DPV's hierarchy ("blind").**
+**LLM proposes placements without seeing DPV's hierarchy.**
 If the LLM can see DPV's parent classes, it mostly repeats them, and agreement means nothing. Working from definitions only, its proposals are an independent check against where DPV's hierarchy places each class.
 
-**Decided: the alignment is a stable substrate under DPV, not a verdict on DPV.**
+**Alignment is a stable substrate under DPV, not a verdict on DPV.**
 DPV represents GDPR's conceptual scheme: how the law sorts and judges data. Some of its categories are legal or perspectival overlays (for example, data "deemed sensitive"), and that is a legitimate design choice, not an error. The BFO/CCO alignment says what each thing *is*; DPV's categories sit on top of that. Mapping overlays under the right genus is still correct: sensitive data is an information content entity, even though "sensitive" is not a permanent kind.
 
-**Decided: where the LLM's placement and DPV's hierarchy differ, the review log classifies the difference as one of:**
+**Where the LLM's placement and DPV's hierarchy differ, the review log classifies the difference as one of:**
 - **Agreement** – both place the class the same way.
 - **Representational overlay** – DPV uses a legal or perspectival category (e.g., Sensitive Data). Legitimate; noted, not corrected.
 - **Internal inconsistency** – DPV contradicts itself (e.g., Anonymised Data is defined as personal data but placed under Non-Personal Data).
@@ -86,15 +76,15 @@ Overlays come in two kinds: those that can be defined from facts about the data 
 
 ## LLM steps
 
-**Decided: the LLM may only choose targets from a closed list generated from the ontology files (`data/target_list.csv`).**
+**LLM may only choose targets from a closed list generated from the ontology files (`data/target_list.csv`).**
 The list is every BFO class (37) plus every class declared in the CCO Information Entity module (112), with labels and definitions from the CCO merged file. Nothing is hand-picked; the boundary is CCO's own module division. A closed list matters because CCO's IRIs are opaque: an LLM could invent a plausible but nonexistent IRI, and the reasoner would silently treat it as a new, unconnected class instead of flagging it. The list also gives the LLM the real definitions of each target rather than its memory of BFO. Built by `src/scripts/build_target_list.py` (rdflib, so the IE module's imports are not loaded).
 
-**Decided: the definition rewrite is its own enrichment step (2a), separate from mapping (2b).**
+**Definition rewrite is its own enrichment step (2a), separate from mapping (2b).**
 - **2a – Rewrite.** For each sample class, the LLM rewrites the DPV definition in genus–differentia form, using only the label and definition (not DPV's parents, not the target list). The rewrites are an output in their own right: clearer definitions for DPV classes. They are never written into DPV.
 - **2b – Map.** The LLM sees the original definition **and** the rewrite, plus the closed target list, and proposes a target, a rationale, and a confidence score. Seeing both stops a bad rewrite from quietly steering the mapping.
 - **Consistency check:** the target chosen in 2b should match the genus written in 2a. A mismatch is flagged.
 
-**Decided: rules for the 2a rewrite (adapted from Project 5's `preprocess_definitions_llm.py`).**
+**Rules for the 2a rewrite (adapted from Project 5's `preprocess_definitions_llm.py`).**
 - **Format:** CCO definition format, "A ⟨genus⟩ that ⟨distinguishing characteristics⟩": one sentence, one genus, not circular. "CCO style" means this format, not CCO vocabulary; the genus is whatever the definition supports.
 - **Stated genus kept:** if the DPV definition already states a genus ("Personal Data that…"), the rewrite must keep it; the script checks this.
 - **Missing genus supplied:** many DPV definitions are verb phrases with no genus ("to gather data from someone"). The LLM supplies the genus the definition implies and flags it. This is the one exception to "add no information."
@@ -109,16 +99,16 @@ This follows the course's Project 3 method (augment with definitions → enrich 
 
 ## Mappings and axioms
 
-**Decided: the mapping relation is always `rdfs:subClassOf`; the LLM chooses only the target.**
+**Mapping relation is always `rdfs:subClassOf`; the LLM chooses only the target.**
 DPV is a domain ontology, CCO is mid-level and BFO is upper-level, so DPV classes sit *under* their BFO/CCO categories rather than matching them exactly. Equivalence would claim too much (every information content entity would be DPV Data) and an equivalence error does more damage, since it applies in both directions. Parthood relates individuals, not kinds, so it is not a mapping relation. The genus–differentia form already implies subsumption: "Collect is an activity that…" says Collect is a kind of activity. If no target fits, the class is held for review rather than given a weaker relation.
 
-**Decided: Sonnet is the primary 2b run; Haiku is kept as a comparison.**
+**Sonnet is the primary 2b run; Haiku is kept as a comparison.**
 Both mapped all 16 classes using the same 2a rewrites, so the model is the only difference.
 - **Haiku** wavered between generically dependent continuant and information content entity for near-identical Data definitions (confidences tied at 0.5), placed Observed Data too specifically (Measurement Information Content Entity), and once ranked a lower-confidence choice first.
 - **Sonnet** placed every Data class under information content entity (0.7–0.8) and every Processing class under process (0.8–0.85), consistently.
 - Caveat: higher confidence is not better evidence. Haiku gave Processing 0.5 because its definition is circular; Sonnet gave it 0.85 without noting the circularity. The stronger model gave steadier answers, not better-grounded ones.
 
-**Decided: the anchors are accepted.**
+**Anchors are accepted.**
 - `dpv:Processing rdfs:subClassOf bfo:process` (BFO_0000015)
 - `dpv:Data rdfs:subClassOf cco:InformationContentEntity` (ont00000958)
 Both models proposed these as first choices. The decision rests on the reviewer's judgment, since both anchor definitions are thin (Processing's is circular; Data's genus is "broad concept"). The reviewer's decisions and reasons are recorded in `data/review_decisions.csv`.
@@ -134,13 +124,13 @@ Collect, Derive, Infer and Observe were placed under process; Collected, Derived
 **Finding: the mappings converge at the top of BFO/CCO.**
 Nearly every class landed on process or information content entity. In this slice of DPV, the finer distinctions (collected, derived, personal, sensitive, confidential, anonymised) are history or status, not different kinds, so the substrate adds rigor mainly through the activity/information boundary rather than through fine-grained placement. The exceptions worth noting were second choices of Descriptive Information Content Entity (Observed Data, Personal Data).
 
-**Decided: definition quality is reviewed by hand at this sample size.**
-With 16 classes, every definition can be read directly. At scale this would become a deterministic profiling step (Project 4's QC queries). One query is kept as evidence: `no_self-referential_def.rq` flags up to ~160 of DPV's definitions as containing their own label. That is an upper bound, since a substring check also matches short labels inside other words, and it misses variants (derive / derivative).
+**Definition quality is reviewed by hand at this sample size.**
+With 16 classes, every definition can be read directly. At scale this would become a deterministic profiling step (Project 4's QC queries). One query is kept as evidence: `no_self-referential_def.rq` flags up to ~160 of DPV's definitions as containing their own label. It is unclear how much this would actually improve definitions, since a substring check also matches short labels inside other words, and it misses variants (derive / derivative).
 
-**Decided: every proposal is stored as a mapping record, using SSSOM field names.**
+**Every proposal is stored as a mapping record.**
 A record holds the subject, object, relation, confidence, justification, and status. The records are the decision log; the bridge is the short list of decisions.
 
-**Decided: record status values.**
+**Record status values.**
 - `accepted` – an anchor the reviewer approved. Only these go into the bridge.
 - `test` – a proposal for a class under an existing anchor. Not added to the bridge; compared with the placement the reasoner infers.
 - `held` – needs review (conflict, "none fits", invalid target, or a failed LLM call).
@@ -148,19 +138,16 @@ A record holds the subject, object, relation, confidence, justification, and sta
 
 New classes under an existing anchor never change the bridge; they become tests. The bridge grows only when a new root (e.g., Purpose) is reviewed and accepted as a new anchor.
 
-**Decided: accepted mappings become axioms in a separate bridge file (`bridge.ttl`). DPV, BFO and CCO are never edited.**
+**Accepted mappings become axioms in a separate bridge file (`bridge.ttl`). DPV, BFO and CCO files are never edited.**
 The bridge holds only our own commitments, in one place. The source ontologies can be updated without touching our work.
 
-**Decided: one enrichment axiom: Collected Data is the output of some Collect.**
-Subclass links say Collected Data is a kind of data, but they cannot tell it apart from its sibling classes such as Derived Data. This axiom adds what makes it *collected*. DPV's own definition already says this ("Data that has been obtained by collecting it from a source"), so the axiom puts DPV's definition into logic rather than adding something new. It is a necessary condition only, not a full definition, so the reasoner will not classify other things into Collected Data. It lives in a clearly labeled section of the bridge file, apart from the mappings.
+**No enrichment axioms in the bridge.**
+An earlier version hand-wrote one (`Collected Data ⊑ is output of some Collect`). Removed: it skipped the records, intake and review that every other bridge axiom goes through, and the positive test passes without it. Future work: generate these axioms systematically with the Project 5 step and review them like the anchors.
 
 **Finding: CCO's "is output of" (ont00001816) says two different things.**
 - Its **written definition** says the output must be an independent continuant (a material thing such as a disk or document), which would exclude information.
 - Its **formal domain** (the axiom the reasoner uses) allows specifically dependent continuants, generically dependent continuants (where information content entities sit), or independent continuants that are not spatial regions.
-So a reasoner accepts "Collected Data is the output of some Collect," while a person reading the definition would reject it. A likely explanation is that the relation is a subproperty of BFO's "participates in," and BFO 2020 lets dependent continuants participate in processes, so the domain was widened but the definition text was not updated (unconfirmed). This is the "definition layer vs constraint layer" drift, inside a mature ontology.
-
-**Decided: follow the formal domain and use "is output of" directly.**
-The enrichment axiom is `Collected Data ⊑ is output of some Collect`. The written definition would call for a longer chain (the data depends on a bearer that is the output of Collect). The project's goal is the pipeline, not the modeling, so the simpler form is used and the mismatch is recorded above as a finding.
+So a reasoner would accept "Collected Data is the output of some Collect," while a person reading the definition would reject it. A likely explanation is that the relation is a subproperty of BFO's "participates in," and BFO 2020 lets dependent continuants participate in processes, so the domain was widened but the definition text was not updated (unconfirmed). This is the "definition layer vs constraint layer" drift, inside a mature ontology.
 
 ---
 
@@ -209,7 +196,7 @@ ELK is fast but skips axioms outside OWL 2 EL, including one BFO axiom on contin
 Its outputs are committed, so every build gives the same result and needs no API key.
 
 **Decided: CI runs every step except the LLM, following the Project 4 pattern.**
-In Project 4, adding a new data file triggered the whole pipeline (ETL, RDF build, SPARQL QC, SHACL). Here, adding a new batch of LLM proposals to `data/proposals/` triggers the deterministic steps (proposals → mapping records → bridge axioms) and then the checks (SHACL, reasoner, SPARQL QC). Only the LLM call itself stays outside CI.
+In Project 4, adding a new data file triggered the whole pipeline (ETL, RDF build, SPARQL QC, SHACL). Here, adding a new batch of LLM proposals to `data/batches/` triggers the deterministic steps (batches + review decisions → mapping records → SHACL intake → bridge) and then the checks (reasoner, comparison). Only the LLM call itself stays outside CI.
 
 **Decided: follow the Project 4 conventions for checks.**
 - Each SPARQL QC query is its own `.rq` file that **returns the offending items**; an empty result means the check passes.
