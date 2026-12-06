@@ -8,18 +8,11 @@
 <https://example.org/ontology-tradecraft/p6/bridge> a owl:Ontology ;
     rdfs:comment "Bridge between DPV 2.3 and BFO 2020 / CCO 2026-08-13. Contains only accepted anchor mappings (generated from mappings.ttl) and one labeled enrichment axiom. DPV, BFO and CCO are not edited." .
 
-dpv-owl:CollectedData rdfs:subClassOf _:N1bb7660a09474edc8115e14253f701cc .
+dpv-owl:CollectedData rdfs:subClassOf _:Ne84ed819c7024823a74f71bf63e541a5 .
 
 dpv-owl:Data rdfs:subClassOf cco:ont00000958 .
 
 dpv-owl:Processing rdfs:subClassOf obo:BFO_0000015 .
-
-[] a owl:Axiom ;
-    owl:annotatedProperty rdfs:subClassOf ;
-    owl:annotatedSource dpv-owl:Processing ;
-    owl:annotatedTarget obo:BFO_0000015 ;
-    p6:axiom_role "mapping" ;
-    p6:from_record p6:mapping_Processing .
 
 [] a owl:Axiom ;
     owl:annotatedProperty rdfs:subClassOf ;
@@ -29,13 +22,20 @@ dpv-owl:Processing rdfs:subClassOf obo:BFO_0000015 .
     p6:from_record p6:mapping_Data .
 
 [] a owl:Axiom ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource dpv-owl:Processing ;
+    owl:annotatedTarget obo:BFO_0000015 ;
+    p6:axiom_role "mapping" ;
+    p6:from_record p6:mapping_Processing .
+
+[] a owl:Axiom ;
     rdfs:comment "Collected Data is the output of some Collect. Formalizes DPV's own definition ('Data that has been obtained by collecting it from a source')." ;
     owl:annotatedProperty rdfs:subClassOf ;
     owl:annotatedSource dpv-owl:CollectedData ;
-    owl:annotatedTarget _:N1bb7660a09474edc8115e14253f701cc ;
+    owl:annotatedTarget _:Ne84ed819c7024823a74f71bf63e541a5 ;
     p6:axiom_role "enrichment" .
 
-_:N1bb7660a09474edc8115e14253f701cc a owl:Restriction ;
+_:Ne84ed819c7024823a74f71bf63e541a5 a owl:Restriction ;
     owl:onProperty cco:ont00001816 ;
     owl:someValuesFrom dpv-owl:Collect .
 
