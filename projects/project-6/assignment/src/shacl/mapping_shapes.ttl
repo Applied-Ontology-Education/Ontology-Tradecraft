@@ -1,0 +1,58 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix p6:   <https://example.org/ontology-tradecraft/p6#> .
+
+# Intake check for mapping records: every LLM proposal must pass before anything is built from it.
+
+p6:MappingRecordShape a sh:NodeShape ;
+    sh:targetClass p6:MappingRecord ;
+
+    # Rule 1: names exactly one DPV class
+    sh:property [
+        sh:path p6:subject_id ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://w3id.org/dpv/owl#" ;
+        sh:message "Rule 1: a record must name exactly one DPV class." ] ;
+
+    # Rule 2: has exactly one valid status
+    sh:property [
+        sh:path p6:status ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "accepted" "test" "held" "rejected" ) ;
+        sh:message "Rule 2: status must be exactly one of accepted, test, held, rejected." ] ;
+
+    # Rule 4: the relation is always subClassOf
+    sh:property [
+        sh:path p6:predicate_id ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue rdfs:subClassOf ;
+        sh:message "Rule 4: the mapping relation must be rdfs:subClassOf." ] ;
+
+    # Rule 3a: a proposed target must be on the closed list, with at most one first choice
+    sh:property [
+        sh:path p6:object_id ;
+        sh:maxCount 1 ;
+        sh:class p6:AllowedTarget ;
+        sh:message "Rule 3: the proposed target must be on the closed target list." ] ;
+
+    # Rule 3b: confidence, when present, is a number between 0 and 1
+    sh:property [
+        sh:path p6:confidence ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ; sh:maxInclusive 1 ;
+        sh:message "Rule 3: confidence must be a single number between 0 and 1." ] ;
+
+    # Rule 3c: accepted and test records must carry a target, a confidence and a rationale
+    # (held and rejected records may lack them)
+    sh:or (
+        [ sh:path p6:status ; sh:in ( "held" "rejected" ) ]
+        [ sh:and (
+            [ sh:path p6:object_id ; sh:minCount 1 ]
+            [ sh:path p6:confidence ; sh:minCount 1 ]
+            [ sh:path p6:mapping_justification ; sh:minCount 1 ; sh:minLength 1 ]
+        ) ]
+    ) ;
+    sh:message "Rule 3: accepted and test records need a target, a confidence and a rationale." .

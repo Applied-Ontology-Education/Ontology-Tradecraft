@@ -4,38 +4,41 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix p6: <https://example.org/ontology-tradecraft/p6#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/ontology-tradecraft/p6/bridge> a owl:Ontology ;
-    rdfs:comment "Bridge between DPV 2.3 and BFO 2020 / CCO 2026-08-13. Contains only accepted anchor mappings (generated from mappings.ttl) and one labeled enrichment axiom. DPV, BFO and CCO are not edited." .
+    rdfs:comment "Bridge between DPV 2.3 and BFO 2020 / CCO 2026-08-13. Contains only accepted mappings (generated from validated mapping records) and one labeled enrichment axiom. DPV, BFO and CCO are not edited." .
 
-dpv-owl:CollectedData rdfs:subClassOf _:Ne84ed819c7024823a74f71bf63e541a5 .
+dpv-owl:CollectedData rdfs:subClassOf _:Nf2bcbaaacbea46aa93c1a3b2866c3e54 .
 
 dpv-owl:Data rdfs:subClassOf cco:ont00000958 .
 
 dpv-owl:Processing rdfs:subClassOf obo:BFO_0000015 .
 
 [] a owl:Axiom ;
+    rdfs:comment "Collected Data is the output of some Collect. Formalizes DPV's own definition ('Data that has been obtained by collecting it from a source')." ;
     owl:annotatedProperty rdfs:subClassOf ;
-    owl:annotatedSource dpv-owl:Data ;
-    owl:annotatedTarget cco:ont00000958 ;
-    p6:axiom_role "mapping" ;
-    p6:from_record p6:mapping_Data .
+    owl:annotatedSource dpv-owl:CollectedData ;
+    owl:annotatedTarget _:Nf2bcbaaacbea46aa93c1a3b2866c3e54 ;
+    p6:axiom_role "enrichment" .
 
 [] a owl:Axiom ;
     owl:annotatedProperty rdfs:subClassOf ;
     owl:annotatedSource dpv-owl:Processing ;
     owl:annotatedTarget obo:BFO_0000015 ;
     p6:axiom_role "mapping" ;
+    p6:confidence 0.85 ;
     p6:from_record p6:mapping_Processing .
 
 [] a owl:Axiom ;
-    rdfs:comment "Collected Data is the output of some Collect. Formalizes DPV's own definition ('Data that has been obtained by collecting it from a source')." ;
     owl:annotatedProperty rdfs:subClassOf ;
-    owl:annotatedSource dpv-owl:CollectedData ;
-    owl:annotatedTarget _:Ne84ed819c7024823a74f71bf63e541a5 ;
-    p6:axiom_role "enrichment" .
+    owl:annotatedSource dpv-owl:Data ;
+    owl:annotatedTarget cco:ont00000958 ;
+    p6:axiom_role "mapping" ;
+    p6:confidence 0.8 ;
+    p6:from_record p6:mapping_Data .
 
-_:Ne84ed819c7024823a74f71bf63e541a5 a owl:Restriction ;
+_:Nf2bcbaaacbea46aa93c1a3b2866c3e54 a owl:Restriction ;
     owl:onProperty cco:ont00001816 ;
     owl:someValuesFrom dpv-owl:Collect .
 
