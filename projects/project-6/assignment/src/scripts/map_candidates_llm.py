@@ -79,7 +79,17 @@ def ask_llm(client, prompt):
     )
     text = "".join(b.text for b in msg.content if b.type == "text").strip()
     text = re.sub(r"^```(?:json)?|```$", "", text).strip()
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # The model sometimes writes a sentence before the JSON: take the outermost {...} block.
+        start, end = text.find("{"), text.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(text[start:end + 1])
+            except json.JSONDecodeError:
+                pass
+        raise ValueError(f"no JSON in reply (stop_reason={msg.stop_reason}): {text[:400]!r}")
 
 def main():
     df = pd.read_csv(IN_CSV)
