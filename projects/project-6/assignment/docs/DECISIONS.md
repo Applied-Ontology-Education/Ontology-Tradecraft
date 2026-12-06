@@ -1,9 +1,3 @@
-# Decisions
-
-**Decided** = settled. **Planned** = the current plan, to confirm when we get there. **Open** = not yet decided.
-
----
-
 ## Sources
 
 **DPV version 2.3, OWL version (not the SKOS version).**
@@ -56,7 +50,10 @@ The sample is a test set, not a representative slice of DPV. Classes not in the 
 Left out on purpose: Profiling (a loaded term that would distract from the project's focus).
 
 **Map only what the reasoner cannot already place.**
-Every proposal gets one question: is this placement already entailed by DPV + CCO + the bridge? If yes, the proposal is checked against it (confirmed or conflict). If no, it becomes a new mapping. Where DPV's hierarchy is strong, this means only the branch tops are mapped (Processing → process; Data → information content entity), and every class below is confirmed through DPV's own hierarchy. Where a source's hierarchy is weak or missing, more classes become new mappings. Nothing has to be chosen in advance.
+Every proposal gets one question: is this placement already entailed by DPV + CCO + the bridge? If yes, the proposal is checked against it (confirmed or conflict). If no, it becomes a new mapping. Where DPV's hierarchy is uniform, only the branch tops are mapped (Processing → process; Data → information content entity) and every class below is confirmed through DPV's own hierarchy. Nothing is chosen in advance.
+
+**Branches that mix kinds are mapped class by class.**
+Some DPV branches mix kinds under one parent (Organisational Measure holds activities such as Audit and documents such as Notice). A proposal can mark such a class "no single placement": it is not mapped itself, and each class below it is mapped on its own.
 
 **LLM proposes placements without seeing DPV's hierarchy.**
 If the LLM can see DPV's parent classes, it mostly repeats them, and agreement means nothing. Working from definitions only, its proposals are an independent check against where DPV's hierarchy places each class.
@@ -137,15 +134,16 @@ A record holds the subject, object, relation, confidence, justification and the 
 - `new` – the reasoner cannot place the class yet; the proposal becomes a bridge axiom. If a class and its ancestor are both unplaced, only the topmost is added; the class below is then checked on the next pass.
 - `conflict` – the reasoner places the class elsewhere, or the bridge makes a class unsatisfiable. The build fails.
 - `held` – the LLM gave no usable answer, or the class sits under one that did not. The build fails; a person decides.
+- `not mapped` – the class is marked "no single placement"; the classes below it are mapped individually.
 
 **New mappings become axioms in a separate bridge file (`bridge.ttl`). DPV, BFO and CCO files are never edited.**
 The bridge is generated from the batches on every run and committed. CI checks that the committed bridge matches what the batches produce, so it cannot be edited by hand.
 
 **Review happens in the pull request.**
-A batch arrives as a pull request. If it adds new mappings, the bridge diff shows exactly which axioms. Merging accepts them; not merging rejects them. To change a target, edit that row in the batch file; git keeps the history.
+A batch arrives as a pull request. Proposals the reasoner already places need no review. If a batch adds new mappings, the bridge diff shows exactly which axioms; merging accepts them, not merging rejects them. To change a target, edit that row in the batch file; git keeps the history.
 
 **No enrichment axioms in the bridge.**
-An earlier version hand-wrote one (`Collected Data ⊑ is output of some Collect`). Removed: it skipped the records, intake and review that every other bridge axiom goes through, and the positive test passes without it. Future work: generate these axioms systematically with the Project 5 step and review them like the anchors.
+An earlier version hand-wrote one (`Collected Data ⊑ is output of some Collect`). Removed: it skipped the records, intake and review that every other bridge axiom goes through, and the positive test passes without it. Future work: generate these axioms systematically with the Project 5 step and send them through the same gate.
 
 **Finding: CCO's "is output of" (ont00001816) says two different things.**
 - Its **written definition** says the output must be an independent continuant (a material thing such as a disk or document), which would exclude information.
@@ -156,7 +154,7 @@ So a reasoner would accept "Collected Data is the output of some Collect," while
 
 ## Validation
 
-**Pipeline order: records → SHACL intake check → classify (reason, sort the outcomes, build the bridge).**
+**The pipeline order is records → SHACL intake check → classify (reason, sort the outcomes, build the bridge).**
 The intake check runs on every proposal before anything is built from it. It checks form, not correctness. Four rules, all violations (the pipeline stops):
 1. Each record names exactly one DPV class.
 2. The relation is rdfs:subClassOf.
@@ -164,7 +162,7 @@ The intake check runs on every proposal before anything is built from it. It che
 4. An answered proposal has a target, a confidence between 0 and 1, and a rationale.
 A low-confidence warning was considered and dropped: confidence is already in the records, and with 16 proposals every one is read directly. At scale it would be worth adding.
 
-**Decided: two layers of checks.**
+**Two layers of checks.**
 SHACL checks that each mapping record is well formed (the input format). The reasoner places each class and checks that the bridge does not contradict BFO, CCO or DPV.
 
 **Result: green.** On the real data the intake check conforms, ELK finds no unsatisfiable classes, 2 proposals become new mappings (Processing, Data) and the other 14 are confirmed, all exact. Run against the Haiku proposals, the same 2 mappings result, and the confirmed proposals split 8 exact, 5 more general and 1 more specific, which shows the comparison can tell the cases apart.
@@ -185,10 +183,10 @@ Note: a failing check is a signal, not a lock; GitHub only blocks the merge if b
 
 **Result: CI is green.** `.github/workflows/project6-tests.yml` runs the pipeline and the negative-fixture check on every push touching Project 6 (first run: 48 seconds). No API key is used.
 
-**Decided: the reasoner shows coherence, not correctness.**
+**The reasoner shows coherence, not correctness.**
 A wrong mapping that contradicts nothing will pass. The blind comparison and the pull-request review exist to catch those.
 
-**Decided: permanent test fixtures, including ones that are supposed to fail.**
+**Permanent test fixtures, including ones that are supposed to fail.**
 A known-good set (should pass), a malformed record (SHACL should reject it), and a well-formed but contradictory mapping, Collect as an information entity (the reasoner should flag Collect as unsatisfiable). The failing tests prove the checks still work.
 
 **Open: which reasoner.**
@@ -198,32 +196,32 @@ ELK is fast but skips axioms outside OWL 2 EL, including one BFO axiom on contin
 
 ## LLM and automation
 
-**Decided: the LLM runs locally, never in CI.**
+**LLM runs locally, never in CI.**
 Its outputs are committed, so every build gives the same result and needs no API key.
 
-**Decided: CI runs every step except the LLM, following the Project 4 pattern.**
+**CI runs every step except the LLM, following the Project 4 pattern.**
 In Project 4, adding a new data file triggered the whole pipeline (ETL, RDF build, SPARQL QC, SHACL). Here, adding a new batch of LLM proposals to `data/batches/` triggers the deterministic steps (batches → mapping records → SHACL intake → classify and build the bridge). Only the LLM call itself stays outside CI.
 
-**Decided: follow the Project 4 conventions for checks.**
+**Follow the Project 4 conventions for checks.**
 - Each SPARQL QC query is its own `.rq` file that **returns the offending items**; an empty result means the check passes.
 - Queries live in `src/sparql/` (split into `extract/` and `qc/`); SHACL shapes in `src/shacl/`, matching the course's folder names.
 - The QC and SHACL runner scripts are reused from Project 4 where possible.
 
-**Decided: LLM outputs are committed, unlike other generated files.**
+**LLM outputs are committed, unlike other generated files.**
 Rerunning the LLM gives different answers, so its outputs cannot be regenerated. They are inputs to the checks, not throwaway results.
 
 ---
 
 ## Punning
 
-**Decided: the project maps DPV's classes only.**
+**Project maps DPV's classes only.**
 DPV sometimes uses the same IRI as both a class and an individual. For example, Collect is a subclass of Obtain and also an individual of type Processing, so that policies can name "Collect" as a value. This project maps the class side. The OWL version is used for reasoning; DPV's SKOS version serves the labeling use.
 
 ---
 
 ## Environment
 
-**Decided: a fresh virtual environment with Python 3.14 and three pinned packages (rdflib, pyshacl, anthropic).**
+**Fresh virtual environment with Python 3.14 and three pinned packages (rdflib, pyshacl, anthropic).**
 Installing only what this project needs keeps `requirements.txt` honest, and it mirrors CI, which starts from an empty machine.
 
 ---
