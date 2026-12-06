@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 3a: turn the LLM proposals into mapping records (the input to the intake check).
 
-Input:   data/mapping_candidates.csv     (Stage 2b output; primary run is Sonnet)
+Input:   data/batches/*.csv              every round of LLM proposals (batch_01 = the first 16; later rounds added as new files)
          data/review_decisions.csv       (the reviewer's decisions: accept / hold / reject, with notes)
          data/target_list.csv            (closed target list)
 Outputs: src/ontology/mappings.ttl       one record per DPV class, with a status
@@ -20,7 +20,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
 
 ROOT     = Path(__file__).resolve().parent.parent.parent       # projects/project-6/assignment
-IN_CSV   = ROOT / "data" / "mapping_candidates.csv"
+BATCHES  = ROOT / "data" / "batches"
 REVIEW   = ROOT / "data" / "review_decisions.csv"
 TARGETS  = ROOT / "data" / "target_list.csv"
 MAPPINGS = ROOT / "src" / "ontology" / "mappings.ttl"
@@ -49,7 +49,15 @@ def status_for(dpv_iri, llm_status, review):
     return "test" if llm_status == "ok" else "held"
 
 def main():
-    df = pd.read_csv(IN_CSV)
+    # Every round of proposals: each file in data/batches/ is one batch
+    batch_files = sorted(BATCHES.glob("*.csv"))
+    if not batch_files:
+        raise SystemExit(f"[mappings] no proposal batches found in {BATCHES}")
+    df = pd.concat([pd.read_csv(f) for f in batch_files], ignore_index=True)
+    dupes = df["dpv_iri"][df["dpv_iri"].duplicated()].unique()
+    if len(dupes):
+        raise SystemExit(f"[mappings] a class is proposed more than once (one record per class): {list(dupes)}")
+    print(f"[mappings] read {len(batch_files)} batch file(s): {', '.join(f.name for f in batch_files)}")
     review = load_review()
     unknown = set(review) - set(df["dpv_iri"])
     if unknown:
