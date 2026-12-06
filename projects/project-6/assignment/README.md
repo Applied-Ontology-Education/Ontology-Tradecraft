@@ -1,0 +1,86 @@
+# ARM-CCO Exploration Project
+
+## Background
+
+### What is BIBFRAME?
+BIBFRAME (Bibliographic Framework) is a linked data model built to replace MARC, a text-based format designed for printing catalog cards. BIBFRAME is expressed in RDF and published as an OWL ontology (Library of Congress, 2026). It separates a resource into a Work, the abstract content (e.g., the novel Pride and Prejudice), an Instance, a specific published form of that content (e.g. a 2009 Penguin Classics paperback), and an Item, a single copy held by a library. According to the BIBFRAME primer, BIBFRAME has few formal constraints on purpose, because stricter definitions caused unwanted inferences and slowed adoption (Library of Congress, 2026).
+
+### What is BIBFRAME-ARM Extension?
+BIBFRAME was intentionally built to be general, and it leaves out much of what many GLAM (Gallery, Library, Archive, and Museum) institutions need to record, such as bindings, ownership history, exhibitions and detailed measurements. The Art and Rare Materials BIBFRAME Ontology Extension (ARM) intends to address these gaps by adding classes and properties that extend the BIBFRAME ontology (ARM BIBFRAME Extension Task Force, 2021a). 
+
+Relevant to this project, measurement is one of ARM's modeling areas. Library catalog records have traditionally recorded dimensions as one text string (e.g., "24 cm") and BIBFRAME retains this way of recording. ARM instead recommends the recording of each dimension as its own measurement with a value, a unit and the dimension measured, and groups related measurements together (e.g., a painting measured with and without its frame) (ARM BIBFRAME Extension Task Force, 2021a).
+
+### ARM Position Paper v2 (Unpublished as of 2026-12-06)
+
+In 2026, the ARM Technical Subteam started to work on a position paper to guide the next revision of ARM (ARM Technical Subteam, 2026). Currently, it has not been published. The paper argues that ARM's main role is to be a BIBFRAME extension and should fill its gaps for art and rare materials and, most importantly, avoid remodeling general patterns that existing ontologies already cover.
+
+The paper makes three points that are relevant to this project (ARM Technical Subteam, 2026):
+1. ARM 1.0 built its own models for generic patterns such as measurement. The paper calls this approach "suboptimal."
+2. BIBFRAME's measurement support is limited: "BIBFRAME provides bf:Dimensions as a literal-valued property and little else."
+3. Measurement is a generic pattern, and ARM should reuse an established model for it: "ARM could define its own measurement vocabulary. It should not."
+
+## Problem Statement
+ARM 1.0 uses its own measurement model. The v2 position paper calls this approach "suboptimal" because it "fails to leverage work that has been done in upper-level and related domain models" (ARM Technical Subteam, 2026). The paper recommends reusing an established measurement model instead. It also warns that reuse is all or nothing: "There is no partial commitment to the affected resources" (ARM Technical Subteam, 2026). However, the draft does not yet test whether an outside model can actually represent ARM's measurement data, or what adopting one would cost. An internal response to the paper asks for this test, using ARM's existing measurement examples (Dobbs, 2026).
+
+## Purpose of the Project
+
+This project tests one candidate, CCO, against ARM's measurement model. It uses the tools from earlier projects (LLM-assisted mapping, OWL reasoning, SHACL validation, SPARQL quality checks and CI automation) to answer three questions:
+1. **Alignment (RQ1):** Which ARM measurement terms have a CCO counterpart, and how close is each match?
+2. **Coverage (RQ2):** Can CCO represent ARM's measurement examples without losing information?
+3. **Commitment (RQ3):** What does linking ARM to CCO commit ARM to, and does the result stay logically consistent?
+
+## Scope
+This project is an exploratory attempt. It tests one outside model against one ARM module using a small set of examples, so its findings show where problems are likely to appear. They are not enough to settle whether ARM should adopt CCO.
+
+**In scope**
+- ARM 1.0's measurement terms (3 classes, 9 properties), including the physical presentation terms added in version 1.0
+- CCO's measurement pattern (Information Entity Ontology and Units of Measure Ontology), with BFO as CCO's upper ontology
+- A small set of test records based on the measurement examples in the ARM implementation guidelines
+
+**Out of scope**
+- Other outside models, including Gist, which the position paper recommends. QUDT appears only as the unit URIs already used in ARM's examples. It is not evaluated as a model.
+- Other ARM modules (events, bindings, typing, items)
+- Full BIBFRAME integration
+- Large-scale or real catalog data
+- A recommendation on whether ARM should adopt CCO
+
+## Plan
+|#|Step|Reference Project|What does it do|Purpose|
+|--|--|--|--|--|
+|1|Set up|P4|Create folders, copy CCO merged ttl file from P4, convert the ARM 1.0 ontology (`arm_1.0.rdf`) to ttl, write requirements.txt|Set up necessary files|
+|2|Test Records|P2|Write the guidelines' measurement examples in ttl|ARM data prep|
+|3|Terms|P3, P5|List the 12 ARM measurement terms (3 classes, 9 properties) and the CCO/BFO terms from the P4 measurement design pattern with labels and definitions in CSV|Defines the comparison set; prep for Step 4 and Step 5|
+| 4 | Hand mapping | P3 | I decide each ARM → CCO correspondence and write it two ways: SKOS links only, and OWL axioms | Answers RQ1 (Alignment); sets up the commitment test |
+| 5 | LLM definitions and candidate mappings | P5 | The LLM rewrites each ARM definition in CCO form ("An X is a Y that Z"), picks a parent class, and proposes a CCO match with a rationale; I review each one | The LLM's proposals are compared with my hand mapping in Step 4 |
+| 6 | Reason | P3, P5 | Merge ARM + CCO + test records with each mapping version; run HermiT and ELK; check consistency and list new inferences | Answers RQ3 (Commitment); tests the paper's "no partial commitment" warning on real data |
+| 7 | Transform | P4 | Convert the test records into the CCO measurement pattern | Shows whether CCO can model ARM's data and where it cannot |
+| 8 | Validate | P4 | Run SHACL and SPARQL queries that detect information loss | Answers RQ2 (Coverage) |
+| 9 | CI | P4 | GitHub Actions reruns the reasoner (done it before), SHACL and SPARQL on every push | Results can be reproduced; CI included |
+| 10 | Write-up and Deliverable | P5 | Mapping table, LLM vs. hand comparison, coverage table, reasoner findings, issues, future work, pull request, video | The deliverable; video recording |
+
+## Issues Encountered
+
+## Limitations
+- Four test examples, all taken from the ARM implementation guidelines; not real catalog data.
+
+## Future Work
+To be filled in as the project progresses.
+
+## Tools Used
+
+## Consulted Sources
+ARM BIBFRAME Extension Task Force. (n.d.). *Version 1.0 of the Art and Rare Materials (ARM) BIBFRAME ontology extensions*. https://art-and-rare-materials-bf-ext.github.io/arm/v1.0/
+
+ARM BIBFRAME Extension Task Force. (2021a). *Art and Rare Materials BIBFRAME ontology extension version 1.0: Implementation guidelines*. https://github.com/Art-and-Rare-Materials-BF-Ext/arm/tree/master/v1.0
+
+ARM BIBFRAME Extension Task Force. (2021b). *Art and Rare Materials core ontology* (Version 1.0) [Ontology]. https://w3id.org/arm/ontology/1.0/
+
+ARM Technical Subteam. (2026). *ARM as a BIBFRAME extension: Position paper for discussion* [Unpublished manuscript].
+
+Basic Formal Ontology. (2020). *BFO 2020* [Ontology]. http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
+
+Common Core Ontologies. (2024). *Common Core Ontologies merged* (Version 2.0) [Ontology]. https://github.com/CommonCoreOntology/CommonCoreOntologies
+
+Dobbs, Z. (2026, September 10). *Thoughts and questions on the "ARM as a BIBFRAME extension" position paper* [Unpublished manuscript].
+
+Library of Congress. (2026, September 2). *BIBFRAME primer*. https://bibframe.org/docs/view/documentation-bf-primer/index.md
