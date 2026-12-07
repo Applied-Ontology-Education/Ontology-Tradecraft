@@ -66,4 +66,4 @@ docs/       DECISIONS.md: decisions, findings and open items
 
 Design decisions, results, findings and open items are in `docs/DECISIONS.md`.
 
-[AI use: a sentence in your own words on how an LLM was used in building this project.]
+AI Use: Claude Opus 5.5 was used to brainstorm, write code, troubleshoot, and run tests through the build of this project.
