@@ -61,6 +61,13 @@ This project is an exploratory attempt. It tests one outside model against one A
 | 10 | Write-up and Deliverable | P5 | Mapping table, LLM vs. hand comparison, coverage table, reasoner findings, issues, future work, pull request, video | The deliverable; video recording |
 
 ## Issues Encountered
+Some important issues found while writing the test records:
+1. **ARM cannot link measurements of the same dimension.** `arm:measures` points to a general AAT concept ("height"), not to the object's own height. So two groups recording the same height (cm vs. in in ex0 and ex1; rounded 40 cm vs. exact 39.5 cm in bein2) appear unrelated in the data.
+2. **ARM's guidance on physical presentation is inconsistent.** The guidelines record "with frame" as free text, although ARM 1.0 defines `arm:hasPhysicalPresentation`. The property's definition and the MeasurementGroup definition disagree on where it belongs, and ARM's vocabulary lacks terms such as "framed" or "mounted."
+3. **The guidelines' examples are unreliable as published.** They do not parse, use non-existent terms (`bf:measures`) and mislabel width as height.
+4. **Actual catalog data is not explicit in some of its measurement** MARC records does not explicitly say what is measured or whether two values describe the same dimension (bein1, bein2). We can infer it from images or common sense.
+
+Detailed notes on every correction and modeling choice are in the header comments of each test file in `src/data/`.
 
 ## Limitations
 - Four test examples, all taken from the ARM implementation guidelines.
