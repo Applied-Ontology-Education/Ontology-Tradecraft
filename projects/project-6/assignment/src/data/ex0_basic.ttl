@@ -1,0 +1,70 @@
+@prefix arm:  <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:   <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix aat:  <http://vocab.getty.edu/aat/> .
+@prefix unit: <http://qudt.org/vocab/unit#> .
+@prefix ex:   <https://example.org/arm-test/> .
+
+# Example 0: Basic measurement example
+# Source: ARM 1.0 Implementation Guidelines, Measurements section, pp. 20-21
+
+# Changes from the guidelines' version, so the file parses and can be tested:
+# - Added @prefix declarations (the guidelines' snippet has none).
+# - Renamed resources with the ex: prefix and an "instance0_" stem so names
+#   stay unique when all example files are merged.
+# - Removed "bf:title :title2": it points to a title that is never defined,
+#   and titles are outside this project's scope.
+# - Added rdfs:label for readability and because the SHACL shapes check labels.
+# - Syntax as printed in the PDF corrected.
+# - Typed values as numbers ("117"^^xsd:decimal) instead of plain strings.
+# - Measurement 4 corrected to width (aat:300055647); the guidelines label it
+#   height, but group 2 would otherwise have two heights and no width.
+# - Kept as published: 80.6 cm = 31.7 in, but the inch width is 34.
+#   The two groups do not describe the same object consistently; ARM cannot
+#   express that groups 1 and 2 are the same dimensions in different units.
+
+
+# The resource being measured
+ex:instance0 a bf:Instance ;
+    rdfs:label "Basic example instance" ;
+    arm:hasMeasurementGroup ex:instance0_group1 , ex:instance0_group2 .
+
+# Group 1: measurements in centimeters
+ex:instance0_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:instance0 ;
+    arm:hasMeasurement ex:instance0_m1 , ex:instance0_m2 .
+
+# Group 2: measurements in inches
+ex:instance0_group2 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:instance0 ;
+    arm:hasMeasurement ex:instance0_m3 , ex:instance0_m4 .
+
+# Measurement 1: height in centimeters
+ex:instance0_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:instance0_group1 ;
+    arm:measures aat:300055644 ;              # AAT: height
+    rdf:value "117"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Measurement 2: width in centimeters
+ex:instance0_m2 a arm:Measurement ;
+    arm:isMeasurementOf ex:instance0_group1 ;
+    arm:measures aat:300055647 ;              # AAT: width
+    rdf:value "80.6"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Measurement 3: height in inches
+ex:instance0_m3 a arm:Measurement ;
+    arm:isMeasurementOf ex:instance0_group2 ;
+    arm:measures aat:300055644 ;              # AAT: height
+    rdf:value "46"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .
+
+# Measurement 4: width in inches
+ex:instance0_m4 a arm:Measurement ;
+    arm:isMeasurementOf ex:instance0_group2 ;
+    arm:measures aat:300055647 ;              # AAT: width (guidelines say height)
+    rdf:value "34"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .

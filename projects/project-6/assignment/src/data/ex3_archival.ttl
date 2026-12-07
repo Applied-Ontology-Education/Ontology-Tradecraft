@@ -1,0 +1,54 @@
+@prefix arm:     <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:      <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix aat:     <http://vocab.getty.edu/aat/> .
+@prefix ex:      <https://example.org/arm-test/> .
+
+# Example 3: Archival collection extent with measurements
+# Source: ARM 1.0 Implementation Guidelines, Archives section, pp. 27-28
+
+# Changes from the guidelines' version, so the file parses and can be tested:
+# - Added @prefix declarations.
+# - Renamed resources with the ex: prefix and a "collection1_" stem.
+# - Added ex:collection1 (typed bf:Instance, labeled) and attached the
+#   group (arm:hasMeasurementGroup) and the extent (bf:extent) to it; the
+#   guidelines leave both unattached, but in a real record they always
+#   describe some resource.
+# - Typed the value as a number ("3145"^^xsd:decimal).
+# Kept as published:
+# - Measurement 1 has no arm:measures; the guidelines do not state which
+#   dimension "3145 linear feet" measures.
+# - Measurement 2 has only a label (a transcribed statement of container
+#   counts), with no value, unit or dimension.
+# - Unit aat:300404397 = "linear feet" (AAT: "used to
+#   measure the amount of shelf space occupied by archival materials").
+
+ex:collection1 a bf:Instance ;
+    rdfs:label "Archival collection" ;
+    bf:extent ex:collection1_extent ;
+    arm:hasMeasurementGroup ex:collection1_group1 .
+
+# Measurement group (attached to the collection; missing in the guidelines)
+ex:collection1_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:collection1 ;
+    arm:hasMeasurement ex:collection1_m1 , ex:collection1_m2 .
+
+# Measurement 1: 3145 linear feet; no dimension stated
+ex:collection1_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:collection1_group1 ;
+    arm:hasUnit aat:300404397 ;               # AAT: linear feet
+    rdf:value "3145"^^xsd:decimal ;
+    dcterms:description "1189 cartons, 2691 boxes, 35 flat-boxes, 12 half-boxes, 55 oversized flat-boxes, 11 card-boxes, 9 photo-boxes, 2 cassette-boxes, 36 large map-folders, 10 small map-folders" .
+
+# Measurement 2: transcribed statement only
+ex:collection1_m2 a arm:Measurement ;
+    arm:isMeasurementOf ex:collection1_group1 ;
+    rdfs:label "1189 cartons, 2691 boxes, 35 flat-boxes, 12 half-boxes, 55 oversized flat-boxes, 11 card-boxes, 9 photo-boxes, 2 cassette-boxes, 36 large map-folders, 10 small map-folders" .
+
+# BIBFRAME extent, linked to measurement 1 as in the guidelines
+ex:collection1_extent a bf:Extent ;
+    rdfs:label "3145.0 linear feet (1189 cartons, 2691 boxes, 35 flat-boxes, 12 half-boxes, 55 oversized flat-boxes, 11 card-boxes, 9 photo-boxes, 2 cassette-boxes, 36 large map-folders, 10 small map-folders)" ;
+    bf:relatedTo ex:collection1_m1 .

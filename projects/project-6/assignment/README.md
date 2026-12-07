@@ -37,7 +37,7 @@ This project is an exploratory attempt. It tests one outside model against one A
 **In scope**
 - ARM 1.0's measurement terms (3 classes, 9 properties), including the physical presentation terms added in version 1.0
 - CCO's measurement pattern (Information Entity Ontology and Units of Measure Ontology), with BFO as CCO's upper ontology
-- A small set of test records based on the measurement examples in the ARM implementation guidelines
+- A small set of test records: four measurement examples from the ARM implementation guidelines, plus two real Beinecke Library records
 
 **Out of scope**
 - Other outside models, including Gist, which the position paper recommends. QUDT appears only as the unit URIs already used in ARM's examples. It is not evaluated as a model.
@@ -63,7 +63,8 @@ This project is an exploratory attempt. It tests one outside model against one A
 ## Issues Encountered
 
 ## Limitations
-- Four test examples, all taken from the ARM implementation guidelines; not real catalog data.
+- Four test examples, all taken from the ARM implementation guidelines.
+- Non-physical measurements, such as the font size example in the ARM guidelines (p. 17)
 
 ## Future Work
 To be filled in as the project progresses.
