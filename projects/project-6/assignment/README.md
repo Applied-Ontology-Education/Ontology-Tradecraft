@@ -192,6 +192,30 @@ Step 6 showed that a mapping cannot carry ARM's measurement model into CCO. Step
 - **CCO adds information ARM cannot express.** The reasoner infers that the amulet's height *is measured by* both m1 and m2, so the 40 cm and 39.5 cm values are formally about the same dimension (Issue 1). Each measurement *is about* the object's own height or width, in place of a general AAT concept (Issue 6).
 - **Two things still need ARM data.** Physical presentation and group membership have no workable CCO form, so they stay as ARM statements that CCO does not interpret.
 
+### Validation and coverage (Step 8, RQ2)
+
+**Coverage.** `src/scripts/coverage_table.py` sorts every statement in the two source records by what the transform did with it (`reports/coverage.csv`).
+
+| ARM element | Statements | Coverage | Becomes |
+|---|---|---|---|
+| `arm:Measurement` | 4 | CCO | MICE |
+| `arm:measures` | 4 | CCO | *is a measurement of* the Item's own quality |
+| `arm:hasUnit` | 4 | CCO | carrier *uses measurement unit* |
+| `arm:MeasurementGroup` | 3 | CCO | Descriptive ICE |
+| `arm:hasMeasurementGroup`, `arm:isMeasurementGroupOf` | 6 | CCO | group *is about* the Item |
+| `rdf:value` | 4 | Extension | carrier `ex:hasMeasuredValue` |
+| `arm:hasMeasurement`, `arm:isMeasurementOf` | 8 | ARM data | unchanged (Issue 17) |
+| `arm:hasPhysicalPresentation` | 3 | ARM data | unchanged (Issue 18) |
+| BIBFRAME type, labels, SKOS concept | 6 | Unchanged | unchanged |
+
+Of the 36 measurement statements, 21 (58%) are expressed in CCO, 4 (11%) need the coined value property, and 11 (31%) survive only as ARM data that CCO does not interpret. No statement is lost; ARM's class names are replaced by CCO types.
+
+**SHACL.** `src/shacl/arm_cco_shapes.ttl` encodes the Step 7 decisions as five shapes (measurement, carrier, quality, group, item), adapted from Project 4. Project 4's shapes required the unit and value on the measurement; here they are required on the carrier. Both transformed records conform. The shapes guard against future records or script changes that break the pattern, but they do not detect errors that follow the pattern and are wrong in meaning, such as merging measurements of different objects.
+
+**Round trip.** `src/sparql/roundtrip_values.rq`, run by `src/scripts/run_sparql_qc.py` (adapted from Project 4), checks that every ARM value and unit reaches a carrier with the same value and the matching CCO unit. It returns no rows: all four values and units carried over.
+
+**Answer to RQ2.** CCO 2.2 can represent the two Beinecke records without losing information, but only partly in its own terms: about a third of the measurement statements, physical presentation and group membership, have to stay as ARM data, and the value needs a property CCO does not provide.
+
 ## Issues Encountered
 
 ### Test records (Step 2)
