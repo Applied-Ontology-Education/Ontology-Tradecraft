@@ -1,0 +1,26 @@
+PREFIX dpv-owl: <https://w3id.org/dpv/owl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?class ?label ?definition (GROUP_CONCAT(?parentIRI; separator="|") AS ?parents)
+WHERE {
+  VALUES ?class {
+    dpv-owl:Processing dpv-owl:Data
+    dpv-owl:Collect dpv-owl:CollectedData
+    dpv-owl:Derive  dpv-owl:DerivedData
+    dpv-owl:Infer   dpv-owl:InferredData
+    dpv-owl:Observe dpv-owl:ObservedData
+    dpv-owl:Obtain
+    dpv-owl:PersonalData dpv-owl:SensitiveData dpv-owl:ConfidentialData
+    dpv-owl:CollectedPersonalData
+    dpv-owl:AnonymisedData
+  }
+  ?class skos:prefLabel ?label .
+  OPTIONAL { ?class skos:definition ?definition . }
+  OPTIONAL {
+    ?class rdfs:subClassOf ?parentIRI .
+    FILTER(isIRI(?parentIRI))
+  }
+}
+GROUP BY ?class ?label ?definition
+ORDER BY ?label

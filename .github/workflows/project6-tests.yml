@@ -1,0 +1,60 @@
+name: Project 6 - Ontology Mapping Pipeline
+
+# Runs whenever Project 6 changes, including when a new batch of LLM proposals is committed.
+# The LLM itself never runs here: its outputs are committed, so every build is reproducible
+# and no API key is needed.
+on:
+  pull_request:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project6-tests.yml"
+  push:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project6-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/project-6/assignment
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Set up Java (for ROBOT)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install ROBOT
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -fsSL -o "$HOME/bin/robot.jar" https://github.com/ontodev/robot/releases/download/v1.9.11/robot.jar
+          cat > "$HOME/bin/robot" <<'SH'
+          #!/bin/sh
+          exec java -Xmx4G -jar "$HOME/bin/robot.jar" "$@"
+          SH
+          chmod +x "$HOME/bin/robot"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Run the pipeline (records -> SHACL intake -> classify and build the bridge)
+        run: bash src/scripts/run_pipeline.sh
+
+      - name: Check the committed bridge matches what the batches produce
+        run: git diff --exit-code -- src/ontology/bridge.ttl
+
+      - name: Check the negative fixtures (each must be caught)
+        run: bash src/scripts/check_negative_fixtures.sh

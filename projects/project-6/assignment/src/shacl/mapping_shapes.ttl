@@ -1,0 +1,54 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix p6:   <https://example.org/ontology-tradecraft/p6#> .
+
+# Intake check: every proposal must be well formed before anything is built from it.
+# It checks form, not correctness.
+
+p6:MappingRecordShape a sh:NodeShape ;
+    sh:targetClass p6:MappingRecord ;
+
+    # Rule 1: names exactly one DPV class
+    sh:property [
+        sh:path p6:subject_id ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://w3id.org/dpv/owl#" ;
+        sh:message "Rule 1: a record must name exactly one DPV class." ] ;
+
+    # Rule 2: the relation is always subClassOf
+    sh:property [
+        sh:path p6:predicate_id ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue rdfs:subClassOf ;
+        sh:message "Rule 2: the mapping relation must be rdfs:subClassOf." ] ;
+
+    # Rule 3: a proposed target must be on the closed target list
+    sh:property [
+        sh:path p6:object_id ;
+        sh:maxCount 1 ;
+        sh:class p6:AllowedTarget ;
+        sh:message "Rule 3: the proposed target must be on the closed target list." ] ;
+
+    # Rule 4a: confidence, when present, is one number between 0 and 1
+    sh:property [
+        sh:path p6:confidence ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ; sh:maxInclusive 1 ;
+        sh:message "Rule 4: confidence must be a single number between 0 and 1." ] ;
+
+    # Rule 4b: an answered proposal ("ok") carries a target, a confidence and a rationale.
+    # Unanswered ones (none fits, LLM error) may lack them; they are held for a person.
+    # "no_single_placement" marks a class that mixes kinds; it is not mapped itself.
+    sh:or (
+        [ sh:path p6:llm_status ; sh:minCount 1 ; sh:in ( "none_fits" "invalid_target" "llm_error" "no_single_placement" ) ]
+        [ sh:and (
+            [ sh:path p6:llm_status ; sh:minCount 1 ; sh:hasValue "ok" ]
+            [ sh:path p6:object_id ; sh:minCount 1 ]
+            [ sh:path p6:confidence ; sh:minCount 1 ]
+            [ sh:path p6:mapping_justification ; sh:minCount 1 ; sh:minLength 1 ]
+        ) ]
+    ) ;
+    sh:message "Rule 4: an answered proposal needs a target, a confidence and a rationale." .

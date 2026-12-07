@@ -1,0 +1,10 @@
+# Negative fixture: a deliberately malformed mapping record. The SHACL intake check MUST reject it.
+# Breaks rule 3 (target not on the closed list) and rule 4 (confidence 1.5, no rationale, no LLM status).
+@prefix p6: <https://example.org/ontology-tradecraft/p6#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+p6:mapping_Bad a p6:MappingRecord ;
+  p6:subject_id <https://w3id.org/dpv/owl#Collect> ;
+  p6:predicate_id rdfs:subClassOf ;
+  p6:object_id <https://example.org/NotARealClass> ;
+  p6:confidence "1.5"^^xsd:decimal .
