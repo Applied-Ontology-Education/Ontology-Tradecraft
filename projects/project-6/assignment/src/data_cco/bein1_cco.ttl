@@ -1,0 +1,37 @@
+@prefix arm: <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix ex: <https://example.org/arm-test/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:bein1_belet a bf:Instance ;
+    rdfs:label "La végétation sous-marine (Belet, [1900])" .
+
+ex:bein1_group1 a cco:ont00000853 ;
+    arm:hasMeasurement ex:bein1_m1 ;
+    arm:hasPhysicalPresentation ex:in_portfolio ;
+    cco:ont00001808 ex:bein1_item .
+
+ex:bein1_item a bf:Item,
+        cco:ont00000995 ;
+    rdfs:label "Beinecke copy of bein1" ;
+    bf:itemOf ex:bein1_belet ;
+    obo:BFO_0000196 ex:bein1_height .
+
+ex:bein1_m1 a cco:ont00001163 ;
+    obo:BFO_0000084 ex:bein1_m1_ibe ;
+    arm:isMeasurementOf ex:bein1_group1 ;
+    cco:ont00001966 ex:bein1_height .
+
+ex:bein1_m1_ibe a cco:ont00000253 ;
+    ex:hasMeasuredValue 41.0 ;
+    cco:ont00001863 cco:ont00001397 .
+
+ex:in_portfolio a skos:Concept ;
+    skos:prefLabel "in portfolio" .
+
+ex:bein1_height a cco:ont00000967 .
+

@@ -11,6 +11,7 @@ Runs:
   3  run 1 + OWL mappings
   4  run 1 + Gemini's OWL mappings (gemini-3.8-flash)
   5  run 1 + OWL mappings without the unit properties (hasUnit, isUnitOf)
+  6  CCO + extension + the Beinecke records transformed into CCO's pattern (Step 7)
 Writes reports/reasoning/ (one folder per run) and reports/reasoning/summary.csv."""
 import csv
 import subprocess
@@ -28,6 +29,8 @@ REPORTS = ROOT.parent / "reports" / "reasoning"
 
 ARM_FILE = ONT / "arm_1_0.ttl"
 CCO_FILE = ONT / "cco_merged.ttl"
+EXT_FILE = ONT / "arm_cco_ext.ttl"
+CCO_DATA = ROOT / "data_cco"
 RECORDS  = sorted(DATA.glob("*.ttl"))
 
 ARM = Namespace("https://w3id.org/arm/ontology/1.0/")
@@ -121,6 +124,8 @@ runs["3_owl"]        = base + [MAPS / "mappings_owl.ttl"]
 if LLM_CSV.exists():
     runs["4_llm_gemini-3.8-flash"] = base + [build_llm_owl(LLM_CSV)]
 runs["5_owl_no_units"] = base + [build_owl_no_units(MAPS / "mappings_owl.ttl")]
+if CCO_DATA.exists():
+    runs["6_transformed_cco"] = [CCO_FILE, EXT_FILE, *sorted(CCO_DATA.glob("*.ttl"))]
 
 summary = [run(name, inputs) for name, inputs in runs.items()]
 
