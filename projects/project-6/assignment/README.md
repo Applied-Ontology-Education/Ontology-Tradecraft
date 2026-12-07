@@ -1,7 +1,5 @@
 # Project 6: DPV → BFO/CCO mapping pipeline
 
-[One or two sentences in your own words: what this is and why you built it.]
-
 An LLM proposes where each DPV class belongs in BFO/CCO. An automated gate checks every proposal, and a person reviews only what the gate cannot settle.
 
 ## How it works
