@@ -52,7 +52,7 @@ This project is an exploratory attempt. It tests one outside model against one A
 |1|Set up|P4|Create folders, copy CCO merged ttl file from P4, convert the ARM 1.0 ontology (`arm_1.0.rdf`) to ttl, write requirements.txt|Set up necessary files|
 |2|Test Records|P2|Write the guidelines' measurement examples in ttl|ARM data prep|
 |3|Terms|P3, P5|List the 12 ARM measurement terms (3 classes, 9 properties) and the CCO/BFO terms from the P4 measurement design pattern with labels and definitions in CSV|Defines the comparison set; prep for Step 4 and Step 5|
-| 4 | Hand mapping | P3 | I decide each ARM → CCO correspondence and write it two ways: SKOS links, and OWL axioms | Answers RQ1 (Alignment); sets up the commitment test |
+| 4 | Term and value mapping | P3 | I decide each ARM → CCO correspondence and write it two ways: SKOS links, and OWL axioms | Answers RQ1 (Alignment) |
 | 5 | LLM definitions and candidate mappings | P5 | The LLM rewrites each ARM definition in CCO form ("An X is a Y that Z"), picks a parent class, and proposes a CCO match with a rationale; I review each one | The LLM's proposals are compared with my hand mapping in Step 4 |
 | 6 | Reason | P3, P5 | Merge ARM + CCO + test records with each mapping version; run HermiT and ELK; check consistency and list new inferences | Answers RQ3 (Commitment); tests the paper's "no partial commitment" warning on real data |
 | 7 | Transform | P4 | Convert the test records into the CCO measurement pattern | Shows whether CCO can model ARM's data and where it cannot |
@@ -69,9 +69,20 @@ Some important issues found while writing the test records:
 
 Detailed notes on every correction and modeling choice are in the header comments of each test file in `src/data/`.
 
+**Comparison set and mapping (Steps 3–4)**
+
+- **Most of ARM has no CCO counterpart.** 7 of 12 ARM measurement terms map to nothing, all about grouping and physical presentation. CCO ties a measurement to the quality it measures and that quality's bearer, so what ARM expresses with groups (framed vs. unframed, part vs. whole) would appear in CCO as different bearers or qualities.
+- **ARM has no quality.** `arm:measures` points to a general AAT concept and `arm:isMeasurementOf` to a group; CCO points a measurement at the object's own quality (e.g., this amulet's height).
+- **Same label, different relation.** `arm:isMeasurementOf` and CCO's *is a measurement of*  has almost the same label but link to different things (a group vs. a quality).
+- **No CCO term for a group of measurements.** BFO aggregates are material only; CCO models collections of information as wholes with parts (List, Database, Report), none of which fits an unordered set of measurements.
+- **OWL axioms for close matches overstate them.** They are kept only to test formal reuse in Step 6.
+
+Full reasoning for each mapping decision is in `src/mappings/hand_mapping.csv`.
+
 ## Limitations
 - Four test examples, all taken from the ARM implementation guidelines.
 - Non-physical measurements, such as the font size example in the ARM guidelines (p. 17)
+- Because ARM's measurement model is small (12 terms), the comparison set was selected and mapped by hand. A larger module would need automated candidate selection, which is where LLM assistance would matter more.
 
 ## Future Work
 To be filled in as the project progresses.

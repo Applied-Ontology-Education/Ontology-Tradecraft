@@ -15,7 +15,7 @@ from rdflib.namespace import RDFS
 ROOT     = Path(__file__).resolve().parent.parent      # .../assignment/src
 ARM_FILE = ROOT / "ontologies" / "arm_1_0.ttl"
 CCO_FILE = ROOT / "ontologies" / "cco_merged.ttl"
-OUT      = ROOT / "mappings" / "terms.csv"
+OUT      = ROOT / "mappings" / "terms_values.csv"
 
 # Namespaces (same style as P4 measure_rdflib.py)
 ARM = Namespace("https://w3id.org/arm/ontology/1.0/")
