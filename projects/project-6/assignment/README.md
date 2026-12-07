@@ -270,7 +270,13 @@ A mapping relates ARM's terms to CCO's but cannot add individuals to the data. U
 The results match the position paper's account of commitment (ARM Technical Subteam, 2026, Section 3.2): ARM controls the scope of a commitment but not its depth. Run 5 narrows the scope by leaving out units and stays consistent, but within that scope CCO's axioms apply in full: every measurement becomes *about* and *describes* its AAT concept, and the AAT concepts become BFO entities. Run 3 shows why the paper warns against cross-ontology sub-properties (Section 3.4): the `rdfs:subPropertyOf` axiom on `hasUnit` makes every measurement with a unit an independent continuant, through CCO's *is measurement unit of* and the range of BFO's *generically depends on*. Combining this with the `measures` axiom, which makes the same measurement information, makes the data inconsistent.
 
 #### Answer to RQ3
-Linking ARM's measurement terms to CCO through OWL commits ARM measurements to being BFO information entities about whatever they measure. Including the unit properties also commits them to being physical carriers, which BFO forbids, so the data becomes inconsistent. Without the unit properties the data stays consistent, but CCO's axioms still apply in full within that scope. Using CCO's pattern in full is possible only by reshaping ARM's data (run 6).
+Linking ARM's measurement terms to CCO through OWL commits ARM measurements to being BFO information entities about whatever they measure. Including the unit properties also commits them to being physical carriers, which BFO forbids, so the data becomes inconsistent. Without the unit properties the data stays consistent, but CCO's axioms still apply in full within that scope.
+
+Without reshaping, an alignment can document the correspondence (SKOS, run 2) or give a partial, semantically loose reuse (run 5). CCO's modeling benefits appear only when ARM's data is reshaped to CCO's pattern (run 6):
+- **Measurements are about the object itself:** each measures the item's own height or width, not a general AAT concept.
+- **Values of the same dimension are linked:** the amulet's 40 cm and 39.5 cm measure one height, which ARM cannot state.
+- **The measured object is explicit:** the Item bears the qualities, so it is clear which physical thing was measured.
+- **Values and units can be checked:** they sit on carriers with defined properties, so the reasoner and SHACL can validate them.
 
 ## Issues Encountered
 
@@ -337,7 +343,7 @@ The position paper recommends that ARM reuse an established measurement model. T
 - **Commitment:** a SKOS mapping commits ARM to almost nothing. An OWL mapping brings in CCO's axioms in full, as the position paper warns, and linking ARM's unit properties to CCO's makes the data inconsistent.
 - **Coverage:** CCO can represent the two Beinecke records once the data is reshaped (an Item, its qualities, and a carrier for each value and unit), but about a third of the measurement statements stay as ARM data, and the value needs a property CCO does not provide.
 
-Following BFO's categories, CCO separates the information, its carrier and the quality measured, while ARM records them together on one measurement. Adopting CCO would therefore change the shape of ARM's data, not only its vocabulary. In return, CCO can state things ARM cannot, such as that two recorded values measure the same height of the same object, linking measurements recorded in different measurement groups.
+Following BFO's categories, CCO separates the information, its carrier and the quality measured, while ARM records them together on one measurement. Adopting CCO would therefore change the shape of ARM's data, not only its vocabulary. In return, CCO offers the benefits listed under RQ3.
 
 **On automation.** The mapping decisions in this project needed a person to manually make the decision and review it. Both LLMs were misled by a same-label match, overstated how close matches were, and treated inverse properties inconsistently. They were useful as a source of candidates and as a second check, and the comparison shows where a reviewer has to look closely. Everything after the mapping (building the mapping files, the transform, reasoning, validation) is automated and rerun in CI.
 
