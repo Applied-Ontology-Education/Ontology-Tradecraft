@@ -337,7 +337,7 @@ Issues are numbered in the order they came up; most are discussed in Results.
 
 ## Conclusion
 
-The position paper recommends that ARM reuse an established measurement model. Tested against CCO 2.2 with ARM's own examples and real items from the Beinecke Library. Here are the findings:
+The draft position paper recommends that ARM reuse an established measurement model. Tested against CCO 2.2 with ARM's own examples and real items from the Beinecke Library. Here are the findings:
 
 - **Alignment:** fewer than half of ARM's measurement terms have a CCO counterpart, and none matches exactly. The terms without one (groups and physical presentation) are the parts of ARM written for art and rare materials.
 - **Commitment:** a SKOS mapping commits ARM to almost nothing. An OWL mapping brings in CCO's axioms in full, as the position paper warns, and linking ARM's unit properties to CCO's makes the data inconsistent.
