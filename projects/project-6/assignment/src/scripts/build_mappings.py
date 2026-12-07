@@ -6,7 +6,7 @@ Rows with noMatch / none are skipped."""
 import csv
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import RDFS, OWL, SKOS
+from rdflib.namespace import RDF, RDFS, OWL, SKOS
 
 # Paths
 ROOT     = Path(__file__).resolve().parent.parent      # .../assignment/src
@@ -60,7 +60,12 @@ with TERMS.open(encoding="utf-8") as f:
         if r["skos_relation"] in SKOS_REL and r["cco_term"]:
             skos_g.add((expand(r["arm_term"]), SKOS_REL[r["skos_relation"]], expand(r["cco_term"])))
         if r["owl_axiom"] in OWL_AXIOM and r["cco_term"]:
-            owl_g.add((expand(r["arm_term"]), OWL_AXIOM[r["owl_axiom"]], expand(r["cco_term"])))
+            s, o = expand(r["arm_term"]), expand(r["cco_term"])
+            owl_g.add((s, OWL_AXIOM[r["owl_axiom"]], o))
+            # Declare types so ROBOT reads these as OWL axioms (not annotations)
+            kind = OWL.Class if r["owl_axiom"] in ("subClassOf", "equivalentClass") else OWL.ObjectProperty
+            owl_g.add((s, RDF.type, kind))
+            owl_g.add((o, RDF.type, kind))
 
 # Value mapping: SKOS only
 with VALUES.open(encoding="utf-8") as f:

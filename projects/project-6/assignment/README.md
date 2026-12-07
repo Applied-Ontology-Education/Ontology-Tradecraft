@@ -22,7 +22,7 @@ The paper makes three points that are relevant to this project (ARM Technical Su
 3. Measurement is a generic pattern, and ARM should reuse an established model for it: "ARM could define its own measurement vocabulary. It should not."
 
 ## Problem Statement
-ARM 1.0 uses its own measurement model. The v2 position paper calls this approach "suboptimal" because it "fails to leverage work that has been done in upper-level and related domain models" (ARM Technical Subteam, 2026). The paper recommends reusing an established measurement model instead. It also warns that reuse is all or nothing: "There is no partial commitment to the affected resources" (ARM Technical Subteam, 2026). However, the draft does not yet test whether an outside model can actually represent ARM's measurement data, or what adopting one would cost. An internal response to the paper asks for this test, using ARM's existing measurement examples (Dobbs, 2026).
+ARM 1.0 uses its own measurement model. The v2 position paper calls this approach "suboptimal" because it "fails to leverage work that has been done in upper-level and related domain models" (ARM Technical Subteam, 2026). The paper recommends reusing an established measurement model instead. It also warns that ARM can choose which classes and properties to reuse, but not how far their consequences reach: "There is no partial commitment to the affected resources" (ARM Technical Subteam, 2026). However, the draft does not yet test whether an outside model can actually represent ARM's measurement data, or what adopting one would cost. An internal response to the paper asks for this test, using ARM's existing measurement examples (Dobbs, 2026).
 
 ## Purpose of the Project
 
@@ -55,7 +55,7 @@ This project is an exploratory attempt. It tests one outside model against one A
 |3|Terms|P3, P5|List the 12 ARM measurement terms (3 classes, 9 properties) and 18 CCO/BFO terms (the P4 measurement design pattern, the units used in the test records, and handpicked qualities and inverse properties) with labels and definitions in CSV|Defines the comparison set; prep for Step 4 and Step 5|
 | 4 | Term and value mapping | P3 | I decide each ARM → CCO correspondence (terms and vocabulary values) and write it two ways: SKOS links, and OWL axioms | Answers RQ1 (Alignment); sets up the commitment test |
 | 5 | LLM candidate mappings | P5 | Gemini proposes a CCO match, a SKOS relation, an OWL axiom and a one-sentence rationale for each ARM term, using a JSON schema limited to the CCO terms in the comparison set; it sees only ARM's labels and definitions, not the reviewed mapping. I compare its answers with the reviewed term mapping | Tests whether an LLM can make the same alignment judgments, e.g. whether it falls for same-label matches |
-| 6 | Reason | P3, P5 | Merge ARM + CCO + test records with each mapping version; run HermiT and ELK; check consistency and list new inferences | Answers RQ3 (Commitment); tests the paper's "no partial commitment" warning on real data |
+| 6 | Reason | P3, P5 | Merge ARM + CCO + test records with each mapping version; run HermiT; check consistency and list new inferences | Answers RQ3 (Commitment); tests the paper's "no partial commitment" warning on real data |
 | 7 | Transform | P4 | Convert the test records into the CCO measurement pattern | Shows whether CCO can model ARM's data and where it cannot |
 | 8 | Validate | P4 | Run SHACL and SPARQL queries that detect information loss | Answers RQ2 (Coverage) |
 | 9 | CI | P4 | GitHub Actions reruns the reasoner (done it before), SHACL and SPARQL on every push | Results can be reproduced; CI included |
@@ -65,12 +65,100 @@ Comparison set: all 12 ARM 1.0 measurement terms; the 8 CCO/BFO terms in the CCO
 
 ### Why two mapping files (SKOS and OWL)
 
-The mappings are written two ways. `mappings_skos.ttl` links ARM terms to CCO terms with SKOS mapping properties (`skos:closeMatch`, `skos:broadMatch`, etc.). These document a correspondence without changing what either ontology means; a reasoner draws no conclusions from them. This is the approach the position paper recommends, so that ARM does not inherit another ontology's commitments (ARM Technical Subteam, 2026).
+The mappings are written two ways. `mappings_skos.ttl` links ARM terms to CCO terms with SKOS mapping properties (`skos:closeMatch`, `skos:broadMatch`, etc.). These document a correspondence without changing what either ontology means; the only thing a reasoner can conclude from them is that both sides are SKOS concepts. This is the approach the position paper recommends, so that ARM does not inherit another ontology's commitments (ARM Technical Subteam, 2026).
 
 
 ### LLM comparison table
 
 `reports/llm_vs_reference.csv` lists each ARM term with the reviewed mapping and one column per LLM run. Adding a run (a new `llm_mapping_<model>.csv`) adds a column; `reports/llm_agreement.csv` gives each model's agreement counts.
+
+## Results
+
+### Reasoning (Step 6)
+
+Each run merges ARM 1.0, CCO 2.2 and the six test records, adds one mapping version, and reasons with HermiT through ROBOT. Outputs are in `reports/reasoning/`.
+
+| Run | Mapping added | Result | What it shows |
+|---|---|---|---|
+| 1_no_mapping | None | Consistent | ARM and CCO can be loaded together; the only inferences are ARM's own inverse properties and minor CCO-internal class inferences. |
+| 2_skos | SKOS links (10) | Consistent; same inferences as run 1 | SKOS records the alignment but commits ARM to nothing in CCO. |
+| 3_owl | Reviewed OWL axioms (5) | Inconsistent | Mapping ARM's unit properties to CCO's makes each measurement both information and a physical carrier. |
+| 4_llm_gemini-3.8-flash | Gemini's OWL axioms (9) | Inconsistent; same cause | A different or broader mapping fails the same way. |
+| 5_owl_no_units | Run 3 without `hasUnit` and `isUnitOf` | Consistent | A commitment of narrower scope works: every measurement gains CCO's *is a measurement of*, *is about* and *describes* links. |
+
+### Example: one Beinecke measurement in ARM and in CCO
+
+**ARM (one individual)**
+
+    ex:bein1_m1  a arm:Measurement ;
+        rdf:value "41"^^xsd:decimal ;
+        arm:hasUnit unit:Centimeter ;
+        arm:measures aat:300055644 .                 # AAT: height
+
+**CCO (as implied by its axioms)**
+
+    bein1_m1   a MICE ;                              # information (BFO: generically dependent continuant)
+        is a measurement of  bein1_height ;
+        generically depends on  bein1_ibe .
+
+    bein1_ibe  a Information Bearing Entity ;        # carrier (BFO: object, an independent continuant)
+        uses measurement unit  cm ;                  # sub-property of BFO "is carrier of"
+        <a value property the modeler defines>  41 .
+
+    bein1_height  a Height ;                         # quality (BFO: specifically dependent continuant)
+        inheres in  bein1_book .
+
+    bein1_book  a Material Artifact .                # the book itself (BFO: material entity)
+
+| | ARM | CCO |
+|---|---|---|
+| What is measured | A general concept (aat:height) | This object's own height (a quality) |
+| Where the value and unit sit | On the measurement | On the carrier |
+| Number of individuals | 1 | 3 (measurement, carrier, quality) plus the book |
+| Value property | `rdf:value` (from the implementation guidelines) | None in CCO 2.2; the modeler defines one |
+
+The conflict comes from BFO's top-level distinctions. CCO separates a measurement into information (MICE), the carrier it depends on (which holds the value and unit), and the quality it measures, and BFO makes these three categories disjoint. ARM records all of this on one individual and points to a thesaurus concept in place of a quality. Aligning ARM with CCO therefore means adopting BFO's distinctions in ARM's data, which a mapping cannot do.
+
+### Conclusions (RQ3)
+
+Linking ARM's measurement terms to CCO through OWL commits ARM measurements to being BFO information entities about whatever they measure. Including the unit properties also commits them to being physical carriers, which BFO forbids, so the data becomes inconsistent. Without the unit properties the data stays consistent, but CCO's axioms still apply in full within that scope.
+
+**1. SKOS is safe but commits ARM to almost nothing (runs 1 and 2).**
+Runs 1 and 2 produce exactly the same inferences (`reports/reasoning/1_no_mapping/inferred_diff.txt`, `2_skos/inferred_diff.txt`). Apart from minor CCO-internal class inferences, the new facts come from ARM's own inverse properties (41 assertions). For the Beinecke record bein1, the reasoner adds:
+
+    aat:300055644 (height)  arm:measuredBy  bein1_m1
+    unit:Centimeter         arm:isUnitOf    bein1_m1
+
+Adding the 10 SKOS links (e.g. `arm:measures skos:closeMatch` CCO *is a measurement of*) changes nothing about the measurements. The position paper notes that `skos:closeMatch` entails only that both sides are `skos:Concept`s (ARM Technical Subteam, 2026, Section 3.3.2); our runs did not load the SKOS schema, so even that typing is absent. SKOS documents the alignment without bringing in CCO's meaning, as the paper intends.
+
+**2. Linking ARM's unit properties to CCO's makes the data inconsistent (runs 3 and 4).**
+In run 3 the reasoner finds a contradiction in the artist's book record (`reports/reasoning/3_owl/explanation.md`). The measurement artistsbook1_m4 has two statements:
+
+    artistsbook1_m4  arm:hasUnit   unit:Centimeter
+    artistsbook1_m4  arm:measures  aat:300055647 (width)
+
+From `measures`, the reasoner follows *is a measurement of* → its inverse *is measured by* → *described by*, whose range is Descriptive Information Content Entity. So artistsbook1_m4 is information (a generically dependent continuant).
+
+From `hasUnit`, it follows *uses measurement unit* → its inverse *is measurement unit of* → *generically depends on*, whose range is independent continuant. So artistsbook1_m4 is also a physical thing.
+
+BFO declares the two disjoint, so the ontology is inconsistent. CCO expects the unit on a separate carrier (an Information Bearing Entity), and ARM puts it on the measurement itself. Run 4 uses Gemini's mapping, which makes `hasUnit` equivalent to *uses measurement unit* instead of a sub-property, and it fails on the same record for the same reason (`4_llm_gemini-3.8-flash/explanation.md`). Any mapping that links ARM's unit properties to CCO's fails, whether by sub-property or equivalence.
+
+**3. A narrower scope of commitment works, with issues (run 5).**
+Run 5 removes only the two unit axioms and becomes consistent (`reports/reasoning/5_owl_no_units/inferred_diff.txt`). bein1_m1 now gains CCO links:
+
+    bein1_m1  is a measurement of  aat:300055644 (height)
+    bein1_m1  is about             aat:300055644
+    bein1_m1  describes            aat:300055644
+
+The same links appear for all 20 measurements that use `arm:measures` (of 22 measurements in the test records; the archival record's linear-feet measurement has no `measures`). This shows that a commitment of narrower scope stays consistent, with three issues:
+- Units stay ARM-only, so CCO's handling of units is not reused.
+- The reasoner treats aat:300055644, the general concept "height", as the thing measured, and types it as a BFO entity. In CCO a measurement should be about this object's own height, a quality of the book (Issue 6).
+- The value (41 cm) stays on `rdf:value`, because CCO 2.2 has no value property to map to (Issue 15).
+
+**4. A mapping alone can't carry ARM's measurement model into CCO 2.2.**
+A mapping can relate ARM's terms to CCO's, but it can't add individuals to the data. Full reuse would turn the single ARM individual bein1_m1 into a measurement, a carrier holding the value and unit, the book's height, and the book itself (see the example above), plus a new value property that CCO leaves to the modeler.
+
+The results match the position paper's account of commitment (ARM Technical Subteam, 2026, Section 3.2): ARM controls the scope of a commitment but not its depth. Run 5 narrows the scope by leaving out units and stays consistent, but within that scope CCO's axioms apply in full: every measurement becomes *about* and *describes* its AAT concept, and the AAT concepts become BFO entities. Run 3 shows why the paper warns against cross-ontology sub-properties (Section 3.4): one `rdfs:subPropertyOf` axiom on `hasUnit` brings in CCO's domain, Information Bearing Entity, and any record with a unit triggers the same contradiction (21 of 22 test measurements have one).
 
 ## Issues Encountered
 
@@ -87,7 +175,7 @@ Detailed notes on every correction and modeling choice are in the header comment
 6. **ARM has no quality.** `arm:measures` points to a general AAT concept and `arm:isMeasurementOf` to a group; CCO points a measurement at the object's own quality (e.g., this amulet's height).
 7. **Same label, different relation.** `arm:isMeasurementOf` and CCO's *is a measurement of* have almost the same label but link to different things (a group vs. a quality).
 8. **No CCO term for a group of measurements.** BFO aggregates are material only; CCO models collections of information as wholes with parts (List, Database, Report), none of which fits an unordered set of measurements.
-9. **Expected conflict within CCO.** CCO 2.2 gives *uses measurement unit* the domain Information Bearing Entity (a material object), while a measurement is an information content entity. This may make the Project 4 CCO pattern itself inconsistent under 2.2, independent of ARM.
+9. **Expected conflict within CCO.** CCO 2.2 gives *uses measurement unit* the domain Information Bearing Entity (a material object), while a measurement is an information content entity. Confirmed in Step 6: our Project 4 data put the unit on the MICE, which contradicts CCO in both the 2024 and 2.2 releases (see Issue 16).
 10. **OWL axioms for close matches overstate them.** They are kept only to test formal reuse in Step 6.
 
 Full reasoning for each decision is in `src/mappings/term_mapping.csv` (ARM terms) and `src/mappings/value_mapping.csv` (vocabulary values).
@@ -100,21 +188,29 @@ Full reasoning for each decision is in `src/mappings/term_mapping.csv` (ARM term
 
 The comparison is in `reports/llm_vs_reference.csv` and `reports/llm_agreement.csv`.
 
+### Reasoning (Step 6)
+15. **CCO 2.2 has no property for a measured value.** All generic value properties, including *has decimal value*, were deprecated without replacement (Ruttenberg, 2020; closed June 2026 via PR #905). CCO expects modelers to define their own specific datatype property. The deprecated properties had the domain Information Bearing Entity, so CCO still treats a value as belonging to the carrier. ARM places the value on the measurement itself.
+16. **The unit axioms make ARM records inconsistent.** In CCO, *uses measurement unit* has the domain Information Bearing Entity, and its inverse is a kind of *generically depends on*, whose range is independent continuant (e.g. a physical carrier). Mapping `arm:hasUnit` or `arm:isUnitOf` to these properties classes each ARM measurement as a physical carrier, while `arm:measures` (through *described by*) classes it as information. BFO makes the two disjoint (run 3). In CCO a Measurement Unit is itself information, carried by the same carrier as the measurement. Moving units to the information side was proposed in CCO issue #95 and was not adopted.
+
+Each run's explanation or inferred axioms are in `reports/reasoning/<run>/`.
+
 ## Limitations
 - Six test records: four measurement examples from the ARM implementation guidelines and two real Beinecke records; no large-scale catalog data.
 - One reviewer (me) for the mappings.
 - Two LLMs (gemini-3.1-flash-lite and gemini-3.8-flash), each run once on 2026-12-06; results may differ with other models, versions or runs.
 - Because ARM's measurement model is small (12 terms), the comparison set was selected and mapped by hand. A larger module would need automated candidate selection, which is where LLM assistance would matter more.
+- `robot explain` reports one explanation per run, so other conflicts may exist.
 
 ## Future Work
 - Use an LLM to rewrite ARM's definitions in CCO's form ("An X is a Y that Z"), which could make the commitment hidden in each ARM definition explicit.
 - Model framed paintings and archival collections as BFO object aggregates, with their measurements as qualities of the aggregate.
+- Test CCO's carrier pattern: a MICE that depends on an Information Bearing Entity holding the value and unit.
 - To be extended as the project progresses.
 
 ## Tools Used
 - Python with rdflib (parsing, SPARQL extraction, building mapping files)
 - Gemini via the google-genai SDK, with JSON-schema structured output (LLM candidate mappings)
-- ROBOT with HermiT and ELK (reasoning, Step 6)
+- ROBOT with HermiT (reasoning, Step 6)
 - pySHACL and SPARQL (validation, Step 8)
 - GitHub Actions (CI, Step 9)
 
@@ -125,7 +221,7 @@ ARM BIBFRAME Extension Task Force. (2021a). *Art and Rare Materials BIBFRAME ont
 
 ARM BIBFRAME Extension Task Force. (2021b). *Art and Rare Materials core ontology* (Version 1.0) [Ontology]. https://w3id.org/arm/ontology/1.0/
 
-ARM Technical Subteam. (2026). *ARM as a BIBFRAME extension: Position paper for discussion* [Unpublished manuscript].
+ARM Technical Subteam. (2026, August 11). *ARM as a BIBFRAME extension: Position paper for discussion* [Unpublished manuscript].
 
 Basic Formal Ontology. (2020). *BFO 2020* [Ontology]. http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
 
@@ -133,4 +229,10 @@ Common Core Ontologies. (2026). *Common Core Ontologies merged* (Version 2.2) [O
 
 Dobbs, Z. (2026, September 10). *Thoughts and questions on the "ARM as a BIBFRAME extension" position paper* [Unpublished manuscript].
 
+Glimm, B., Horrocks, I., Motik, B., Stoilos, G., & Wang, Z. (2014). HermiT: An OWL 2 reasoner. *Journal of Automated Reasoning, 53*(3), 245–269. https://doi.org/10.1007/s10817-014-9305-1
+
+Jackson, R. C., Balhoff, J. P., Douglass, E., Harris, N. L., Mungall, C. J., & Overton, J. A. (2019). ROBOT: A tool for automating ontology workflows. *BMC Bioinformatics, 20*, 407. https://doi.org/10.1186/s12859-019-3002-3
+
 Library of Congress. (2026, September 2). *BIBFRAME primer*. https://bibframe.org/docs/view/documentation-bf-primer/index.md
+
+Ruttenberg, A. (2020, November 25). *Typed data value properties such as 'has integer value'* (Issue #95) [GitHub issue]. CommonCoreOntology/CommonCoreOntologies. https://github.com/CommonCoreOntology/CommonCoreOntologies/issues/95
