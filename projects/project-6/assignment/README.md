@@ -32,10 +32,10 @@ This project tests one candidate, CCO, against ARM's measurement model. It uses 
 3. **Commitment (RQ3):** What does linking ARM to CCO commit ARM to, and does the result stay logically consistent?
 
 ## Scope
-This project is an exploratory attempt. It tests one outside model against one ARM module using a small set of examples, so its findings show where problems are likely to appear. They are not enough to settle whether ARM should adopt CCO.
+This project is an exploratory attempt. It tests one outside model against one ARM module using a small set of examples, so its findings show where problems are likely to appear. They are not enough to settle whether ARM should adopt CCO when it comes to measurement. 
 
 **In scope**
-- ARM 1.0's measurement terms (3 classes, 9 properties), including the physical presentation terms added in version 1.0
+- ARM 1.0's measurement terms, including the physical presentation terms added in version 1.0
 - CCO's measurement pattern (Information Entity Ontology and Units of Measure Ontology), with BFO as CCO's upper ontology
 - A small set of test records: four measurement examples from the ARM implementation guidelines, plus two real Beinecke Library records
 
@@ -93,7 +93,7 @@ Detailed notes on every correction and modeling choice are in the header comment
 Full reasoning for each decision is in `src/mappings/term_mapping.csv` (ARM terms) and `src/mappings/value_mapping.csv` (vocabulary values).
 
 ### LLM candidate mappings (Step 5)
-11. **Both models fell for the label trap.** gemini-3.1-flash-lite and gemini-3.8-flash both mapped `arm:isMeasurementOf` to *is a measurement of* as an exact match, and both treated MeasurementGroup as a kind of measurement.
+11. **Both models are unable differentiate when the labels are the same.** gemini-3.1-flash-lite and gemini-3.8-flash both mapped `arm:isMeasurementOf` to *is a measurement of* as an exact match, and both treated MeasurementGroup as a kind of measurement.
 12. **The models overcommit.** The smaller model gave 7 exact matches and 7 equivalence axioms; its equivalences would make two different ARM properties (`isMeasurementOf` and `measures`) logically the same.
 13. **The stronger model gemini-3.8-flash was more cautious, but not consistent.** It noticed the Information Bearing Entity conflict for `isUnitOf` and declined the OWL axiom, then gave its inverse `hasUnit` an exact match. Neither model kept inverse properties consistent.
 14. **Agreement with the reviewed mapping:** same CCO target on 7 of 12 terms for both models; same SKOS relation on 2 and 4 of 12.
@@ -107,7 +107,7 @@ The comparison is in `reports/llm_vs_reference.csv` and `reports/llm_agreement.c
 - Because ARM's measurement model is small (12 terms), the comparison set was selected and mapped by hand. A larger module would need automated candidate selection, which is where LLM assistance would matter more.
 
 ## Future Work
-- Use an LLM to rewrite ARM's definitions in CCO's genus–differentia form ("An X is a Y that Z"), which would make the commitment hidden in each ARM definition explicit.
+- Use an LLM to rewrite ARM's definitions in CCO's form ("An X is a Y that Z"), which could make the commitment hidden in each ARM definition explicit.
 - Model framed paintings and archival collections as BFO object aggregates, with their measurements as qualities of the aggregate.
 - To be extended as the project progresses.
 
