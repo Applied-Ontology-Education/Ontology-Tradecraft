@@ -108,42 +108,6 @@ The ARM position paper v2 (ARM Technical Subteam, 2026) and the response to it (
 
 ## Results
 
-### Two models of one measurement
-
-The results compare how ARM and CCO record the same measurement. Here is the height of the Belet portfolio (bein1) in each.
-
-**ARM (`src/data/bein1_belet.ttl`, one individual)**
-
-    ex:bein1_m1  a arm:Measurement ;
-        rdf:value "41"^^xsd:decimal ;
-        arm:hasUnit unit:Centimeter ;
-        arm:measures aat:300055644 .                   # AAT: height
-
-**CCO (`src/data_cco/bein1_cco.ttl`, after the Step 7 transform)**
-
-    bein1_m1     a MICE ;                              # information (BFO: generically dependent continuant)
-        is a measurement of     bein1_height ;
-        generically depends on  bein1_m1_ibe .
-
-    bein1_m1_ibe a Information Bearing Entity ;        # carrier (BFO: object, an independent continuant)
-        uses measurement unit   Centimeter ;           # sub-property of BFO "is carrier of"
-        ex:hasMeasuredValue     41.0 .                 # value property defined in this project (CCO 2.2 has none)
-
-    bein1_height a Height .                            # quality (BFO: specifically dependent continuant)
-
-    bein1_item   a bf:Item , Material Artifact ;       # the Beinecke copy (BFO: material entity)
-        bf:itemOf  bein1_belet ;
-        bearer of  bein1_height .
-
-| | ARM | CCO |
-|---|---|---|
-| What is measured | A general concept (aat:height) | This object's own height (a quality) |
-| Where the value and unit sit | On the measurement | On the carrier |
-| Number of individuals | 1 | 3 (measurement, carrier, quality) plus the item |
-| Value property | `rdf:value` (from the implementation guidelines) | None in CCO 2.2; this project defines `ex:hasMeasuredValue` |
-
-The difference comes from BFO's top-level distinctions. CCO separates a measurement into information (MICE), the carrier it depends on (which holds the value and unit), and the quality it measures, and BFO makes these three categories disjoint. ARM records all of this on one individual and points to a thesaurus concept in place of a quality. Aligning ARM with CCO therefore means adopting BFO's distinctions in ARM's data, which a mapping cannot do.
-
 ### RQ1 Alignment: which ARM terms have a CCO counterpart? (Steps 4–5)
 
 #### Reviewed term mapping (Step 4)
