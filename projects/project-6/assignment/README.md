@@ -104,7 +104,7 @@ The ARM position paper v2 (ARM Technical Subteam, 2026) and the response to it (
 
 ### Continuous integration (Step 9)
 
-`.github/workflows/project6-pipeline.yml` shows that the pipeline is reproducible. On every push that changes `projects/project-6/`, GitHub Actions sets up a clean machine (Python, Java, ROBOT) and reruns every step after the manual mapping review: building the mapping files, the transform, the six reasoning runs, the coverage table, SHACL and SPARQL. It fails if any step fails or if a reasoning result differs from those reported here (runs 1, 2, 5 and 6 consistent; 3 and 4 inconsistent, which are findings). It does not repeat the mapping decisions, which were made by hand, or the LLM calls, whose committed outputs it rereads. The workflow passes on the `project-6` branch.
+`.github/workflows/project6-tests.yml` shows that the pipeline is reproducible. On every push that changes `projects/project-6/`, GitHub Actions sets up a clean machine (Python, Java, ROBOT) and reruns every step after the manual mapping review: building the mapping files, the transform, the six reasoning runs, the coverage table, SHACL and SPARQL. It fails if any step fails or if a reasoning result differs from those reported here (runs 1, 2, 5 and 6 consistent; 3 and 4 inconsistent, which are findings). It does not repeat the mapping decisions, which were made by hand, or the LLM calls, whose committed outputs it rereads. The workflow passes on the `project-6` branch.
 
 ## Results
 
