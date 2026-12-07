@@ -79,6 +79,11 @@ Detailed notes on every correction and modeling choice are in the header comment
 
 Full reasoning for each mapping decision is in `src/mappings/hand_mapping.csv`.
 
+### Why two mapping files (SKOS and OWL)
+
+The mappings are written two ways. `mappings_skos.ttl` links ARM terms to CCO terms with SKOS mapping properties (`skos:closeMatch`, `skos:broadMatch`, etc.). These document a correspondence without changing what either ontology means; a reasoner draws no conclusions from them. This is the approach the position paper recommends, so that ARM does not inherit another ontology's commitments (ARM Technical Subteam, 2026).
+
+
 ## Limitations
 - Four test examples, all taken from the ARM implementation guidelines.
 - Non-physical measurements, such as the font size example in the ARM guidelines (p. 17)
