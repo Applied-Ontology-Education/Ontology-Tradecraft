@@ -66,6 +66,19 @@ This project is an exploratory attempt. It tests one outside model against one A
 
 **Why two mapping files.** `mappings_skos.ttl` links ARM terms to CCO terms with SKOS mapping properties (`skos:closeMatch`, `skos:broadMatch`, etc.). These document a correspondence without changing what either ontology means; the only thing a reasoner can conclude from them is that both sides are SKOS concepts. This is the approach the position paper recommends (ARM Technical Subteam, 2026).
 
+### Test records
+
+| File | Source | What it tests |
+|---|---|---|
+| `ex0_basic.ttl` | ARM implementation guidelines, pp. 20–21 | Two measurement groups: height and width in cm and in |
+| `ex1_painting.ttl` | ARM implementation guidelines, pp. 33–34 | A painting measured unframed and framed, in cm and in |
+| `ex2_artists_book.ttl` | ARM implementation guidelines, pp. 38–39 | A multi-part artist's book, with mounted prints |
+| `ex3_archival.ttl` | ARM implementation guidelines, pp. 27–28 | An archival collection measured in linear feet (one measurement has no `arm:measures`) |
+| `bein1_belet.ttl` | [Yale catalog record 9933606173408651](https://search.library.yale.edu/catalog/9933606173408651) | Belet, *La végétation sous-marine* ([1900]): 24 plates in a portfolio, 41 cm ([digitized image](https://collections.library.yale.edu/catalog/33338891?child_oid=33342800))|
+| `bein2_amulet.ttl` | [Yale catalog record 99132973603408651](https://search.library.yale.edu/catalog/99132973603408651) | An amulet scroll: two heights (40 cm and 39.5 cm) and a width, measured unrolled ([digitized image](https://collections.library.yale.edu/catalog/33240147?child_oid=33240151)) |
+
+The guideline examples were corrected so they parse and use ARM 1.0's terms (Issue 3); the Beinecke records were written by hand from their MARC records. Each file's header lists its source and every modeling choice. All six are used in the reasoning runs (RQ3); only the two Beinecke records are transformed (RQ2).
+
 ### How to run
 
 Requirements: Python 3.11, Java 21 and ROBOT 1.9.10 on the `PATH`. From `projects/project-6/assignment`:
