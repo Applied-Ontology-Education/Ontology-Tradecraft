@@ -22,6 +22,7 @@ The paper makes three points that are relevant to this project (ARM Technical Su
 3. Measurement is a generic pattern, and ARM should reuse an established model for it: "ARM could define its own measurement vocabulary. It should not."
 
 ## Problem Statement
+ARM 1.0 uses its own measurement model. The v2 position paper calls this approach "suboptimal" because it "fails to leverage work that has been done in upper-level and related domain models" (ARM Technical Subteam, 2026). The paper recommends reusing an established measurement model instead. It also warns that ARM can choose which classes and properties to reuse, but not how far their consequences reach: "There is no partial commitment to the affected resources" (ARM Technical Subteam, 2026). However, the draft does not yet test whether an outside model can actually represent ARM's measurement data, or what adopting one would cost. An internal response to the paper asks for this test for the paper's proposed Gist measurement pattern, using ARM's existing `arm:Measurement` and `arm:MeasurementGroup` examples (Dobbs, 2026). This project attempts to apply a similar kind of test to CCO.
 
 ## Purpose of the Project
 
