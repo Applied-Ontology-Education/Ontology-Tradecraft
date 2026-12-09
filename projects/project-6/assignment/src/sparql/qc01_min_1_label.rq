@@ -1,0 +1,30 @@
+# Title:
+#     Every Locally Minted Term Has At Least One rdfs:label
+# Constraint Description:
+#     Every class, property and named individual declared by this project must
+#     carry at least one rdfs:label. Without a label the term is unreadable to
+#     anyone outside the authoring session, and SPARQL/SHACL error messages
+#     report a bare IRI instead of a name.
+# Severity:
+#     Violation
+#
+# "Locally minted" = a human-readable local name, as opposed to the opaque
+# OBO-style identifiers (BFO_0000030, IAO_0000115) that belong to imported
+# vocabularies. A valid ontology returns ZERO rows.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?term ?kind ?error
+WHERE {
+  VALUES ?kind { owl:Class owl:DatatypeProperty owl:ObjectProperty owl:NamedIndividual }
+  ?term rdf:type ?kind .
+  FILTER (!isBlank(?term))
+  # local name is human-readable, not an OBO-style opaque id
+  FILTER regex(str(?term), "[#/][A-Za-z][A-Za-z0-9]*$")
+  FILTER (!regex(str(?term), "[#/][A-Za-z]+_[0-9]+$"))
+  FILTER NOT EXISTS { ?term rdfs:label ?anyLabel }
+  BIND (concat("VIOLATION: locally minted term has no rdfs:label: ", str(?term)) AS ?error)
+}
+ORDER BY ?term

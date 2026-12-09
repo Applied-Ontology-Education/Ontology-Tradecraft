@@ -1,0 +1,50 @@
+# Title:
+#     No Term Minted In An Imported Ontology's Namespace
+# Constraint Description:
+#     A term this project declares must live in this project's own namespace.
+#     Minting a local term inside an imported vocabulary's namespace -- for
+#     example declaring :SkinnyFat under BFO's http://purl.obolibrary.org/obo/bfo.owl#
+#     -- makes the project's own classes indistinguishable from BFO's, breaks
+#     every query written against the project's documented namespace, and means
+#     the IRI does not dereference to anything the project controls.
+# Severity:
+#     Violation
+#
+# This constraint catches a defect that no reasoner can see: the ontology is
+# perfectly consistent and classifies correctly while being wrong about who
+# owns its terms. See docs/QC_FINDINGS.md.
+#
+# A valid ontology returns ZERO rows.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?term ?foreignNamespace ?error
+WHERE {
+  VALUES ?kind { owl:Class owl:DatatypeProperty owl:ObjectProperty owl:NamedIndividual }
+  ?term rdf:type ?kind .
+  FILTER (!isBlank(?term))
+
+  # human-readable local name => minted by this project, not by an OBO import
+  FILTER regex(str(?term), "[#/][A-Za-z][A-Za-z0-9]*$")
+  FILTER (!regex(str(?term), "[#/][A-Za-z]+_[0-9]+$"))
+
+  # ... but sitting in a namespace this project does not own
+  VALUES ?foreignNamespace {
+    "http://purl.obolibrary.org/obo/bfo.owl#"
+    "http://purl.obolibrary.org/obo/"
+    "http://www.w3.org/2002/07/owl#"
+    "http://www.w3.org/2000/01/rdf-schema#"
+    "http://xmlns.com/foaf/0.1/"
+  }
+  FILTER strstarts(str(?term), ?foreignNamespace)
+  # report each term once, against its OWN namespace rather than every prefix of
+  # it: without this, a term in .../obo/bfo.owl# also matches .../obo/ and the
+  # same defect is reported twice.
+  BIND (strafter(str(?term), ?foreignNamespace) AS ?localName)
+  FILTER (!contains(?localName, "#") && !contains(?localName, "/"))
+
+  BIND (concat("VIOLATION: locally minted term ", str(?term),
+               " is in the imported namespace <", ?foreignNamespace, ">") AS ?error)
+}
+ORDER BY ?term

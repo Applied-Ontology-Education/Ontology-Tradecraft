@@ -1,0 +1,97 @@
+# Body-composition ontology — competency question SPARQL queries.
+#
+# Run them with:
+#
+#     python scripts/run_competency_questions.py
+#
+# which loads src/ontology/BodyCompOntologyv0.ttl, runs HermiT, materialises the
+# inferred rdf:type triples into the graph, and then executes each query. CQ2,
+# CQ3 and CQ4 ask for CLASSIFICATIONS, and classifications in this ontology are
+# entailed rather than asserted -- run against the raw file they correctly return
+# nothing, because nothing in the file says what phenotype anyone is.
+#
+# NAMESPACE. These queries used to be written against
+# <https://w3id.org/skinnyfatology#>, a namespace the ontology has never used, so
+# all five returned zero rows against every graph. The terms actually live under
+# <http://purl.obolibrary.org/obo/bfo.owl#> -- which is itself a defect, reported
+# by src/sparql/qc06 and tracked in docs/QC_FINDINGS.md. The prefix below follows
+# the ontology as it is; it changes when the namespace migration lands.
+
+PREFIX bc:   <http://purl.obolibrary.org/obo/bfo.owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# =====================================================================
+# CQ1 — What are this person's body-composition ratios?
+#   (skeletal-muscle-to-fat ratio, trunk-fat-to-leg ratio,
+#    android vs gynoid, bone-density)
+# =====================================================================
+SELECT ?person ?leanToFat ?androidGynoid ?trunkToLeg ?bmd
+WHERE {
+  ?person bc:hasBodyCompositionAssessment ?scan .
+  OPTIONAL { ?scan bc:hasLeanToFatRatio     ?leanToFat }
+  OPTIONAL { ?scan bc:hasAndroidGynoidRatio ?androidGynoid }
+  OPTIONAL { ?scan bc:hasTrunkToLegRatio    ?trunkToLeg }
+  OPTIONAL { ?scan bc:hasBMD                ?bmd }
+}
+ORDER BY ?person
+
+# =====================================================================
+# CQ2 — How is each person classified by body-composition phenotype?
+#   (skinny-fat expressed / non-expressed / lipodystrophy / obese / fit)
+# =====================================================================
+SELECT ?person ?phenotype
+WHERE {
+  ?person rdf:type ?phenotype .
+  ?phenotype rdfs:subClassOf* bc:BodyCompositionPhenotype .
+  FILTER (?phenotype != bc:BodyCompositionPhenotype)
+  FILTER NOT EXISTS {
+    ?person rdf:type ?sub .
+    ?sub rdfs:subClassOf+ ?phenotype .
+  }
+}
+ORDER BY ?person
+
+# =====================================================================
+# CQ3 — How do we know? (show the evidence: the asserted scan values
+#   that drove the classification)
+# =====================================================================
+SELECT ?person ?phenotype ?leanToFat ?androidGynoid ?bodyFatPct
+WHERE {
+  ?person rdf:type ?phenotype .
+  ?phenotype rdfs:subClassOf* bc:BodyCompositionPhenotype .
+  FILTER (?phenotype != bc:BodyCompositionPhenotype)
+  ?person bc:hasBodyCompositionAssessment ?scan .
+  OPTIONAL { ?scan bc:hasLeanToFatRatio     ?leanToFat }
+  OPTIONAL { ?scan bc:hasAndroidGynoidRatio ?androidGynoid }
+  OPTIONAL { ?scan bc:hasBodyFatPct         ?bodyFatPct }
+}
+ORDER BY ?person
+
+# =====================================================================
+# CQ4 — What is each person's cardiometabolic disease risk?
+# =====================================================================
+SELECT ?person ?risk
+WHERE {
+  ?person rdf:type ?risk .
+  ?risk rdfs:subClassOf* bc:DiseaseRisk .
+  FILTER (?risk != bc:DiseaseRisk)
+  FILTER NOT EXISTS {
+    ?person rdf:type ?sub .
+    ?sub rdfs:subClassOf+ ?risk .
+    FILTER (?sub != ?risk)
+  }
+}
+ORDER BY ?person
+
+# =====================================================================
+# CQ5 — Who has unhealthy bone density?
+# =====================================================================
+SELECT ?person ?bmd
+WHERE {
+  ?person rdf:type bc:UnhealthyBoneDensity .
+  ?person bc:hasBodyCompositionAssessment ?scan .
+  ?scan bc:hasBMD ?bmd .
+}
+ORDER BY ?person

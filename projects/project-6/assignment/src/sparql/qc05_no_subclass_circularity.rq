@@ -1,0 +1,24 @@
+# Title:
+#     No Subclass Circularity
+# Constraint Description:
+#     No class shall be a strict subclass of itself through a chain of
+#     rdfs:subClassOf. A cycle makes two classes mutually equivalent, which
+#     silently collapses distinctions the defined classes depend on -- a
+#     phenotype and a risk tier becoming interchangeable, for instance.
+# Severity:
+#     Violation
+#
+# A valid ontology returns ZERO rows.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?class ?via ?error
+WHERE {
+  ?class rdfs:subClassOf+ ?via .
+  ?via   rdfs:subClassOf+ ?class .
+  FILTER (?class != ?via)
+  FILTER (!isBlank(?class) && !isBlank(?via))
+  BIND (concat("VIOLATION: subclass cycle between ", str(?class), " and ", str(?via)) AS ?error)
+}
+ORDER BY ?class

@@ -1,0 +1,42 @@
+# Title:
+#     Every Locally Minted Class Is Grounded In BFO
+# Constraint Description:
+#     Every class declared by this project must reach a BFO class through a
+#     chain of rdfs:subClassOf. An ungrounded class is invisible to any
+#     BFO-conformant integration: nothing downstream can tell whether it is a
+#     material entity, a quality or a process.
+# Severity:
+#     Violation
+#
+# ClassificationResult and its descendants are a DOCUMENTED exception --
+# see docs/design.md section 3 for why phenotype/risk/bone-density results sit
+# in a deliberately non-BFO layer, and what the production fix is. The
+# exception is encoded here rather than left implicit, so that any OTHER
+# ungrounded class still fails the build.
+#
+# A valid ontology returns ZERO rows.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?class ?error
+WHERE {
+  ?class rdf:type owl:Class .
+  FILTER (!isBlank(?class))
+  FILTER regex(str(?class), "[#/][A-Z][A-Za-z0-9]*$")
+  FILTER (!regex(str(?class), "[#/][A-Za-z]+_[0-9]+$"))
+
+  # no BFO ancestor
+  FILTER NOT EXISTS {
+    ?class rdfs:subClassOf* ?ancestor .
+    FILTER regex(str(?ancestor), "^http://purl[.]obolibrary[.]org/obo/BFO_[0-9]+$")
+  }
+  # documented non-BFO results layer is exempt
+  FILTER NOT EXISTS {
+    ?class rdfs:subClassOf* ?exempt .
+    FILTER (strends(str(?exempt), "#ClassificationResult"))
+  }
+  BIND (concat("VIOLATION: class has no BFO ancestor and is not in the documented ClassificationResult layer: ", str(?class)) AS ?error)
+}
+ORDER BY ?class

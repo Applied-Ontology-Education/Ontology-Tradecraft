@@ -1,0 +1,40 @@
+# Title:
+#     Measurement Literals Are xsd:double And Physiologically Plausible
+# Constraint Description:
+#     Every DEXA measurement literal must be typed xsd:double and fall inside a
+#     plausible range for that quantity.
+# Severity:
+#     Violation
+#
+# The datatype half of this is not pedantry. The defined classes are written
+# against xsd:double data ranges, and an xsd:decimal literal does not satisfy
+# an xsd:double range in OWL 2. A decimal-typed measurement is therefore
+# IGNORED by HermiT: the ontology stays consistent, the reasoner returns an
+# answer, and the answer was computed without that measurement. This query
+# turns a silent wrong classification into a failed build.
+# (backend/app/reasoner.py:_set_double exists for exactly this reason.)
+#
+# A valid graph returns ZERO rows.
+
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?scan ?property ?value ?datatype ?error
+WHERE {
+  VALUES (?property ?lo ?hi) {
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasLeanToFatRatio>      0.1  20.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasAndroidGynoidRatio>  0.2   3.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasTrunkToLegRatio>     0.2   5.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasBodyFatPct>          2.0  75.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasBMD>                 0.3   2.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasBMI>                 8.0  90.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasTotalFatLbs>         2.0 400.0)
+    (<http://purl.obolibrary.org/obo/bfo.owl#hasLeanMassLbs>        20.0 400.0)
+  }
+  ?scan ?property ?value .
+  BIND (datatype(?value) AS ?datatype)
+  FILTER (?datatype != xsd:double || ?value < ?lo || ?value > ?hi)
+  BIND (concat("VIOLATION: ", str(?property), " on ", str(?scan),
+               " = ", str(?value), " (datatype ", str(?datatype),
+               "); required xsd:double within [", str(?lo), ", ", str(?hi), "]") AS ?error)
+}
+ORDER BY ?scan ?property

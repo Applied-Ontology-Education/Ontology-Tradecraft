@@ -1,0 +1,179 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix bc:   <http://purl.obolibrary.org/obo/bfo.owl#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix shp:  <https://w3id.org/bodycomp/shapes#> .
+
+#################################################################
+# SHACL shapes for the body-composition ontology and its DEXA data.
+#
+# WHAT THESE CATCH THAT THE REASONER CANNOT.
+#
+# HermiT answers one question: is this set of axioms consistent, and what else
+# follows? It is silent about data that is merely WRONG. A scan with no
+# lean-to-fat ratio is perfectly consistent -- the open-world assumption says
+# the value exists and we have not been told it -- and the reasoner will happily
+# classify the person from the remaining measurements and return an answer
+# computed from an incomplete record. A body-fat percentage of 450 is likewise
+# consistent; nothing in OWL says a percentage is at most 100.
+#
+# SHACL closes the world on purpose. These shapes say what a record must
+# CONTAIN, not what follows from it. The two layers are complementary and
+# neither substitutes for the other.
+#################################################################
+
+#################################################################
+# 1) The person being classified from a DEXA scan
+#################################################################
+#
+# Targeted by sh:targetSubjectsOf rather than sh:targetClass bc:Person, and the
+# difference is a modelling decision, not a technicality.
+#
+# The first draft of this shape targeted bc:Person and required an age, a sex
+# and exactly one DEXA scan.
+# failed: a person who has uploaded a genome but never had a DEXA scan has no
+# age, no sex and no scan, and is a perfectly legitimate record. The live app
+# the shape was asserting a dependency the system does not have.
+#
+# Targeting the SUBJECTS OF hasBodyCompositionAssessment says what was actually
+# meant: these are the requirements for being DEXA-classifiable, and they bind
+# only on a person who has a scan.
+
+shp:DexaAssessedPersonShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf bc:hasBodyCompositionAssessment ;
+  rdfs:label "DEXA-assessed person shape"@en ;
+
+  sh:property [
+    sh:path bc:hasAge ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 18 ;
+    sh:maxInclusive 120 ;
+    sh:message "A DEXA-assessed person must have exactly one xsd:integer age between 18 and 120. Every threshold is age-banded and only defined for adults, and hasAge is functional: a second value makes the ontology inconsistent rather than ambiguous." ;
+    sh:severity sh:Violation ;
+  ] ;
+
+  sh:property [
+    sh:path bc:hasBodyCompositionAssessment ;
+    sh:maxCount 1 ;
+    sh:class bc:DexaScan ;
+    sh:message "A person must be linked to at most one DEXA scan at a time. Two scans on one person assert two values for each functional measurement property, which makes the ontology inconsistent -- longitudinal comparison belongs outside the reasoner (see docs/DATA_PIPELINE.md)." ;
+    sh:severity sh:Violation ;
+  ] ;
+
+  # Sex is carried by class membership, not a property, because every threshold
+  # branches on it. A DEXA-assessed person who is neither Female nor Male
+  # matches no defined class, and the reasoner returns nothing rather than
+  # reporting why.
+  sh:or (
+    [ sh:class bc:Female ]
+    [ sh:class bc:Male ]
+  ) ;
+  sh:message "A DEXA-assessed person must be a Female or a Male: every defined class in this ontology is sex-stratified, so a person with neither type matches no phenotype, risk tier or bone-density class." ;
+  sh:severity sh:Violation .
+
+#################################################################
+# 1b) The person being assessed from a genome
+#################################################################
+#
+shp:DexaScanShape
+  a sh:NodeShape ;
+  sh:targetClass bc:DexaScan ;
+  rdfs:label "DEXA scan shape"@en ;
+
+  # Required, because a defined class that reads a missing value silently
+  # classifies from a partial record.
+  sh:property [
+    sh:path bc:hasLeanToFatRatio ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:double ;
+    sh:minInclusive 0.1 ; sh:maxInclusive 20.0 ;
+    sh:message "Lean-to-fat ratio is required, xsd:double, in [0.1, 20.0]. It is the primary signal in both the phenotype definitions and the risk cascade; without it no classification is meaningful." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasAndroidGynoidRatio ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:double ;
+    sh:minInclusive 0.2 ; sh:maxInclusive 3.0 ;
+    sh:message "Android-to-gynoid ratio is required, xsd:double, in [0.2, 3.0]. It is the second term in the risk cascade and separates the skinny-fat phenotypes from obesity." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasBodyFatPct ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:double ;
+    sh:minInclusive 2.0 ; sh:maxInclusive 75.0 ;
+    sh:message "Body-fat percentage is required, xsd:double, in [2.0, 75.0]. Nothing in OWL constrains a percentage to 0-100, so this bound exists only here." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasBMD ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:double ;
+    sh:minInclusive 0.3 ; sh:maxInclusive 2.0 ;
+    sh:message "Bone mineral density is required, xsd:double, in [0.3, 2.0] g/cm2. Bone-density status is one of the three reported dimensions." ;
+    sh:severity sh:Violation ;
+  ] ;
+
+  # Optional, but typed and bounded when present.
+  sh:property [
+    sh:path bc:hasTrunkToLegRatio ;
+    sh:maxCount 1 ; sh:datatype xsd:double ;
+    sh:minInclusive 0.2 ; sh:maxInclusive 5.0 ;
+    sh:message "Trunk-to-leg ratio, when present, must be a single xsd:double in [0.2, 5.0]. Required in practice only to reach clinical polygenic lipodystrophy." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasBMI ;
+    sh:maxCount 1 ; sh:datatype xsd:double ;
+    sh:minInclusive 8.0 ; sh:maxInclusive 90.0 ;
+    sh:message "BMI, when present, must be a single xsd:double in [8.0, 90.0]. Recorded but deliberately unused by every phenotype definition." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasTotalFatLbs ;
+    sh:maxCount 1 ; sh:datatype xsd:double ;
+    sh:minInclusive 2.0 ; sh:maxInclusive 400.0 ;
+    sh:message "Total fat mass, when present, must be a single xsd:double in [2.0, 400.0] lb." ;
+    sh:severity sh:Violation ;
+  ] ;
+  sh:property [
+    sh:path bc:hasLeanMassLbs ;
+    sh:maxCount 1 ; sh:datatype xsd:double ;
+    sh:minInclusive 20.0 ; sh:maxInclusive 400.0 ;
+    sh:message "Lean mass, when present, must be a single xsd:double in [20.0, 400.0] lb." ;
+    sh:severity sh:Violation ;
+  ] .
+
+#################################################################
+# 3) Every locally minted term is documented
+#################################################################
+# The same requirement as qc01/qc02, expressed as a shape so that a term added
+# in Protege fails validation as well as QC. Deliberate redundancy: the two
+# layers are run by different people at different times.
+
+shp:DocumentedTermShape
+  a sh:NodeShape ;
+  sh:target [
+    a sh:SPARQLTarget ;
+    sh:select """
+      SELECT ?this WHERE {
+        ?this a <http://www.w3.org/2002/07/owl#Class> .
+        FILTER (!isBlank(?this))
+        FILTER regex(str(?this), "[#/][A-Z][A-Za-z0-9]*$")
+        FILTER (!regex(str(?this), "[#/][A-Za-z]+_[0-9]+$"))
+      }
+    """ ;
+  ] ;
+  rdfs:label "Documented term shape"@en ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+    sh:message "Every locally minted class must carry at least one rdfs:label." ;
+    sh:severity sh:Violation ;
+  ] .
