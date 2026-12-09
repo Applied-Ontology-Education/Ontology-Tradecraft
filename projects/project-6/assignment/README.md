@@ -355,7 +355,7 @@ Following BFO's categories, CCO separates the information, its carrier and the q
 ## Future Work
 - **Parts and aggregates.** Model framed paintings, mounted fragments, bound volumes and archival collections with separate bearers (BFO object aggregates or parts), each with its own qualities.
 - **Physical presentation over time.** Test CCO's Act of Measuring and Stasis of Quality, with BFO's and CCO's time modules, to tie a measurement to the state it was taken in (Issue 18).
-- **Measurements on an Instance.** ARM lets catalogers record dimensions on an Instance as well as an Item. A BFO solution is unclear. Options to test: a representative Item, treating the Instance as an information content entity, or a measurement that represents an average across Items.
+- **Measurements on an Instance.** ARM lets catalogers record dimensions on an Instance as well as an Item, and the revision will keep Instance-level measurements. A BFO alignment is unclear, because a quality such as height needs a material bearer. Options to test: a representative Item, treating the Instance as an information content entity, or a measurement that represents an average across Items. I have been recommended to look at ARGO, the Arguments Ontology (Beverley et al., 2026).
 - **Conceptual comparison of what a measurement is.** Spell out the assumptions behind each model. ARM treats a measurement as being about the resource itself, and some ARM definitions describe it as taken at a point in time, close to an act of measuring. CCO treats a measurement as information about a quality that the object bears. This comparison would help the ARM group understand the alignment and would inform the term mappings.
 - **More records in CI.** Let the transform read every record in `src/data/`, so new records are transformed and validated automatically.
 - **LLM-rewritten definitions (considered and not done).** An LLM could rewrite ARM's definitions in CCO's form ("An X is a Y that Z") to make the commitment in each definition explicit. It was left out because the mapping compares ARM's definitions as ARM publishes them; a rewritten definition would put the LLM's wording into the meaning being compared, and would need review by ARM's maintainers before it could be used.
@@ -383,6 +383,8 @@ ARM BIBFRAME Extension Task Force. (2021a). *Art and Rare Materials BIBFRAME ont
 ARM BIBFRAME Extension Task Force. (2021b). *Art and Rare Materials core ontology* (Version 1.0) [Ontology]. https://w3id.org/arm/ontology/1.0/
 
 ARM Technical Subteam. (2026, August 11). *ARM as a BIBFRAME extension: Position paper for discussion* [Unpublished manuscript].
+
+Beverley, J., Otte, N., Sculley, A., Guillon, J.-B., Donohue, B., Ruttenberg, A., Schreiber, Y., & Franda, F. (2026). ARGO: A reference ontology for arguments. *Applied Ontology*. https://doi.org/10.1177/15705838261509284
 
 Basic Formal Ontology. (2020). *BFO 2020* [Ontology]. http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
 
