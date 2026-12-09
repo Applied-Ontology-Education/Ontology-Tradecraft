@@ -39,7 +39,7 @@ def preprocess_definitions(defs, edit):
             continue
         defs[index]["definition"] = rowdict["Improved Definition"]
         edit_count += 1
-    print(f"Registered {edit_count} improved definitions")
+    print(f"Moved {edit_count} newly improved definitions to definition table")
     missing_parent_count = 0
     missing_article_count = 0
     for index, rowdict in defs.items():
@@ -92,7 +92,10 @@ def main():
     else:
         defs = csv2dict(os.path.join("data", "definitions.csv"))
     edit_file = os.path.join("data", "definitions_edit.csv")
-    edit = csv2dict(edit_file)
+    if os.path.isfile(edit_file):
+        edit = csv2dict(edit_file)
+    else:
+        edit = {}
     defs, edit = preprocess_definitions(defs, edit)
     dict2csv(defs, enriched_file)
     if len(edit.keys()) > 0:
