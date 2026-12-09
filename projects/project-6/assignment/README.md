@@ -49,18 +49,20 @@ This project is an exploratory attempt. It tests one outside model against one A
 
 ## Pipeline
 
-| # | Step | Builds on | What it does | Purpose |
-|---|---|---|---|---|
-| 1 | Set up | P4 | Add the CCO 2.2 merged file, convert ARM 1.0 (`arm_1_0.rdf`) to Turtle, write `requirements.txt` | Necessary files |
-| 2 | Test records | P2 | Write four measurement examples from the ARM implementation guidelines (correcting their errors) and two real Beinecke records in Turtle | ARM data |
-| 3 | Terms | P3, P5 | List the 12 ARM measurement terms and 18 CCO/BFO terms with labels and definitions | Defines the comparison set |
-| 4 | Term and value mapping | P3 | Decide each ARM → CCO correspondence by hand and write it two ways: SKOS links and OWL axioms | RQ1 (Alignment); sets up Step 6 |
-| 5 | LLM candidate mappings | P5 | Gemini proposes a CCO match, SKOS relation, OWL axiom and rationale for each ARM term from ARM's labels and definitions only; its answers are compared with the reviewed mapping | Tests whether an LLM makes the same alignment judgments |
-| 6 | Reason | P3, P5 | Merge ARM, CCO and the test records with each mapping version; run HermiT; check consistency and list new inferences | RQ3 (Commitment) |
-| 7 | Transform | P4 | Rewrite the two Beinecke records in CCO's measurement pattern | Shows what full reuse requires |
-| 8 | Validate | P4 | Coverage table, SHACL shapes, SPARQL round trip | RQ2 (Coverage) |
-| 9 | CI | P4 | GitHub Actions reruns Steps 4 and 6–8 on every push and checks the results match this README | Reproducibility |
-| 10 | Write-up and deliverable | P5 | README, pull request, video | Deliverable |
+| # | Step | Builds on | What it does | Script | Purpose |
+|---|---|---|---|---|---|
+| 1 | Set up | P4 | Add the CCO 2.2 merged file, convert ARM 1.0 (`arm_1_0.rdf`) to Turtle, write `requirements.txt` | `convert_arm_to_ttl.py` | Necessary files |
+| 2 | Test records | P2 | Write four measurement examples from the ARM implementation guidelines (correcting their errors) and two real Beinecke records in Turtle | None (written by hand) | ARM data |
+| 3 | Terms | P3, P5 | List the 12 ARM measurement terms and 18 CCO/BFO terms with labels and definitions | `extract_terms.py` | Defines the comparison set |
+| 4 | Term and value mapping | P3 | Decide each ARM → CCO correspondence by hand and write it two ways: SKOS links and OWL axioms | `build_mappings.py` | RQ1 (Alignment); sets up Step 6 |
+| 5 | LLM candidate mappings | P5 | Gemini proposes a CCO match, SKOS relation, OWL axiom and rationale for each ARM term from ARM's labels and definitions only; its answers are compared with the reviewed mapping | `llm_candidate_mappings.py`, `compare_llm.py` | Tests whether an LLM makes the same alignment judgments |
+| 6 | Reason | P3, P5 | Merge ARM, CCO and the test records with each mapping version; run HermiT; check consistency and list new inferences | `run_reasoning.py` | RQ3 (Commitment) |
+| 7 | Transform | P4 | Rewrite the two Beinecke records in CCO's measurement pattern | `transform_to_cco.py` | Shows what full reuse requires |
+| 8 | Validate | P4 | Coverage table, SHACL shapes, SPARQL round trip | `coverage_table.py`, `run_shacl_validate.py`, `run_sparql_qc.py` | RQ2 (Coverage) |
+| 9 | CI | P4 | GitHub Actions reruns Steps 4 and 6–8 on every push and checks the results match this README | `.github/workflows/project6-tests.yml` | Reproducibility |
+| 10 | Write-up and deliverable | P5 | README, pull request, video | None (written by hand) | Deliverable |
+
+The scripts are in `src/scripts/`. In Steps 4, 7 and 8 the decisions are made by hand (the mapping CSVs, the transform's modeling choices, the SHACL shapes and SPARQL query); the scripts build the files and run the checks. `transform_to_cco.py` runs before `run_reasoning.py` because run 6 reasons over its output (see How to run).
 
 **Comparison set.** The candidates for mapping (`src/mappings/terms_values.csv`) are all 12 ARM 1.0 measurement terms; the 8 CCO/BFO terms in the CCO measurement design pattern from Project 4; the CCO units used in the test records (centimeter, inch, foot); and handpicked CCO terms that might answer ARM terms (Height, Width, Length, One Dimensional Extent, Size Quality, *is measured by*, *is measurement unit of*). Not all of them became mapping targets: Length, One Dimensional Extent and Size Quality were considered and not used. Because ARM's measurement model is small, the set was selected and mapped by hand.
 
