@@ -1,7 +1,21 @@
-# Title: 
+# Title:
 #    Definition Required
-# Constraint Description: 
-#    Any class or object property must have a non-empty definition with an English language tag.  
+# Constraint Description:
+#    Any class or object property must have a non-empty definition with an English language tag.
 # Severity:
 #     Warning
 
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?element
+WHERE {
+  ?element a ?type .
+  FILTER (?type IN (owl:Class, owl:ObjectProperty))
+  FILTER (isIRI(?element))
+  FILTER NOT EXISTS {
+    ?element (skos:definition|obo:IAO_0000115) ?definition .
+    FILTER (LANGMATCHES(LANG(?definition), "en") && STRLEN(STR(?definition)) > 0)
+  }
+}
