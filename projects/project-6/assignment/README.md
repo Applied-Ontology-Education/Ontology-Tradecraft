@@ -157,7 +157,7 @@ A mapping alone cannot answer this question: linking ARM's unit properties to CC
 
 `src/scripts/transform_to_cco.py` writes `src/data_cco/bein1_cco.ttl`, `src/data_cco/bein2_cco.ttl` and `reports/transform_log.csv`, which lists every ARM statement and what happened to it. Each choice the transform makes is a modeling decision:
 
-1. **Measurements move from the Instance to the Item.** CCO needs a physical bearer for a quality such as height, and in BIBFRAME the physical copy is the Item. The ARM records attach measurement groups to a `bf:Instance`, so the transform creates a `bf:Item` for each record (typed as a CCO Material Artifact and linked with `bf:itemOf`) and makes it the bearer of the measured qualities. This fits ARM's domain: rare-materials cataloging records the dimensions of the copy in hand, so the measured object is a single Item.
+1. **Measurements move from the Instance to the Item.** CCO needs a physical bearer for a quality such as height, and in BIBFRAME the physical copy is the Item. The ARM records attach measurement groups to a `bf:Instance`, so the transform creates a `bf:Item` for each record (typed as a CCO Material Artifact and linked with `bf:itemOf`) and makes it the bearer of the measured qualities. ARM allows measurements on either the Instance (shared by all copies) or the Item (one copy). This exploration moves them to the Item because CCO needs a material bearer; measurements on an Instance have no CCO equivalent yet (see Future Work).
 2. **One height per object.** In bein2 the amulet's height is recorded twice, 40 cm and 39.5 cm, in separate measurement groups. Both describe the same dimension of the same object, so the transform creates a single Height quality and links both measurements to it. The record does not state this link, however we can make the interpretation that this is the case. Both values are kept because the catalog data records both.
 3. **One carrier per measurement.** In CCO 2.2, *uses measurement unit* has the domain Information Bearing Entity, so the unit goes on a carrier that the measurement depends on, not on the measurement itself (Common Core Ontologies, 2026). CCO does not say how many carriers a measurement needs. The transform creates one carrier per measurement (e.g. `ex:bein2_m1_ibe`), holding exactly one value and one unit, so that each value stays paired with its unit. The carrier stands for the part of the resource description that records this measurement.
 4. **A new value property.** CCO 2.2 has no active datatype property for a measured value (Issue 15). The transform defines `ex:hasMeasuredValue` (domain Information Bearing Entity, range `xsd:decimal`) in `src/ontologies/arm_cco_ext.ttl`. `rdf:value` was not reused on the carrier because OWL 2 reserves IRIs in the `rdf:` namespace, so it cannot be declared a data property in an OWL 2 DL ontology (W3C OWL Working Group, 2012); in our runs ROBOT read it as an annotation property, which the reasoner ignores. 
@@ -264,6 +264,8 @@ The same links appear for all 20 measurements that use `arm:measures` (of 22 in 
 - The reasoner treats aat:300055644, the general concept "height", as the thing measured, and types it as a BFO entity. In CCO a measurement should be about the object's own height (Issue 6).
 - The value (41 cm) stays on `rdf:value`, because CCO 2.2 has no active datatype property for a measured value to map to (Issue 15).
 
+These inferences follow correctly from CCO and BFO, but they are not what ARM intends. Someone familiar with ARM would expect a measurement to be about the physical object, not about the AAT concept or a quality.
+
 **4. Full reuse needs a different data shape (runs 5 and 6).**
 A mapping relates ARM's terms to CCO's but cannot add individuals to the data. Using CCO's measurement pattern in full turns the single ARM individual bein1_m1 into a measurement, a carrier holding the value and unit, the book's height and the book itself (see the amulet diagrams in Step 7), plus a value property CCO leaves to the modeler. Run 6 shows that data reshaped this way is consistent with CCO 2.2 (RQ2).
 
@@ -283,7 +285,7 @@ Without reshaping, an alignment can document the correspondence (SKOS, run 2) or
 Issues are numbered in the order they came up; most are discussed in Results.
 
 ### Test records (Step 2)
-1. **ARM cannot link measurements of the same dimension.** `arm:measures` points to a general AAT concept, so two values for the same height (e.g. 40 cm and 39.5 cm in bein2) appear unrelated. CCO can state the link (RQ2).
+1. **ARM cannot link measurements of the same dimension.** `arm:measures` points to a general AAT concept, so two values for the same height (e.g. 40 cm and 39.5 cm in bein2) appear unrelated. CCO can state the link (RQ2). BIBFRAME and ARM give no basis for treating values in separate groups as equivalent, so linking them (Decision 2) is an interpretation a cataloger would need to confirm.
 2. **ARM's guidance on physical presentation is inconsistent.** The guidelines record "with frame" as free text; the property's and MeasurementGroup's definitions disagree on where it belongs; the vocabulary lacks terms such as "framed" or "mounted".
 3. **The guidelines' examples are unreliable as published.** They do not parse, use non-existent terms (`bf:measures`) and mislabel width as height. Corrections are noted in each file in `src/data/`.
 4. **Real catalog data leaves key facts implicit.** MARC records do not say what was measured, in which state, or whether two values describe the same dimension.
@@ -314,6 +316,7 @@ Issues are numbered in the order they came up; most are discussed in Results.
 **Data**
 - Six test records: four measurement examples from the ARM implementation guidelines and two real Beinecke records. No large-scale catalog data.
 - The test records were written by hand from the guidelines and MARC records. Some facts are interpretations, e.g. that bein2's 40 cm and 39.5 cm describe the same height, and that the amulet was measured unrolled (from the digitized image).
+- Why the amulet's height is recorded twice is unknown; both values may have been kept for provenance. Because what was measured is unclear, the amulet is a weak example to share with the ARM group. A more specific, verifiable item, such as a book with a fold-out map, would be better.
 
 **Mapping and LLMs**
 - One reviewer (me) for the mappings.
@@ -350,6 +353,8 @@ Following BFO's categories, CCO separates the information, its carrier and the q
 ## Future Work
 - **Parts and aggregates.** Model framed paintings, mounted fragments, bound volumes and archival collections with separate bearers (BFO object aggregates or parts), each with its own qualities.
 - **Physical presentation over time.** Test CCO's Act of Measuring and Stasis of Quality, with BFO's and CCO's time modules, to tie a measurement to the state it was taken in (Issue 18).
+- **Measurements on an Instance.** ARM lets catalogers record dimensions on an Instance as well as an Item. A BFO solution is unclear. Options to test: a representative Item, treating the Instance as an information content entity, or a measurement that represents an average across Items.
+- **Conceptual comparison of what a measurement is.** Spell out the assumptions behind each model. ARM treats a measurement as being about the resource itself, and some ARM definitions describe it as taken at a point in time, close to an act of measuring. CCO treats a measurement as information about a quality that the object bears. This comparison would help the ARM group understand the alignment and would inform the term mappings.
 - **More records in CI.** Let the transform read every record in `src/data/`, so new records are transformed and validated automatically.
 - **LLM-rewritten definitions (considered and not done).** An LLM could rewrite ARM's definitions in CCO's form ("An X is a Y that Z") to make the commitment in each definition explicit. It was left out because the mapping compares ARM's definitions as ARM publishes them; a rewritten definition would put the LLM's wording into the meaning being compared, and would need review by ARM's maintainers before it could be used.
 
