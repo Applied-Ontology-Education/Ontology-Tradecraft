@@ -354,7 +354,7 @@ Following BFO's categories, CCO separates the information, its carrier and the q
 
 **On automation.** The mapping decisions in this project needed a person to manually make the decision and review it. Both LLMs were misled by a same-label match, overstated how close matches were, and treated inverse properties inconsistently. They were useful as a source of candidates and as a second check, and the comparison shows where a reviewer has to look closely. Everything after the mapping (building the mapping files, the transform, reasoning, validation) is automated and rerun in CI.
 
-## Next step and future Work
+## Next steps and future work
 Here are my next steps to continue this project:
 
 1. **Conceptual comparison of what a measurement is.** Spell out the assumptions behind each model. ARM treats a measurement as being about the resource itself, and some ARM definitions describe it as taken at a point in time, close to an act of measuring. CCO treats a measurement as information about a quality that the object bears. This comparison would help the ARM group understand the alignment and would inform the term mappings.
