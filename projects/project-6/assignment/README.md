@@ -40,7 +40,7 @@ This project is an exploratory attempt. It tests one outside model against one A
 - A small set of test records: four measurement examples from the ARM implementation guidelines, plus two real Beinecke Library records
 
 **Out of scope**
-- Other outside models, including Gist, which the position paper recommends. QUDT appears only as the unit URIs already used in ARM's examples. It is not evaluated as a model.
+- Other outside models, including Gist, which the position paper focuses on. QUDT appears only as the unit URIs already used in ARM's examples. It is not evaluated as a model.
 - Other ARM modules (events, bindings, typing, items)
 - Full BIBFRAME ontology
 - Large-scale catalog data (only two real records are used)
@@ -271,7 +271,7 @@ These inferences follow correctly from CCO and BFO, but they are not what ARM in
 **4. Full reuse needs a different data shape (runs 5 and 6).**
 A mapping relates ARM's terms to CCO's but cannot add individuals to the data. Using CCO's measurement pattern in full turns the single ARM individual bein1_m1 into a measurement, a carrier holding the value and unit, the book's height and the book itself (see the amulet diagrams in Step 7), plus a value property CCO leaves to the modeler. Run 6 shows that data reshaped this way is consistent with CCO 2.2 (RQ2).
 
-The results match the position paper's account of commitment (ARM Technical Subteam, 2026, Section 3.2): ARM controls the scope of a commitment but not its depth. Run 5 narrows the scope by leaving out units and stays consistent, but within that scope CCO's axioms apply in full: every measurement becomes *about* and *describes* its AAT concept, and the AAT concepts become BFO entities. Run 3 shows why the paper warns against cross-ontology sub-properties (Section 3.4): the `rdfs:subPropertyOf` axiom on `hasUnit` makes every measurement with a unit an independent continuant, through CCO's *is measurement unit of* and the range of BFO's *generically depends on*. Combining this with the `measures` axiom, which makes the same measurement information, makes the data inconsistent.
+The results match the draft position paper's account of commitment (ARM Technical Subteam, 2026, Section 3.2): ARM controls the scope of a commitment but not its depth. Run 5 narrows the scope by leaving out units and stays consistent, but within that scope CCO's axioms apply in full: every measurement becomes *about* and *describes* its AAT concept, and the AAT concepts become BFO entities. Run 3 shows why the paper warns against cross-ontology sub-properties (Section 3.4): the `rdfs:subPropertyOf` axiom on `hasUnit` makes every measurement with a unit an independent continuant, through CCO's *is measurement unit of* and the range of BFO's *generically depends on*. Combining this with the `measures` axiom, which makes the same measurement information, makes the data inconsistent.
 
 #### Answer to RQ3
 Linking ARM's measurement terms to CCO through OWL commits ARM measurements to being BFO information entities about whatever they measure. Including the unit properties also commits them to being physical carriers, which BFO forbids, so the data becomes inconsistent. Without the unit properties the data stays consistent, but CCO's axioms still apply in full within that scope.
@@ -352,11 +352,16 @@ Following BFO's categories, CCO separates the information, its carrier and the q
 
 **On automation.** The mapping decisions in this project needed a person to manually make the decision and review it. Both LLMs were misled by a same-label match, overstated how close matches were, and treated inverse properties inconsistently. They were useful as a source of candidates and as a second check, and the comparison shows where a reviewer has to look closely. Everything after the mapping (building the mapping files, the transform, reasoning, validation) is automated and rerun in CI.
 
-## Future Work
+## Next step and future Work
+Here are my next steps to continue this project:
+
+1. **Conceptual comparison of what a measurement is.** Spell out the assumptions behind each model. ARM treats a measurement as being about the resource itself, and some ARM definitions describe it as taken at a point in time, close to an act of measuring. CCO treats a measurement as information about a quality that the object bears. This comparison would help the ARM group understand the alignment and would inform the term mappings.
+2. **Act of Measuring and Shape Quality.** Look at CCO's Act of Measuring (a process) and Shape Quality (with subclasses such as Folded and Coiled) as possible alignment for ARM's measurement and physical presentation. Tying a measurement to the state it was taken in might also need me to look at BFO's and CCO's time modules (Issue 18).
+3. **Measurements on an Instance.** ARM lets catalogers record dimensions on an Instance as well as an Item, and the revision will keep Instance-level measurements. A BFO alignment is unclear, because a quality such as height needs a material bearer. Options to test: a representative Item, treating the Instance as an information content entity, or a measurement that represents an average across Items. I have been recommended to look at ArgO, the Arguments Ontology (Beverley et al., 2026).
+4. **A more specific, verifiable example.** Test the pattern on an item where it is clear what was measured, such as a book with a fold-out map, so the example can be shared with the ARM group.
+
+Other possible future work:
 - **Parts and aggregates.** Model framed paintings, mounted fragments, bound volumes and archival collections with separate bearers (BFO object aggregates or parts), each with its own qualities.
-- **Physical presentation over time.** Test CCO's Act of Measuring and Stasis of Quality, with BFO's and CCO's time modules, to tie a measurement to the state it was taken in (Issue 18).
-- **Measurements on an Instance.** ARM lets catalogers record dimensions on an Instance as well as an Item, and the revision will keep Instance-level measurements. A BFO alignment is unclear, because a quality such as height needs a material bearer. Options to test: a representative Item, treating the Instance as an information content entity, or a measurement that represents an average across Items. I have been recommended to look at ARGO, the Arguments Ontology (Beverley et al., 2026).
-- **Conceptual comparison of what a measurement is.** Spell out the assumptions behind each model. ARM treats a measurement as being about the resource itself, and some ARM definitions describe it as taken at a point in time, close to an act of measuring. CCO treats a measurement as information about a quality that the object bears. This comparison would help the ARM group understand the alignment and would inform the term mappings.
 - **More records in CI.** Let the transform read every record in `src/data/`, so new records are transformed and validated automatically.
 - **LLM-rewritten definitions (considered and not done).** An LLM could rewrite ARM's definitions in CCO's form ("An X is a Y that Z") to make the commitment in each definition explicit. It was left out because the mapping compares ARM's definitions as ARM publishes them; a rewritten definition would put the LLM's wording into the meaning being compared, and would need review by ARM's maintainers before it could be used.
 
