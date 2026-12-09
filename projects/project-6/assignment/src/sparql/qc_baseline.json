@@ -1,0 +1,19 @@
+{
+  "_comment": [
+    "Known QC violations that are accepted for now, so that CI is green on them",
+    "and RED on anything new. A baseline is not a suppression: each entry has to",
+    "name the defect, say why it is not fixed yet, and point at where the fix is",
+    "tracked. The runner fails if a baselined query starts returning a DIFFERENT",
+    "number of rows than recorded here, in either direction -- so the entry",
+    "cannot silently cover a second defect, and it has to be deleted once the",
+    "first one is fixed."
+  ],
+  "baselined": {
+    "qc06_no_foreign_namespace_minting.rq": {
+      "rows": 82,
+      "reason": "Every term of the DEXA module is minted inside BFO's namespace (http://purl.obolibrary.org/obo/bfo.owl#) because the Protege export set both @base and the default prefix to the imported BFO file. The ontology is consistent and classifies correctly; the IRIs are simply not ours.",
+      "why_not_fixed": "Fixing it changes 82 IRIs, which is a breaking change to a live endpoint: backend/app/reasoner.py resolves every entity through this namespace, and any stored classification result referencing these IRIs would dangle. It is a migration, not an edit.",
+      "tracked_in": "docs/QC_FINDINGS.md#finding-1"
+    }
+  }
+}

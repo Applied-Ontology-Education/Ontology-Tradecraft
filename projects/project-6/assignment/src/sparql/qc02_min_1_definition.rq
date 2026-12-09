@@ -1,0 +1,29 @@
+# Title:
+#     Every Locally Minted Class Has A Textual Definition
+# Constraint Description:
+#     Every class declared by this project must carry a textual definition,
+#     expressed either as skos:definition or as IAO_0000115 ("definition"),
+#     the OBO annotation property BFO itself uses. A defined class whose
+#     clinical meaning lives only in a threshold expression cannot be reviewed
+#     by a clinician, and cannot be matched against another ontology.
+# Severity:
+#     Violation
+#
+# A valid ontology returns ZERO rows.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?class ?error
+WHERE {
+  ?class rdf:type owl:Class .
+  FILTER (!isBlank(?class))
+  FILTER regex(str(?class), "[#/][A-Z][A-Za-z0-9]*$")
+  FILTER (!regex(str(?class), "[#/][A-Za-z]+_[0-9]+$"))
+  FILTER NOT EXISTS { ?class skos:definition ?d1 }
+  FILTER NOT EXISTS { ?class obo:IAO_0000115  ?d2 }
+  BIND (concat("VIOLATION: class has no skos:definition or IAO_0000115 definition: ", str(?class)) AS ?error)
+}
+ORDER BY ?class

@@ -1,0 +1,18 @@
+# The silent one. hasLeanToFatRatio typed xsd:decimal instead of xsd:double.
+# The ontology stays consistent, HermiT returns an answer, and the answer was
+# computed as if this measurement had never been supplied.
+# Must be caught by qc07.
+@prefix bc:   <http://purl.obolibrary.org/obo/bfo.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+bc:bad_person_02 rdf:type owl:NamedIndividual , bc:Female ;
+    bc:hasAge "29"^^xsd:integer ;
+    bc:hasBodyCompositionAssessment bc:bad_scan_02 .
+
+bc:bad_scan_02 rdf:type owl:NamedIndividual , bc:DexaScan ;
+    bc:hasLeanToFatRatio "1.842"^^xsd:decimal ;
+    bc:hasAndroidGynoidRatio "1.11"^^xsd:double ;
+    bc:hasBodyFatPct "35.2"^^xsd:double ;
+    bc:hasBMD "0.871"^^xsd:double .

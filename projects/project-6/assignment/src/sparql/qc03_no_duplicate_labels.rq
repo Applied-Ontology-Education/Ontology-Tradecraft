@@ -1,0 +1,22 @@
+# Title:
+#     No Duplicate Labels
+# Constraint Description:
+#     No two distinct terms shall share an rdfs:label lexical string. Duplicate
+#     labels make a term unresolvable by name, which breaks both human review
+#     and any LLM-assisted mapping step that keys on labels.
+# Severity:
+#     Warning
+#
+# A valid ontology returns ZERO rows.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?term ?otherTerm ?label ?error
+WHERE {
+  ?term      rdfs:label ?label .
+  ?otherTerm rdfs:label ?label .
+  FILTER (str(?term) < str(?otherTerm))
+  FILTER (!isBlank(?term) && !isBlank(?otherTerm))
+  BIND (concat("WARNING: shared rdfs:label '", str(?label), "' on ", str(?term), " and ", str(?otherTerm)) AS ?error)
+}
+ORDER BY ?label

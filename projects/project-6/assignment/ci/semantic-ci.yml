@@ -1,0 +1,102 @@
+name: Semantic CI
+
+# Runs the whole validation layer on every change to the ontology, the shapes,
+# the QC queries, the scripts that generate RDF, or the backend that serves it.
+#
+# The order is deliberate: cheapest and most specific first. A Turtle syntax
+# error should not be discovered by a reasoner timing out, and a drifted
+# generated file should be reported as drift rather than as a mysterious QC
+# failure further down.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: semantic-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Reasoner, SHACL, SPARQL QC
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # HermiT is a Java program. owlready2 shells out to it, and without a JRE
+      # sync_reasoner_hermit fails with an error about the binary rather than
+      # about the ontology.
+      - name: Set up Java (HermiT)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-validation.txt
+          pip install -r backend/requirements.txt
+
+      - name: Turtle parses
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from rdflib import Graph
+          files = sorted(Path("src").rglob("*.ttl"))
+          assert files, "no Turtle files found"
+          for f in files:
+              g = Graph(); g.parse(str(f), format="turtle")
+              print(f"{len(g):6d} triples  {f}")
+          PY
+
+      # Generated files are committed so a reviewer can read them in a diff.
+      # That only works if they are actually regenerable, so CI regenerates and
+      # fails on drift -- otherwise a hand-edit to a generated file survives
+      # until the next person runs the generator and loses it.
+      - name: Generated artifacts are in sync
+        run: |
+          python scripts/extract_unannotated_terms.py
+          python scripts/build_annotations.py
+          git diff --exit-code -- src/ontology/annotations.ttl \
+            || { echo "::error::A generated file is out of sync with its generator. Run the scripts and commit the result."; exit 1; }
+
+      - name: SPARQL quality control
+        run: python scripts/run_sparql_qc.py
+
+      - name: SHACL validation
+        run: python scripts/run_shacl_validate.py
+
+      # Negative control. If the shapes and queries have stopped catching the
+      # fixtures built to break them, the green build above means nothing.
+      - name: Negative fixtures are still rejected
+        run: |
+          python scripts/run_shacl_validate.py --expect-violations \
+            --data src/ontology/BodyCompOntologyv0.ttl \
+            --data src/ontology/annotations.ttl \
+            --data src/data/negative_fixtures/bad_out_of_range.ttl
+          python scripts/run_shacl_validate.py --expect-violations \
+            --data src/data/negative_fixtures/bad_missing_call_contributes.ttl
+
+      - name: Reasoner consistency and reference entailments
+        run: python scripts/check_consistency.py
+
+      # The competency questions are the ontology's stated purpose, so a change
+      # that silently stops answering one of them is a regression even when
+      # every shape and query still passes. The runner exits non-zero if any
+      # question returns no rows.
+      - name: Competency questions still answered
+        run: python scripts/run_competency_questions.py
+
+      - name: Test suite
+        run: python -m pytest tests -q
