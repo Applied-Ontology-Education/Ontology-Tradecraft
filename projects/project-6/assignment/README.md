@@ -79,6 +79,7 @@ pytest                   18 passed, 1 xfailed
 | `ci/semantic-ci.yml` | The workflow that runs every layer above on each push. |
 | `docs/design.md` | Modelling decisions, including the one deliberate departure from BFO. |
 | `docs/QC_FINDINGS.md` | Four defects the checks found, each with its cost and its fix or deferral. |
+| `presentation/p6_slides.pdf` | The presentation, 17 slides. |
 
 ## A note on the data
 
