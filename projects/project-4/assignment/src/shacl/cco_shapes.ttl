@@ -23,28 +23,120 @@ ex:ArtifactHasSDCShape
 #################################################################
 # 2) SDC is measured by at least one MICE (coverage via inverse) 
 #################################################################
+ex:SDCIsMeasuredShape
+  a sh:NodeShape ;
+  sh:tagetClass bfo:SpecificallyDependentCOntinuant ;
+  sh:property [
+    sh:path [sh:inversePath cco:is_measure_of ] ;
+    sh:minCount 1 ;
+    sh:Class cco:MeasurementInformationContentEntity ;
+    sh:message "Every SDC must be measured by at least one MICE." ;
+    sh:severity sh:Violation
+  ] .
 
 #################################################################
 # 3) MICE measures exactly one SDC (functional)
 #################################################################
+ex:MICEMeasuresOneSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementInformationContentEntity ;
+  sh:property [
+    sh:path cco:is_measure_of ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class bfo:SpecificallyDependentContinuant ;
+    sh:message "Every MICE must measure exactly one SDC." ;
+    sh:severity sh:Violation
+  ] .
 
 #################################################################
 # 4) MICE must have one unit and one numeric value (completeness)
 #################################################################
+ex:MICEHasUnitShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementInformationContentEntity ;
+  sh:property [
+    sh:path cco:uses_measurement_unity ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:MeasurementUnit ;
+    sh:message "Every MICE must use exactly one measurement Unit." ;
+    sh:severity sh:Violation
+  ] .
 
+ex:MICEHasValueShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementInformationContentEntity ;
+  sh:property [
+    sh:path cco:has_decimal_value ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "Every MICE must use exactly one numaric value." ;
+    sh:severity sh:Violation
+  ] .
 #################################################################
 # 5) No empty values in literals
 #################################################################
+ex:MICEValueNotEmptyShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementInformationEntity ;
+  sh:property [
+    sh:path cco:has_decimal_value ;
+    sh:nodeKind sh:Literal ;
+    sh:pattern "\\S" ;
+    sh:message "The MICE value must be a literal that is not empty or whitespace only." ;
+    sh:severity sh:Violation
+  ] .
 
 #################################################################
 # 6) Unit must match SDC being measured
 #################################################################
+ex:UnitMatchesSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementInformationEntity ;
+  sh:property [
+    sh:path ( cco:is_measure_of [ sh:inversePath cco:is_measure_of ] cco:uses_measurement_unit ) ;
+    sh:equals cco:uses_measurement_unit ;
+    sh:message "Every MICE measuring the same SDC must use the same measurement unit." ;
+    sh:severity sh:Violation
+  ] .
 
 #################################################################
 # 7) No duplicate MICE
 #################################################################
+ex:NoDuplicateMICEShape
+  a sh:NodeShape ;
+  sh:targetClass bfo:SpecificallyDependentContinuant ;
+  sh:property [
+    sh:path [sh:inversePath cco:is_measure_of] ;
+    sh:maxCount 1 ;
+    sh:message "An SDC may only be measured by one MICE." ;
+    sh:severity sh:Violation
+  ] .
 
 #################################################################
 # 8) No dangling/mistyped nodes 
 #################################################################
+ex:SDCIsBornByArtifactShape
+  a sh:NodeShape ;
+  sh:targetClass bfo:SpecificallyDependentContinuant ;
+  sh:property [
+    sh:path [ sh:inversePath bfo:bearer_of ] ;
+    sh:minCount 1 ;
+    sh:class cco:Artifact ;
+    sh:message "Every SDC must be borne by an Artifact." ;
+    sh:severity sh:Violation
+  ] .
+
+ex:UnitIsUsedByMICEShape
+  a sh:NodeShape ;
+  sh:targetClass cco:MeasurementUnit ;
+  sh:property [
+    sh:path [ sh:inversePath cco:uses_measurement_unit ] ;
+    sh:minCount 1 ;
+    sh:class cco:MeasurementInformationContentEntity ;
+    sh:message "Every Measurement Unit must be used by a MICE." ;
+    sh:severity sh:Violation ;
+  ] .
 

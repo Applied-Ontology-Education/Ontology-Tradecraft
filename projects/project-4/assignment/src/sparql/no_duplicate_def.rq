@@ -1,6 +1,16 @@
-# Title: 
+# Title:
 #    No Duplicate Definitions
-# Constraint Description: 
-#    No two ontology elements may have the exact same definition.    
+# Constraint Description:
+#    No two ontology elements may have the exact same definition.
 # Severity:
-#     Error 
+#     Error
+
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?element ?element2 ?definition
+WHERE {
+  ?element  (skos:definition|obo:IAO_0000115) ?definition .
+  ?element2 (skos:definition|obo:IAO_0000115) ?definition .
+  FILTER (?element != ?element2)
+}

@@ -1,0 +1,319 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex:   <http://example.org/> .
+
+<http://example.org/project2> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> .
+
+ex:Process a owl:Class ;
+    rdfs:label "Process" ;
+    skos:definition "An occurrent that has temporal proper parts and for some time depends on a material entity" ;
+    rdfs:subClassOf obo:BFO_0000015 .
+
+ex:GDC a owl:Class ;
+    rdfs:label "Generically Dependent Continuant" ;
+    skos:definition "A continuant that depends generally on other entities" ;
+    rdfs:subClassOf obo:BFO_0000031 .
+
+ex:Jet-Type a owl:Class ;
+    rdfs:label "Jet Type" ;
+    skos:definition "A Generically Dependent Continuant that qualifies a specification for a kind of jet" ;
+    rdfs:subClassOf ex:GDC .
+
+ex:Airbus-A320-NEO-specification a owl:Class ;
+    rdfs:label "Airbus A320 NEO spec" ;
+    skos:definition "A specification of an Airbus model that with the specific qualities determines if the Airbus is an Airbus A320 NEO" ;
+    rdfs:subClassOf ex:Jet-Type .
+
+ex:Airbus-A321-111-spec a owl:Class ;
+    rdfs:label "Airbus A321-111 spec" ;
+    skos:definition "A specification of an Airbus model that with the specific qualities determines if the Airbus is an Airbus A321-111 model" ;
+    rdfs:subClassof ex:Jet-Type .
+
+ex:ArtifactDesign a owl:Class ;
+    rdfs:label "Artifact Design" ;
+    skos:definition "A generically dependent continuant that specifies how an artifact is to be built." ;
+    rdfs:subClassOf ex:GDC .
+
+ex:ArtifactDesign1 a ex:ArtifactDesign ;
+    rdfs:label "Airbus A320NEO Artifact Design" ;
+    skos:definition "The artifact design that would denote the specification of an Airbus A320NEO model" .
+
+ex:ArtifactDesign2 a ex:ArtifactDesign ;
+    rdfs:label "Airbus A321 Artifact Design" ;
+    skos:definition "The artifact design that would denote the specification of an Airbus A321-111 model" .
+
+ex:JetEngine a owl:Class ;
+    rdfs:label "Jet Engine" ;
+    skos:definition "A material entity that produces thrust by expelling a high-speed jet of gas." ;
+    rdfs:subClassOf obo:BFO_0000040 .
+
+ex:FixedWing a owl:Class ;
+    rdfs:label "Fixed Wing" ;
+    skos:definition "A wing rigidly attached to an aircraft body." ;
+    rdfs:subClassOf obo:BFO_0000040 .
+
+ex:TestProcess a owl:Class ;
+    rdfs:label "Test Process" ;
+    skos:definition "A process in which a test is carried out." ;
+    rdfs:subClassOf obo:BFO_0000015 .        
+
+ex:hasLengthFt a owl:DatatypeProperty ;
+    rdfs:label "has Length Ft" ;
+    skos:definition "The overall length of an aircraft, in feet." ;
+    rdfs:range xsd:decimal .
+
+ex:TailHeightatOEWft a owl:DatatypeProperty ;
+    rdfs:label "has tail height at OEW ft" ;
+    skos:definition "The height of the aircraft's tail in feet" ;
+    rdfs:range xsd:decimal .
+
+ex:hasModelFAA a owl:DatatypeProperty ;
+    rdfs:label "has Model FAA" ;
+    skos:definition "The FAA model designator for an aircraft type." ;
+    rdfs:range xsd:string .
+
+ex:MaxApproachSpd a owl:DatatypeProperty ;
+    rdfs:label "Maximum Approach Speed in Knots" ;
+    skos:definition "The measured maximum speed of an aircraft" ;
+    rdfs:range xsd:decimal .
+
+ex:hasModelBADA a owl:DatatypeProperty ;
+    rdfs:label "has Model BADA" ;
+    skos:definition "The BADA model designator for an aircraft type." ;
+    rdfs:range xsd:string .
+
+ex:hasExactly2 a owl:ObjectProperty ;
+    rdfs:label "has exactly 2" ;
+    skos:definition "Denotes the exact quality of having two continuant parts"
+
+ex:isAbout a owl:ObjectProperty ;
+    rdfs:label "is about" ;
+    skos:definition "Describes the information that is of concern for a specific object" .
+
+ex:ParticipatesIn a owl:ObjectProperty ;
+    rdfs:label "Participates in" ;
+    skos:definition "Describes an entity that acts on a process" .
+
+ex:testprocess1 a ex:Process ;
+    rdfs:label "1st speed test" ;
+    skos:definition "First of the test processes" .
+
+ex:testprocess2 a ex:Process ;
+    rdfs:label "2nd speed test" ;
+    skos:definition "Second of the test processes" .
+
+ex:testprocess3 a ex:Process ;
+    rdfs:label "3rd speed test" ;
+    skos:definition "Third of the test processes" .
+
+ex:testprocess4 a ex:Process ;
+    rdfs:label "4th speed test" ;
+    skos:definition "Fourth of the test processes" .
+
+ex:testprocess5 a ex:Process ;
+    rdfs:label "5th speed test" ;
+    skos:definition "Fifth of the test processes".
+
+ex:hasManufacturer a owl:ObjectProperty ;
+    rdfs:label "has manufacturer" ;
+    skos:definition "Describes the relation of what entity manufactured the specific object" .
+
+ex:Airbus a owl:Class ;
+    rdfs:label "Airbus" ;
+    skos:definition "The manufacturer of a specific set of aircrafts" ;
+    rdfs:subClassOf obo:BFO_0000027 .
+
+ex:measure_1 a ex:GDC ;
+    rdfs:label "msr_1" ;
+    skos:definition "First measurement of speed during a specific test process" .
+
+ex:measure_2 a ex:GDC ;
+    rdfs:label "msr_2" ;
+    skos:definition "Second measurement of speed during a specific test process" .
+
+ex:measure_3 a ex:GDC ;
+    rdfs:label "msr_3" ;
+    skos:definition "Third measurement of speed during a specific test process" .
+
+ex:measure_4 a ex:GDC ;
+    rdfs:label "msr_4" ;
+    skos:definition "Fourth measurement of speed during a specific test process" .
+
+ex:measure_5 a ex:GDC ;
+    rdfs:label "msr_5" ;
+    skos:definition "Fifth measurement of speed during a specific test process" .
+
+ex:UsesMsrUnit a owl:ObjectProperty ;
+    rdfs:label "Uses Measurement Unit" ;
+    skos:definition "Denotes the unit of measurement for a measured value" .
+
+ex:isMeasureOf a owl:ObjectProperty ;
+    rdfs:label "is measurement of" ;
+    skos:definition "Relates a measurement to a material entity as a quality" .
+
+ex:hasMeasumentValue a owl:DatatypeProperty ;
+    rdfs:label "has Measurement Value" ;
+    skos:definition "Denotes the decimal value of a measurement" ;
+    rdf:range xsd:decimal .
+
+ex:Average1 a ex:GDC ;
+    rdfs:label "average_1" ;
+    skos:definition "An average of a specific collection of measurements" .
+
+ex:Knot a ex:MeasurementUnit ;
+    rdfs:label "Knot" ;
+    skos:definition "A type of measurement unit that describes the speed of one nautical mile per hour" .
+
+ex:MeasurementUnit a owl:Class ;
+    rdfs:label "Measurement Unit" ;
+    skos:definition "A specific conviention of recording lengths across a space" ;
+    rdfs:subClassOf ex:GDC .
+
+ex:ActOfAircraftProcessing a owl:Class ;
+    rdfs:label "Act of Aircraft Processing" ;
+    skos:definition "A process that processes the information, analysis, or evaluation of an aircraft" ;
+    rdfs:subClassOf ex:Process .
+
+ex:AircraftSpec a owl:Class ;
+    rdfs:label "Aircraft Spec" ;
+    skos:defintion "A certain specification of an aircraft that determines the aircraft from other aircrafts" ;
+    rdfs:subClassOf ex:ArtifactDesign .
+
+ex:AdaptEval a owl:Class ;
+    rdfs:label "Adaptability Evalutation" ;
+    skos:definition "A process that clarifies the ability for materials to be applied to an Artifact Design" ;
+    rdfs:subClassOf ex:Process .
+
+ex:Report a owl:Class ;
+    rdfs:label "Report" ;
+    skos:definition "A process of recording necessary elements of a process ;
+    rdfs:subClassOf ex:Process .
+
+ex:Recommending a owl:Class ;
+    rdfs:label "Recommending" ;
+    skos:definition "A process of giving informed advice for necessary procedures" ;
+    rdfs:subClassOf ex:Process .
+
+ex:EquipTest a owl:Class ;
+    rdfs:label "Equipment Test" ;
+    skos:definition "A process that tests the quality of equipment used for necessary procedures" ;
+    rdfs:subClassOf ex:Process .
+
+ex:Person a owl:Class ;
+    rdfs:label "Person" ;
+    skos:definition "A material enitity that qualifies as a Homo Sapien organism" ;
+    rdfs:subClassOf obo:BFO_0000040 .
+
+ex:JobRole a owl:Class ;
+    rdfs:label "Job Role" ;
+    skos:definiton "A realizable entity that inheres in a person by virtue of their position or occupational responsibilities within an organization" ;
+    rdfs:subClassOf obo:BFO_0000023 .
+
+ex:AeroEngineer a owl:Class ;
+    rdfs:label "Aerospace Role" ;
+    skos:definiton "A job role that is realized by responsibilities specific to Aerospace Engineering" ;
+    rdfs:subClassOf ex:JobRole .
+
+ex:AeroTechnician a owl:Class ;
+    rdfs:label "AeroTech Role" ;
+    skos:definiton "A job role that is realized by responsibilities specific to Aerospace Engineering and Operations Technologists and Technicians" ;
+    rdfs:subClassOf ex:JobRole .
+
+ex:inheresIn a owl:ObjectProperty ;
+    rdfs:domain ex:JobRole ;
+    rdfs:range ex:Person ;
+    skos:definition "Relates a job role to the person in which it inheres." .
+
+ex:SocCode a owl:Class ;
+    rdfs:label "Soc Code" ;
+    skos:definiton "A Generically Dependent Continuant that denotes the explicit numeral associated with a specific job role" ;
+    rdfs:subClassOf ex:GDC .
+
+ex:SocCode1 a owl:Class ;
+    rdfs:label "17-2010" ;
+    skos:definiton "A Soc Code that denotes the broad description of Aerospace Engineers" .
+
+ex:SocCode2 a owl:Class ;
+    rdfs:label "17-2011" ;
+    skos:definiton "A Soc Code that denotes the detailed description of Aerospace Engineers" .
+
+ex:SocCode3 a owl:Class ;
+    rdfs:label "17-3021" ;
+    skos:definition "A Soc Code that denotes the detailed description of Aerospace Operations Technicians" .
+
+ex:ownCode a owl:DatatypeProperty ;
+    rdfs:label "own code" ;
+    skos:definiton "The relation that distinguishes the specific role within an organization with a coded numeral" ;
+    rdfs:range xsd:string .
+
+ex:hasArea a owl:DatatypeProperty ;
+    rdfs:label "has area" ;
+    rdfs:range xsd:string ;
+    skos:definition "Relates an independent continuant to an area-related quality that inheres in it" .
+
+ex:jobTitle a owl:DatatypeProperty ;
+    rdfs:label "has job title" ;
+    rdfs:range xsd:string ;
+    skos:definition "A relation denoting the job title that is associated with the Soc Code" .
+
+ex:ActOfMeasuring a owl:Class ;
+    rdfs:subClassOf ex:Process ;
+    rdfs:label "Act of Measuring" ;
+    skos:definition "A process in which an entity's quality is assessed to find a value that adheres to a measurement unit" .
+
+ex:TotalEmployment a owl:Class ;
+    rdfs:subClassOf ex:Quality ;
+    rdfs:label "Total Employment" ;
+    skos:definition "A quality of an entity that has a collective numarical value" ;
+    rdfs:subClassOf ex:GDC .
+
+ex:Quality a owl:Class ;
+    rdfs:label "Quality" ;
+    skos:definition "A specifically dependent continuant that assigns an attribute to an enitity or process" ;
+    rdfs:subClassOf obo:BFO_0000020 .
+
+ex:oGroup a owl:DatatypeProperty ;
+    rdfs:label "O group" ;
+    skos:definiton "Relates a soc code to a kind of description" .
+    
+ex:Population a owl:Class ;
+    rdfs:label "pop" ;
+    skos:definition "A total amount of material entities" ;
+    rdfs:subClassOf obo:BFO_0000027 .
+
+ex:Count a owl:Class ;
+    rdfs:label "count" ;
+    skos:definition "A measured amount that is a quality of a certain continuant" .
+
+ex:isInputOf a owl:ObjectProperty ;
+    rdfs:label "is input of" ;
+    skos:definiton "denotes the relation between an input and an output of a process" .
+
+ex:hasTotalEmployment a owl:DatatypeProperty ;
+    rdfs:label ;
+    skos:definiton ;
+    rdfs:range xsd:interval .
+
+ex:isOutputOf a owl:ObjectProperty ;
+    rdfs:label "is output of" ;
+    skos:definition "A relation between the input and output" .
+
+ex:hasContinuantPart a owl:ObjectProperty ;
+    rdfs:label "has continuant part" ;
+    skos:definition "Relates a continuant to a continuant that is part of it at a time." .
+
+ex:TechEmployment a owl:Class ;
+    rdfs:label "Employment of Technicians" ;
+    skos:defintion "A total number of employment that is attributed to Aerospace Engineering and Operations Technologists and Technicians" ;
+    rdfs:subClassOf ex:TotalEmployment .
+
+ex:AeroEmployment a owl:Class ;
+    rdfs:label "Employment of Aerospace Engineers" ;
+    skos:definition "A total number of employment that is attributed to Aerospace Engineers" ;
+    rdfs:subClassOf ex:TotalEmployment .
+

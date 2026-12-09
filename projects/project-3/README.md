@@ -56,7 +56,7 @@ By the end of this project, students will be able to:
     python compare_structures.py \
     --bfo src/bfo-core.ttl \
     --ies src/ies.ttl \
-    --outdir src/data/ \
+    --outdir \src\data \
     --shape coarse --presence-only --normalize families
     ```
     ```

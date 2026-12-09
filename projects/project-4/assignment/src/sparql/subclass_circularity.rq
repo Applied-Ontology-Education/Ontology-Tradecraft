@@ -1,6 +1,13 @@
-# Title:  
+# Title:
 #    Class SubClassOf Hierarchy Circularity
-# Constraint Description:  
+# Constraint Description:
 #    No class should appear in a circular `subClassOf` hierarchy.
-# Severity:  
+# Severity:
 #    Error
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?element
+WHERE {
+  ?element rdfs:subClassOf+ ?element .
+}

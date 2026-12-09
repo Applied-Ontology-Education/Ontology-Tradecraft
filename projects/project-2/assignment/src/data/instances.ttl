@@ -1,0 +1,125 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex:   <http://example.org/> .
+
+<http://example.org/project2> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> .
+
+# Case 1
+
+ex:Airbus-A320-NEO-specification ex:isAbout ex:ArtifactDesign1 ;
+    a ex:Jet-Type .
+
+ex:Jet-Type rdfs:subClassOf ex:GDC .
+
+ex:ArtifactDesign1 ex:hasManufacturer ex:Airbus ;
+    ex:hasExactly2 ex:JetEngine ;
+    rdfs:subClassOf ex:FixedWing ;
+    ex:hasModelBADA xsd:string^^"Airbus A320-271N" ;
+    ex:hasModelFAA xsd:string^^"Airbus A320 Neo" ;
+    ex:hasLengthFt xsd:decimal^^"123.3" ;
+    ex:TailHeightatOEWft xsd:decimal^^"39.6" .
+
+# Case 2
+
+ex:Airbus-A321-111-spec ex:isAbout ex:ArtifactDesign2 .
+
+ex:ArtifactDesign2 rdfs:subClassOf ex:FixedWing ;
+    ex:MaxApproachSpd xsd:decimal^^"142" .
+
+ex:Airbus-A321-111 a ex:ArtifactDesign2 ;
+    ex:ParticipatesIn ex:TestProcess .
+
+ex:Testprocess ex:TemporalPartOf ex:testprocess1 ;
+    ex:TemporalPartOf ex:testprocess2 ;
+    ex:TemporalPartOf ex:testprocess3 ;
+    ex:TemporalPartOf ex:testprocess4 ;
+    ex:TemporalPartOf ex:testprocess5 .
+
+ex:Average1 ex:isMeasureOf ex:TestProcess ;
+    ex:hasMeasumentValue xsd:decimal^^"139" .
+
+ex:measure_1 ex:isMeasureOf ex:testprocess1 ;
+    ex:hasMeasumentValue xsd:decimal^^"" ;
+    ex:UsesMsrUnit ex:Knot .
+
+ex:measure_2 ex:isMeasureOf ex:testprocess2 ;
+    ex:hasMeasumentValue xsd:decimal^^"" ;
+    ex:UsesMsrUnit ex:Knot .
+
+ex:measure_3 ex:isMeasureOf ex:testprocess3 ;
+    ex:hasMeasumentValue xsd:decimal^^"" ;
+    ex:UsesMsrUnit ex:Knot .
+
+ex:measure_4 ex:isMeasureOf ex:testprocess4 ;
+    ex:hasMeasumentValue xsd:decimal^^"" ;
+    ex:UsesMsrUnit ex:Knot .
+
+ex:measure_5 ex:isMeasureOf ex:testprocess5 ;
+    ex:hasMeasumentValue xsd:decimal^^"" ;
+    ex:UsesMsrUnit ex:Knot .
+
+# Case 3 and 4
+
+# Broad and Detailed Aerospace Engineer Descriptions and Codes
+
+ex:SocCode1 a ex:SocCode ;
+    ex:isAbout ex:AeroEngineer ;
+    ex:jobTitle "Aerospace Engineer" ;
+    ex:oGroup "Broad" ;
+    ex:hasArea "99" ;
+    ex:ownCode "1235" ;
+    ex:occCode "17-2020" ;
+    ex:hasContinuantPart ex:AeroEmployment .
+
+ex:SocCode2 a ex:SocCode ;
+    ex:isAbout ex:AeroEngineer ;
+    ex:jobTitle "Aerospace Engineer" ;
+    ex:oGroup "Detailed" ;
+    ex:hasArea "99" ;
+    ex:ownCode "1235" ;
+    ex:occCode "17-2011" ;
+    ex:hasContinuantPart ex:AeroEmployment .
+
+ex:AeroEngineer ex:inheresIn ex:Person .
+
+ex:ActOfAircraftProcessing ex:Realizes ex:AeroEngineer .
+
+ex:AircraftSpec ex:isOutputOf ex:ActOfAircraftProcessing .
+
+ex:AdaptEval ex:Realizes ex:AeroEngineer .
+
+ex:Report ex:isOutputOf ex:AdaptEval .
+
+ex:Recommending ex:Realizes ex:AeroEngineer .
+
+ex:EquipTest ex:isOutputOf ex:Recommending .
+
+# Detailed Aerospace Operations Technician Description and Soc Code
+
+ex:SocCode3 a ex:SocCode ;
+    ex:isAbout a ex:AeroTechnician ;
+    ex:jobTitle "Aerospace Engineering and Operations Technologists and Technicians" ;
+    ex:oGroup "Detailed" ;
+    ex:hasArea "99" ;
+    ex:ownCode "1235" ;
+    ex:occCode "17-3021" ;
+    ex:hasContinuantPart ex:TechEmployment .
+
+ex:TotalEmployment ex:isOutputOf ex:ActOfMeasuring ;
+    ex:isAbout ex:Count .
+
+ex:Count ex:isInputOf ex:ActOfMeasuring ;
+    ex:inheresIn ex:Population .
+
+ex:TechEmployment ex:hasTotalEmployment "9060" .
+
+ex:OperateSystems ex:Realizes ex:AeroTechnician .
+
+ex:AircraftEvaluation ex:isOutputOf ex:OperateSystems .
+
+ex:AeroTechnician ex:inheresIn ex:Person .
