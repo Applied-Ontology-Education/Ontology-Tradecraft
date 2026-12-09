@@ -1,0 +1,49 @@
+@prefix arm:  <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:   <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix aat:  <http://vocab.getty.edu/aat/> .
+@prefix unit: <http://qudt.org/vocab/unit#> .
+@prefix ex:   <https://example.org/arm-test/> .
+
+# Beinecke 1 (Alma location code: bein): Belet, La vegetation sous-marine
+# (Paris: A. Guerinet, [1900])
+# Source: Yale Library catalog record 9933606173408651 (OCLC 08429214)
+#         https://search.library.yale.edu/catalog/9933606173408651
+# MARC 300: $a [1], 24 col. plates (in portfolio) $c 41 cm.
+
+# Modeling choices:
+# - The 300 field describes the edition as published, so the measurement
+#   is attached to a bf:Instance, not Beinecke's copy (bf:Item).
+# - "41 cm." is recorded as height (aat:300055644).
+# - "in portfolio" recorded with arm:hasPhysicalPresentation on the group
+#   (same pattern as ex1_painting.ttl). ex:in_portfolio is a local
+#   placeholder; ARM's Physical Presentation vocabulary does not have this term.
+# - Unit given as the same QUDT URI the ARM guidelines use.
+# Noted, not modeled:
+# - MARC 590: "Library's copy imperfect: original portfolio wanting."
+#   The measurement describes the edition in its portfolio; Beinecke's
+#   copy no longer has one. Copy-level description is out of scope.
+
+# Instance: the edition as published
+ex:bein1_belet a bf:Instance ;
+    rdfs:label "La végétation sous-marine (Belet, [1900])" ;
+    arm:hasMeasurementGroup ex:bein1_group1 .
+
+# Physical presentation (local placeholder)
+ex:in_portfolio a skos:Concept ; skos:prefLabel "in portfolio" .
+
+# Measurement group: measured in portfolio
+ex:bein1_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:bein1_belet ;
+    arm:hasPhysicalPresentation ex:in_portfolio ;
+    arm:hasMeasurement ex:bein1_m1 .
+
+# Measurement: height 41 cm
+ex:bein1_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:bein1_group1 ;
+    arm:measures aat:300055644 ;              # AAT: height
+    rdf:value "41"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .

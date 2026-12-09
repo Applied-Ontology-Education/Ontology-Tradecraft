@@ -1,0 +1,75 @@
+@prefix arm:         <https://w3id.org/arm/ontology/1.0/> .
+@prefix arrangement: <https://w3id.org/arm/vocabularies/1.0/physical_presentation/> .
+@prefix bf:          <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix aat:         <http://vocab.getty.edu/aat/> .
+@prefix unit:        <http://qudt.org/vocab/unit#> .
+@prefix ex:          <https://example.org/arm-test/> .
+
+# Beinecke 2 (Alma location code: bein): Amulet, manuscript, 18th or 19th century
+# Source: Yale Library catalog record 99132973603408651 (OCLC 1004740655)
+#         https://search.library.yale.edu/catalog/99132973603408651
+# MARC 300: $a 1 scroll ; $c 40 cm
+# MARC 500: 39.5 x 6 cm.
+
+# Modeling choices:
+# - Attached to a bf:Instance for consistency with the other files. For a
+#   unique manuscript, the Instance and the Item are the same object.
+# - Two groups: group 1 from the 300 field ("40 cm") and group 2 from the
+#   500 note ("39.5 x 6 cm."). Measurement 1 (40 cm) and measurement 2
+#   (39.5 cm) are almost certainly the same physical height: the 300 field
+#   rounds up to the next whole centimeter, and the 500 note gives the 
+#   exact value. ARM has no way to state this. 
+#   Both measurements point only to the general AAT concept "height", not to
+#   this scroll's height, so nothing in the data links them; they appear
+#   as two unrelated groups.
+# - Both groups recorded as unrolled (arrangement:unrolled, from ARM's
+#   Physical Presentation vocabulary). The record does not state this; it
+#   is based on the digitized image 
+#   (https://collections.library.yale.edu/catalog/33240147?child_oid=33240151), 
+#   where the unrolled scroll's proportions match 39.5 x 6 cm
+#   and the tube is far shorter than 40 cm.
+# - The long side is recorded as height (aat:300055644), following the
+#   cataloging practice of the record. Unrolled, it is technically the
+#   scroll's length.
+# - Unit given as the same QUDT URI the ARM guidelines use.
+# Noted, not modeled:
+# - MARC 520: the scroll is rolled into a silver hexagonal tube with a cap.
+#   The tube is not measured in the record.
+
+# Instance: the manuscript
+ex:bein2_amulet a bf:Instance ;
+    rdfs:label "Amulet: manuscript (Arabic MSS suppl. 595)" ;
+    arm:hasMeasurementGroup ex:bein2_group1 , ex:bein2_group2 .
+
+# Group 1: from MARC 300 ("40 cm"), unrolled
+ex:bein2_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:bein2_amulet ;
+    arm:hasPhysicalPresentation arrangement:unrolled ;
+    arm:hasMeasurement ex:bein2_m1 .
+
+ex:bein2_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:bein2_group1 ;
+    arm:measures aat:300055644 ;              # AAT: height
+    rdf:value "40"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Group 2: from MARC 500 ("39.5 x 6 cm."), unrolled
+ex:bein2_group2 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:bein2_amulet ;
+    arm:hasPhysicalPresentation arrangement:unrolled ;
+    arm:hasMeasurement ex:bein2_m2 , ex:bein2_m3 .
+
+ex:bein2_m2 a arm:Measurement ;
+    arm:isMeasurementOf ex:bein2_group2 ;
+    arm:measures aat:300055644 ;              # AAT: height
+    rdf:value "39.5"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+ex:bein2_m3 a arm:Measurement ;
+    arm:isMeasurementOf ex:bein2_group2 ;
+    arm:measures aat:300055647 ;              # AAT: width
+    rdf:value "6"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .

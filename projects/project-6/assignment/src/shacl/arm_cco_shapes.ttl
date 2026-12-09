@@ -1,0 +1,111 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix arm:  <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:   <http://id.loc.gov/ontologies/bibframe/> .
+@prefix ex:   <https://example.org/arm-test/> .
+@prefix shp:  <https://example.org/arm-test/shapes/> .
+
+# Step 8b: shapes for the Beinecke records transformed into CCO's pattern (Step 7).
+# Adapted from Project 4's cco_shapes.ttl. P4 required the unit and value on the MICE;
+# here they are required on the carrier (Information Bearing Entity), see README Step 7.
+
+#################################################################
+# 1) Measurement: every MICE measures exactly one Height or Width
+#    and depends on exactly one carrier
+#################################################################
+shp:MeasurementShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;                  # MICE
+  sh:property [
+    sh:path cco:ont00001966 ;                       # is a measurement of
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:or ( [ sh:class cco:ont00000967 ]            # Height
+            [ sh:class cco:ont00000324 ] ) ;        # Width
+    sh:message "Every MICE must measure exactly one Height or Width." ;
+    sh:severity sh:Violation
+  ] ;
+  sh:property [
+    sh:path obo:BFO_0000084 ;                       # generically depends on
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000253 ;                      # Information Bearing Entity
+    sh:message "Every MICE must depend on exactly one carrier (Information Bearing Entity)." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 2) Carrier: every carrier holds exactly one decimal value and one unit
+#################################################################
+shp:CarrierShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000253 ;                  # Information Bearing Entity
+  sh:property [
+    sh:path ex:hasMeasuredValue ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "Every carrier must have exactly one decimal value." ;
+    sh:severity sh:Violation
+  ] ;
+  sh:property [
+    sh:path cco:ont00001863 ;                       # uses measurement unit
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( cco:ont00001397 cco:ont00001677 ) ;     # Centimeter, Inch
+    sh:message "Every carrier must use exactly one unit (Centimeter or Inch)." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 3) Quality: every Height and Width is borne by exactly one Material Artifact
+#################################################################
+shp:QualityShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000967 , cco:ont00000324 ; # Height, Width
+  sh:property [
+    sh:path [ sh:inversePath obo:BFO_0000196 ] ;    # borne by (inverse of bearer of)
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000995 ;                      # Material Artifact
+    sh:message "Every Height and Width must be borne by exactly one Material Artifact." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 4) Group: anything that has measurements (arm:hasMeasurement) is a
+#    Descriptive ICE about exactly one Material Artifact.
+#    Targeted by arm:hasMeasurement, not by class: a MICE is also a
+#    Descriptive ICE in CCO, so a class target would catch measurements too.
+#################################################################
+shp:GroupShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf arm:hasMeasurement ;
+  sh:class cco:ont00000853 ;                        # Descriptive ICE
+  sh:message "Every group must be a Descriptive ICE." ;
+  sh:property [
+    sh:path cco:ont00001808 ;                       # is about
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000995 ;                      # Material Artifact
+    sh:message "Every group must be about exactly one Material Artifact." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 5) Item: every Material Artifact is an item of exactly one bf:Instance
+#################################################################
+shp:ItemShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000995 ;                  # Material Artifact
+  sh:property [
+    sh:path bf:itemOf ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class bf:Instance ;
+    sh:message "Every Material Artifact must be an item of exactly one bf:Instance." ;
+    sh:severity sh:Violation
+  ] .

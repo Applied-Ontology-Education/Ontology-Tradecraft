@@ -1,0 +1,68 @@
+@prefix arm:  <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:   <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix aat:  <http://vocab.getty.edu/aat/> .
+@prefix unit: <http://qudt.org/vocab/unit#> .
+@prefix ex:   <https://example.org/arm-test/> .
+
+# Example 2: Multi-part artists' book (book and mounted prints)
+# Source: ARM 1.0 Implementation Guidelines, Rare Books section, pp. 38-39
+
+# Changes from the guidelines' version, so the file parses and can be tested:
+# - Added @prefix declarations.
+# - Renamed resources with the ex: prefix and an "artistsbook1_" stem.
+# - Kept only the measurement part of the record (contributions, extents,
+#   notes are outside this project's scope); added rdfs:label.
+# - bf:measures -> arm:measures (ARM defines arm:measures).
+# - "mounted" moved from dcterms:description to arm:hasPhysicalPresentation,
+#   attached to the group (same reasoning as ex1_painting.ttl).
+# - ex:mounted is a local placeholder; ARM's Physical Presentation vocabulary
+#   has no "mounted" term.
+# - Typed values as numbers; replaced curly quotes.
+# Ambiguity kept as published: the guidelines do not say what each group
+# measures. Group 2 most likely measures the mounted prints (the record's
+# second extent is "10 mounted platinum prints"), which would make "mounted"
+# a description of a different part, not a state of the book. ARM cannot
+# express which part of the resource a group measures without modeling the
+# part separately.
+
+ex:artistsbook1 a bf:Instance ;
+    rdfs:label "Multi-part artists' book" ;
+    arm:hasMeasurementGroup ex:artistsbook1_group1 , ex:artistsbook1_group2 .
+
+# Physical presentation (local placeholder)
+ex:mounted a skos:Concept ; skos:prefLabel "mounted" .
+
+# Group 1: unqualified, cm
+ex:artistsbook1_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:artistsbook1 ;
+    arm:hasMeasurement ex:artistsbook1_m1 , ex:artistsbook1_m2 .
+ex:artistsbook1_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:artistsbook1_group1 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "32"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+ex:artistsbook1_m2 a arm:Measurement ;
+    arm:isMeasurementOf ex:artistsbook1_group1 ;
+    arm:measures aat:300055647 ;              # width
+    rdf:value "27"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Group 2: mounted, cm
+ex:artistsbook1_group2 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:artistsbook1 ;
+    arm:hasPhysicalPresentation ex:mounted ;
+    arm:hasMeasurement ex:artistsbook1_m3 , ex:artistsbook1_m4 .
+ex:artistsbook1_m3 a arm:Measurement ;
+    arm:isMeasurementOf ex:artistsbook1_group2 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "51"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+ex:artistsbook1_m4 a arm:Measurement ;
+    arm:isMeasurementOf ex:artistsbook1_group2 ;
+    arm:measures aat:300055647 ;              # width
+    rdf:value "41"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .

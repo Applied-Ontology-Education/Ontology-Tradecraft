@@ -1,0 +1,21 @@
+# ARM-CCO extension (Project 6, Step 7)
+# Terms the transform needs that CCO 2.2 does not provide.
+# CCO 2.2 deprecated its generic value properties (e.g. "has decimal value")
+# without a replacement and asks modelers to define specific ones
+# (CommonCoreOntology issue #95, PR #905).
+
+@prefix ex:   <https://example.org/arm-test/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/arm-test/arm_cco_ext> a owl:Ontology ;
+    rdfs:label "ARM-CCO extension for Project 6"@en .
+
+ex:hasMeasuredValue a owl:DatatypeProperty ;
+    rdfs:label "has measured value"@en ;
+    rdfs:domain cco:ont00000253 ;        # Information Bearing Entity
+    rdfs:range xsd:decimal ;
+    skos:definition "Relates an Information Bearing Entity to the decimal value of the measurement it carries."@en .

@@ -1,0 +1,39 @@
+# Title:
+#   Round trip: every ARM value and unit reaches a carrier
+# Constraint Description:
+#   For every arm:Measurement in the source records, the transformed record must have
+#   the same measurement (same IRI) depending on a carrier that holds the same value
+#   (ex:hasMeasuredValue) and the matching CCO unit (uses measurement unit).
+#   Unit matches follow src/mappings/value_mapping.csv (QUDT -> CCO).
+# Severity:
+#   Violation
+#
+# A valid transform should return ZERO rows.
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX arm:  <https://w3id.org/arm/ontology/1.0/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX unit: <http://qudt.org/vocab/unit#>
+PREFIX ex:   <https://example.org/arm-test/>
+
+SELECT ?measurement ?value ?unit ?error
+WHERE {
+  ?measurement a arm:Measurement ;
+               rdf:value ?value ;
+               arm:hasUnit ?unit .
+  VALUES (?unit ?ccoUnit) {
+    (unit:Centimeter cco:ont00001397)
+    (unit:Inch       cco:ont00001677)
+  }
+  FILTER NOT EXISTS {
+    ?measurement obo:BFO_0000084 ?carrier .          # generically depends on
+    ?carrier ex:hasMeasuredValue ?newValue ;
+             cco:ont00001863 ?ccoUnit .              # uses measurement unit
+    FILTER (xsd:decimal(?newValue) = xsd:decimal(?value))
+  }
+  BIND (concat("ERROR: value ", str(?value), " ", str(?unit), " of ", str(?measurement),
+               " has no matching carrier in the transformed record") AS ?error)
+}
+ORDER BY ?measurement

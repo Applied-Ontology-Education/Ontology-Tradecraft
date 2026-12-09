@@ -1,0 +1,112 @@
+@prefix arm:  <https://w3id.org/arm/ontology/1.0/> .
+@prefix bf:   <http://id.loc.gov/ontologies/bibframe/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix aat:  <http://vocab.getty.edu/aat/> .
+@prefix unit: <http://qudt.org/vocab/unit#> .
+@prefix ex:   <https://example.org/arm-test/> .
+
+# Example 1: Painting measured unframed and framed, in cm and in
+# Source: ARM 1.0 Implementation Guidelines, Art section, pp. 33-34
+
+# Changes from the guidelines' version, so the file parses and can be tested:
+# - Added @prefix declarations.
+# - Renamed resources with the ex: prefix and a "painting1_" stem.
+# - Kept only the measurement part of the record (title, contributors,
+#   material, etc. are outside this project's scope); added rdfs:label.
+# - bf:measures -> arm:measures (ARM defines arm:measures; bf:measures was
+#   not found in BIBFRAME).
+# - "with frame" moved from dcterms:description to arm:hasPhysicalPresentation,
+#   the ARM 1.0 property for the state of a resource when measured.
+#   Attached to the group, not the painting. This departs from the property's
+#   definition, which names "an object or collection of objects" as subject;
+#   no rdfs:domain is declared, so OWL tools accept it. Attaching it to the
+#   painting would lose which measurements were taken framed; ARM's
+#   MeasurementGroup definition ("resource in a particular physical
+#   presentation") supports one presentation per group.
+# - Groups 1 and 2 marked "unframed"; the guidelines leave them unqualified,
+#   which only implies it.
+# - ex:framed / ex:unframed are local placeholders. ARM's Physical
+#   Presentation vocabulary has only closed, opened, folded, unfolded, rolled
+#   and unrolled, even though the arm:PhysicalPresentation definition gives
+#   "unframed" as an example.
+# - Placeholders are typed skos:Concept, matching how ARM's own
+#   Physical Presentation vocabulary types its terms.
+# - Typed values as numbers; removed trailing spaces ("91.4 ").
+# - Measurements 4 and 8 corrected to width (aat:300055647); the guidelines
+#   label them height.
+
+ex:painting1 a bf:Instance ;
+    rdfs:label "The Disasters of War (painting)" ;
+    arm:hasMeasurementGroup ex:painting1_group1 , ex:painting1_group2 ,
+                            ex:painting1_group3 , ex:painting1_group4 .
+
+# Physical presentations (local placeholders)
+ex:unframed a skos:Concept ; skos:prefLabel "unframed" .
+ex:framed   a skos:Concept ; skos:prefLabel "framed" .
+
+# Group 1: unframed, cm
+ex:painting1_group1 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:painting1 ;
+    arm:hasPhysicalPresentation ex:unframed ;
+    arm:hasMeasurement ex:painting1_m1 , ex:painting1_m2 .
+ex:painting1_m1 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group1 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "91.4"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+ex:painting1_m2 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group1 ;
+    arm:measures aat:300055647 ;              # width
+    rdf:value "106.7"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Group 2: unframed, in
+ex:painting1_group2 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:painting1 ;
+    arm:hasPhysicalPresentation ex:unframed ;
+    arm:hasMeasurement ex:painting1_m3 , ex:painting1_m4 .
+ex:painting1_m3 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group2 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "36"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .
+ex:painting1_m4 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group2 ;
+    arm:measures aat:300055647 ;              # width (guidelines say height)
+    rdf:value "42"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .
+
+# Group 3: framed, cm
+ex:painting1_group3 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:painting1 ;
+    arm:hasPhysicalPresentation ex:framed ;
+    arm:hasMeasurement ex:painting1_m5 , ex:painting1_m6 .
+ex:painting1_m5 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group3 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "106.7"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+ex:painting1_m6 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group3 ;
+    arm:measures aat:300055647 ;              # width
+    rdf:value "121.9"^^xsd:decimal ;
+    arm:hasUnit unit:Centimeter .
+
+# Group 4: framed, in
+ex:painting1_group4 a arm:MeasurementGroup ;
+    arm:isMeasurementGroupOf ex:painting1 ;
+    arm:hasPhysicalPresentation ex:framed ;
+    arm:hasMeasurement ex:painting1_m7 , ex:painting1_m8 .
+ex:painting1_m7 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group4 ;
+    arm:measures aat:300055644 ;              # height
+    rdf:value "42"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .
+ex:painting1_m8 a arm:Measurement ;
+    arm:isMeasurementOf ex:painting1_group4 ;
+    arm:measures aat:300055647 ;              # width (guidelines say height)
+    rdf:value "48"^^xsd:decimal ;
+    arm:hasUnit unit:Inch .
