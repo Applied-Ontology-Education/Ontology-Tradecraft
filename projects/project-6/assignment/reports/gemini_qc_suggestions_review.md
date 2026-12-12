@@ -28,7 +28,7 @@ WHERE {
 }
 ```
 
-**Human decision:** _adopt / adapt / reject, and why_
+**Decision:** Adapted. It compares namespaces, but MFO-EM uses two of them (obo/MF_ and obo/MFOEM_), so a mapping from an MF_ class to an MFOEM_ class slipped through even though both are MFO-EM. I changed it to compare ontologies (CPO vs MFO-EM) instead.
 
 ## 2. many_to_one_equivalence_check (SPARQL)
 
@@ -57,7 +57,7 @@ WHERE {
 }
 ```
 
-**Human decision:** _adopt / adapt / reject, and why_
+**Decision:** Adapted. It only checks one CPO class being equivalent to two MFO-EM classes. The reverse case, two CPO classes equivalent to one MFO-EM class, is what broke my entailment tests (Representational Mental Process and Cognitive Process), so I made it check both directions.
 
 ## 3. cyclic_subclass_mapping_check (SPARQL)
 
@@ -86,7 +86,7 @@ WHERE {
 }
 ```
 
-**Human decision:** _adopt / adapt / reject, and why_
+**Decision:** Adopted as written. It caught a planted A subClassOf B / B subClassOf A pair and found nothing in the real mappings.
 
 ## 4. unreified_triple_mapping_check (SPARQL)
 
@@ -120,4 +120,4 @@ WHERE {
 }
 ```
 
-**Human decision:** _adopt / adapt / reject, and why_
+**Decision:** Adopted. It caught a planted mapping with no provenance record. I also added the reverse check, a provenance record with no mapping, which Gemini didn't suggest.

@@ -27,6 +27,30 @@ QUERY_FILE = BASE_DIR / "queries" / "mapping_qc.rq"
 OUTPUT_FILE = GENERATED_DIR / "gemini_qc_suggestions.json"
 REPORT_FILE = REPORTS_DIR / "gemini_qc_suggestions_review.md"
 
+# My decision on each Gemini suggestion, added to the report.
+REVIEW_NOTES = {
+    "same_namespace_mapping_check": (
+        "Adapted. It compares namespaces, but MFO-EM uses two of them "
+        "(obo/MF_ and obo/MFOEM_), so a mapping from an MF_ class to an "
+        "MFOEM_ class slipped through even though both are MFO-EM. I changed "
+        "it to compare ontologies (CPO vs MFO-EM) instead."
+    ),
+    "many_to_one_equivalence_check": (
+        "Adapted. It only checks one CPO class being equivalent to two MFO-EM "
+        "classes. The reverse case, two CPO classes equivalent to one MFO-EM "
+        "class, is what broke my entailment tests (Representational Mental "
+        "Process and Cognitive Process), so I made it check both directions."
+    ),
+    "cyclic_subclass_mapping_check": (
+        "Adopted as written. It caught a planted A subClassOf B / B subClassOf A "
+        "pair and found nothing in the real mappings."
+    ),
+    "unreified_triple_mapping_check": (
+        "Adopted. It caught a planted mapping with no provenance record. I also "
+        "added the reverse check, a provenance record with no mapping, which "
+        "Gemini didn't suggest."
+    ),
+}
 MODEL = "gemini-3.5-flash-lite"
 
 SHACL_PREFIXES = """@prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -238,7 +262,8 @@ def write_report(suggestions):
 
         language = "sparql" if item["kind"] == "sparql" else "turtle"
         lines += [f"```{language}", item["code"].strip(), "```", ""]
-        lines += ["**Human decision:** _adopt / adapt / reject, and why_", ""]
+        note = REVIEW_NOTES.get(item["name"], "_not reviewed yet_")
+        lines += [f"**Decision:** {note}", ""]
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_FILE.write_text("\n".join(lines), encoding="utf-8")
