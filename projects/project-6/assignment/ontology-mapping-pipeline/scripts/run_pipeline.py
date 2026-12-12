@@ -12,7 +12,6 @@ Or from project root:
 import asyncio
 import json
 import sys
-import os
 from pathlib import Path
 
 # Add the project root to Python path BEFORE importing other modules
@@ -25,12 +24,15 @@ from rich.console import Console
 from rich.table import Table
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
+from src.llm.client import create_llm_client
 from src.ontology.loader import load_ontology
 from src.ontology.extractor import ConceptExtractor
+from src.mapping.rewriter import ConceptRewriter
 from src.mapping.candidate_generator import CandidateGenerator, LexicalCandidateGenerator
 from src.mapping.scorer import MappingScorer
 from src.mapping.explainer import ExplanationGenerator
 from src.mapping.sssom_writer import write_sssom
+from src.shacl.shape_generator import ShapeGenerator
 from src.validation.pipeline_validator import PipelineValidator, mappings_to_graph
 
 console = Console()
@@ -92,6 +94,23 @@ console = Console()
     is_flag=True,
     help="Skip the OWL reasoner (HermiT needs Java)"
 )
+@click.option(
+    "--rewrite-labels/--no-rewrite-labels",
+    default=False,
+    help="Rewrite concept labels and definitions with LLM before candidate generation"
+)
+@click.option(
+    "--suggest-shapes",
+    is_flag=True,
+    default=False,
+    help="Suggest domain-specific SHACL shapes using the LLM and save alongside output"
+)
+@click.option(
+    "--suggest-sparql",
+    is_flag=True,
+    default=False,
+    help="Suggest custom SPARQL QC queries using the LLM and save alongside output"
+)
 def main(
     source: str,
     target: str,
@@ -103,6 +122,9 @@ def main(
     llm_config: str,
     offline: bool,
     skip_reasoner: bool,
+    rewrite_labels: bool,
+    suggest_shapes: bool,
+    suggest_sparql: bool,
 ):
     """
     Run the ontology mapping pipeline.
@@ -123,6 +145,9 @@ def main(
         llm_config=llm_config,
         offline_mode=offline,
         run_reasoner=not skip_reasoner,
+        rewrite_labels=rewrite_labels,
+        suggest_shapes=suggest_shapes,
+        suggest_sparql=suggest_sparql,
     ))
     
     # Handle CI mode exit
@@ -147,6 +172,9 @@ async def run_pipeline(
     llm_config: str = "configs/llm_config.yaml",
     offline_mode: bool = False,
     run_reasoner: bool = True,
+    rewrite_labels: bool = False,
+    suggest_shapes: bool = False,
+    suggest_sparql: bool = False,
 ) -> dict:
     """
     Run the full mapping pipeline.
@@ -155,6 +183,12 @@ async def run_pipeline(
         Dictionary with pipeline results
     """
     results = {}
+    llm_client = None
+    if not offline_mode:
+        try:
+            llm_client = create_llm_client(llm_config)
+        except Exception as e:
+            console.print(f"  [red]LLM initialization failed: {e}[/red]")
     
     with Progress(
         SpinnerColumn(),
@@ -182,6 +216,19 @@ async def run_pipeline(
         
         console.print(f"  Source concepts: {len(source_concepts)}")
         console.print(f"  Target concepts: {len(target_concepts)}")
+
+        # Optional LLM label/definition rewriting before candidate generation
+        if rewrite_labels and not offline_mode and llm_client is not None:
+            task = progress.add_task("Rewriting concept labels and definitions...", total=None)
+            try:
+                rewriter = ConceptRewriter(llm_client=llm_client)
+                source_concepts = await rewriter.rewrite_concepts(source_concepts)
+                progress.update(task, completed=True)
+                console.print(f"  Rewritten source concepts: {len(source_concepts)}")
+                results["rewritten_concepts"] = len(source_concepts)
+            except Exception as e:
+                progress.update(task, completed=True)
+                console.print(f"  [yellow]Warning: Label rewriting failed: {e}[/yellow]")
         
         # Generate candidates
         task = progress.add_task("Generating mapping candidates...", total=None)
@@ -194,15 +241,21 @@ async def run_pipeline(
                     source_graph,
                     target_graph,
                     min_confidence=min_confidence,
+                    source_concepts=source_concepts,
+                    target_concepts=target_concepts,
                 )
-            else:
-                # Use LLM-based generation
-                generator = CandidateGenerator(config_path=llm_config)
+            elif llm_client is not None:
+                # Use LLM-based generation with the shared client
+                generator = CandidateGenerator(llm_client=llm_client)
                 candidates = await generator.generate_candidates(
                     source_graph,
                     target_graph,
                     min_confidence=min_confidence,
+                    source_concepts=source_concepts,
+                    target_concepts=target_concepts,
                 )
+            else:
+                candidates = []
             progress.update(task, completed=True)
             console.print(f"  Candidates generated: {len(candidates)}")
         except Exception as e:
@@ -215,7 +268,7 @@ async def run_pipeline(
         # Score candidates (LLM-based; offline mode keeps the lexical confidence)
         if candidates and offline_mode:
             final_mappings = candidates
-        elif candidates:
+        elif candidates and llm_client is not None:
             task = progress.add_task("Scoring candidates...", total=None)
             
             # Build definition dictionaries
@@ -223,7 +276,7 @@ async def run_pipeline(
             target_defs = {c.iri: c.definition or "" for c in target_concepts}
             
             try:
-                scorer = MappingScorer()
+                scorer = MappingScorer(llm_client=llm_client)
                 scored = await scorer.score_candidates(
                     candidates, source_defs, target_defs
                 )
@@ -241,7 +294,7 @@ async def run_pipeline(
             if generate_explanations and scored:
                 task = progress.add_task("Generating explanations...", total=None)
                 try:
-                    explainer = ExplanationGenerator()
+                    explainer = ExplanationGenerator(llm_client=llm_client)
                     
                     source_context = {
                         c.iri: {"definition": c.definition, "parents": c.parents}
@@ -339,6 +392,88 @@ async def run_pipeline(
             console.print(f"  Validation report: {report_path}")
             results["validation_passed"] = report.is_valid
             results["validation_report"] = str(report_path)
+
+        # Optional LLM-suggested SHACL shapes
+        if suggest_shapes and not offline_mode and llm_client is not None:
+            task = progress.add_task("Suggesting SHACL shapes...", total=None)
+            try:
+                shape_gen = ShapeGenerator(llm_client=llm_client)
+                mapping_graph = mappings_to_graph(final_mappings) if final_mappings else None
+                shapes = await shape_gen.generate_shapes_for_ontology(
+                    source_graph + target_graph,
+                    mapping_graph,
+                )
+                valid_shapes = []
+                for shape in shapes:
+                    ok, _ = shape_gen.validate_generated_shape(shape.turtle)
+                    if ok:
+                        valid_shapes.append(shape)
+                if valid_shapes:
+                    shapes_path = output_path.with_name(output_path.stem + ".suggested_shapes.ttl")
+                    shapes_text = "\n\n".join(
+                        f"# Shape: {s.name}\n# {s.description}\n{s.turtle.strip()}"
+                        for s in valid_shapes
+                    )
+                    shapes_path.write_text(shapes_text + "\n", encoding="utf-8")
+                    results["suggested_shapes_path"] = str(shapes_path)
+                    console.print(f"  Suggested SHACL shapes ({len(valid_shapes)}): {shapes_path}")
+                results["suggested_shapes_count"] = len(valid_shapes)
+                progress.update(task, completed=True)
+            except Exception as e:
+                progress.update(task, completed=True)
+                console.print(f"  [yellow]Warning: SHACL shape suggestion failed: {e}[/yellow]")
+
+        # Optional LLM-suggested SPARQL QC queries
+        if suggest_sparql and not offline_mode and llm_client is not None:
+            task = progress.add_task("Suggesting SPARQL QC queries...", total=None)
+            try:
+                from src.sparql.query_generator import SPARQLQueryGenerator
+
+                sparql_gen = SPARQLQueryGenerator(llm_client=llm_client)
+                source_summary = (
+                    f"Path: {source_path}\n"
+                    f"Concepts ({len(source_concepts)}): "
+                    + ", ".join(c.primary_label for c in source_concepts[:15])
+                )
+                target_summary = (
+                    f"Path: {target_path}\n"
+                    f"Concepts ({len(target_concepts)}): "
+                    + ", ".join(c.primary_label for c in target_concepts[:15])
+                )
+                sample_lines = []
+                for m in final_mappings[:10]:
+                    c = getattr(m, "candidate", m)
+                    sample_lines.append(
+                        f"- {c.source_label} ({c.predicate}) {c.target_label}"
+                    )
+                mapping_summary = (
+                    f"Total mappings: {len(final_mappings)}\n"
+                    + ("\n".join(sample_lines) if sample_lines else "No mappings generated")
+                )
+
+                suggested_queries = await sparql_gen.suggest_queries(
+                    source_summary=source_summary,
+                    target_summary=target_summary,
+                    mapping_summary=mapping_summary,
+                )
+
+                if suggested_queries:
+                    sparql_path = output_path.with_name(output_path.stem + ".suggested_sparql.json")
+                    sparql_path.write_text(
+                        json.dumps(suggested_queries, indent=2),
+                        encoding="utf-8",
+                    )
+                    results["suggested_sparql_path"] = str(sparql_path)
+                    valid_count = sum(1 for q in suggested_queries if q.get("valid"))
+                    console.print(
+                        f"  Suggested SPARQL QC queries ({valid_count}/{len(suggested_queries)} valid): "
+                        f"{sparql_path}"
+                    )
+                results["suggested_sparql_count"] = len(suggested_queries)
+                progress.update(task, completed=True)
+            except Exception as e:
+                progress.update(task, completed=True)
+                console.print(f"  [yellow]Warning: SPARQL QC suggestion failed: {e}[/yellow]")
     
     # Print summary table
     console.print("\n[bold]Pipeline Summary[/bold]")

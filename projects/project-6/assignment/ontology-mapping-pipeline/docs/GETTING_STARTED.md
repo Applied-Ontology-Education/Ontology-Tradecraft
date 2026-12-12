@@ -1,19 +1,29 @@
 # Getting Started Guide
 
-This guide walks you through setting up and running the Ontology Mapping Pipeline.
+This guide walks you through setting up, verifying, and running the Ontology Mapping Pipeline.
+
+## Prerequisites
+
+- **Python 3.10+** (CI runs Python 3.11)
+- **Java 17+** (required by `owlready2` for the HermiT/Pellet OWL reasoners; optional if you pass `--skip-reasoner`)
+- An **Anthropic** (`ANTHROPIC_API_KEY`) or **OpenAI** (`OPENAI_API_KEY`) API key for online LLM steps (not required for validation, evaluation, tests, or `--offline` mode)
 
 ## Step 1: Install Dependencies
 
+From the repository root:
+
 ```bash
 # Navigate to the project directory
-cd ontology-mapping-pipeline
+cd projects/project-6/assignment/ontology-mapping-pipeline
 
 # Create a virtual environment (recommended)
 python -m venv venv
 
 # Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+# On Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# On Windows (Command Prompt):
+venv\Scripts\activate.bat
 # On macOS/Linux:
 source venv/bin/activate
 
@@ -21,189 +31,182 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Step 2: Configure LLM Provider
+## Step 2: Verify Installation (No API Key Required)
 
-Copy the example config and add your API key:
-
-```bash
-# The config file is already created, just edit it
-# configs/llm_config.yaml
-```
-
-Edit `configs/llm_config.yaml` and set your API key:
-
-```yaml
-provider: anthropic  # or openai
-
-anthropic:
-  api_key: "your-anthropic-api-key-here"  # Or set ANTHROPIC_API_KEY env var
-  model: "claude-sonnet-4-20250514"
-```
-
-Or set the environment variable:
+Run the installation self-check script to confirm core dependencies, internal modules, sample ontology loading, SPARQL QC queries, and configuration files are ready:
 
 ```bash
-# Windows
-set ANTHROPIC_API_KEY=your-api-key-here
-
-# macOS/Linux
-export ANTHROPIC_API_KEY=your-api-key-here
+python scripts/test_installation.py
 ```
 
-## Step 3: Prepare Sample Ontologies
-
-Create two small test ontologies to verify the setup works:
-
-**Source ontology** (`data/ontologies/source_test.ttl`):
-```turtle
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix ex: <http://example.org/source#> .
-
-ex:Animal a owl:Class ;
-    rdfs:label "Animal" ;
-    rdfs:comment "A living organism that feeds on organic matter" .
-
-ex:Dog a owl:Class ;
-    rdfs:label "Dog" ;
-    rdfs:subClassOf ex:Animal ;
-    rdfs:comment "A domesticated carnivorous mammal" .
-
-ex:Cat a owl:Class ;
-    rdfs:label "Cat" ;
-    rdfs:subClassOf ex:Animal ;
-    rdfs:comment "A small domesticated feline" .
-```
-
-**Target ontology** (`data/ontologies/target_test.ttl`):
-```turtle
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix tgt: <http://example.org/target#> .
-
-tgt:Organism a owl:Class ;
-    rdfs:label "Organism" ;
-    rdfs:comment "A living entity" .
-
-tgt:Canine a owl:Class ;
-    rdfs:label "Canine" ;
-    rdfs:subClassOf tgt:Organism ;
-    rdfs:comment "A member of the dog family Canidae" .
-
-tgt:Feline a owl:Class ;
-    rdfs:label "Feline" ;
-    rdfs:subClassOf tgt:Organism ;
-    rdfs:comment "A member of the cat family Felidae" .
-```
-
-## Step 4: Run a Quick Test (No LLM Required)
-
-First, verify the basic components work without needing an LLM:
+Run the automated test suite:
 
 ```bash
-python -c "
-import sys
-sys.path.insert(0, '.')
-
-from src.ontology.loader import load_ontology
-from src.ontology.extractor import ConceptExtractor
-
-# Load ontologies
-source = load_ontology('data/ontologies/source_test.ttl')
-target = load_ontology('data/ontologies/target_test.ttl')
-
-print(f'Source triples: {len(source)}')
-print(f'Target triples: {len(target)}')
-
-# Extract concepts
-extractor = ConceptExtractor(source)
-concepts = extractor.extract_all_concepts()
-
-print(f'\nSource concepts found: {len(concepts)}')
-for c in concepts:
-    print(f'  - {c.primary_label}: {c.definition[:50] if c.definition else \"No definition\"}...')
-"
+python -m pytest
 ```
 
-## Step 5: Run the Full Pipeline
+## Step 3: Explore the Included Sample Ontologies
 
-Once your API key is configured:
+The repository already includes a pair of BFO 2020-aligned clinical test ontologies along with a local copy of BFO Core for offline reasoning — **do not overwrite them**:
+
+- `data/ontologies/source_test.ttl` — Healthcare domain source ontology (18 OWL classes across BFO material entities, sites, processes, dispositions, roles, qualities, generically dependent continuants, and temporal intervals, with `owl:imports <http://purl.obolibrary.org/obo/bfo.owl>`).
+- `data/ontologies/target_test.ttl` — Clinical domain target ontology (18 OWL classes aligned to the same BFO 2020 upper-level structure).
+- `data/ontologies/bfo-core.ttl` — Local BFO 2020 Core ontology resolved offline via `IMPORT_CATALOG` in `src/ontology/reasoner.py`.
+
+Pre-built mapping artifacts in `data/mappings/` are also ready to inspect and validate:
+
+- `data/mappings/validated_mappings.sssom.tsv` — 50 reasoner-repaired, BFO-consistent mappings.
+- `data/mappings/gold_standard.sssom.tsv` — 22 manually curated BFO 2020 gold-standard mappings covering all 18 source and 18 target classes.
+- `data/mappings/source_test_to_target_test_20251215_101229.sssom.tsv` — 52 raw LLM mappings retained as a negative control (contains incoherent mappings rejected by HermiT).
+
+## Step 4: Validate and Evaluate Existing Mappings (No API Key Required)
+
+Validate the committed mapping set using HermiT, SHACL (`data/shacl_shapes/mapping_shapes.ttl`), and SPARQL QC (18 checks):
+
+```bash
+python scripts/validate_mappings.py \
+    --source data/ontologies/source_test.ttl \
+    --target data/ontologies/target_test.ttl \
+    --mappings data/mappings/validated_mappings.sssom.tsv \
+    --report validation_report.json
+```
+
+If Java is not installed, pass `--skip-reasoner` to run SHACL and SPARQL QC only.
+
+Evaluate the validated mappings against the curated gold standard:
+
+```bash
+# All 50 mappings
+python scripts/evaluate_mappings.py \
+    --predicted data/mappings/validated_mappings.sssom.tsv \
+    --gold data/mappings/gold_standard.sssom.tsv \
+    --strict-predicate
+
+# High-confidence threshold (>= 0.80) with precision-recall curve
+python scripts/evaluate_mappings.py \
+    --predicted data/mappings/validated_mappings.sssom.tsv \
+    --gold data/mappings/gold_standard.sssom.tsv \
+    --threshold 0.80 \
+    --strict-predicate \
+    --curve
+```
+
+## Step 5: Run the Pipeline Offline (No API Key Required)
+
+You can run the end-to-end pipeline without an LLM API key using `--offline`, which uses `LexicalCandidateGenerator` (label, synonym, and definition token matching) followed by full validation:
 
 ```bash
 python scripts/run_pipeline.py \
     --source data/ontologies/source_test.ttl \
     --target data/ontologies/target_test.ttl \
-    --output data/mappings/test_mappings.sssom.tsv \
-    --min-confidence 0.5
+    --output data/mappings/offline_mappings.sssom.tsv \
+    --min-confidence 0.5 \
+    --offline
 ```
 
-## Step 6: View Results
+## Step 6: Configure LLM Provider (Optional, for Online LLM Mode)
 
-The output will be in SSSOM format:
+`configs/llm_config.yaml` selects the provider and model and reads credentials exclusively from environment variables (`${ANTHROPIC_API_KEY}` or `${OPENAI_API_KEY}`). Never hardcode API keys into `configs/llm_config.yaml` or commit secrets to version control.
+
+Default configuration in `configs/llm_config.yaml`:
+
+```yaml
+provider: anthropic  # or openai
+
+anthropic:
+  api_key: ${ANTHROPIC_API_KEY}
+  model: "claude-sonnet-5-5"
+  max_tokens: 4096
+  timeout: 60
+
+openai:
+  api_key: ${OPENAI_API_KEY}
+  model: "gpt-4o"
+  max_tokens: 4096
+  temperature: 0.1
+  timeout: 60
+```
+
+Set the environment variable for your chosen provider:
 
 ```bash
-# View the generated mappings
-cat data/mappings/test_mappings.sssom.tsv
+# macOS / Linux (Anthropic)
+export ANTHROPIC_API_KEY="your-anthropic-api-key"
+
+# macOS / Linux (OpenAI)
+export OPENAI_API_KEY="your-openai-api-key"
+```
+
+```powershell
+# Windows PowerShell (Anthropic)
+$env:ANTHROPIC_API_KEY = "your-anthropic-api-key"
+
+# Windows PowerShell (OpenAI)
+$env:OPENAI_API_KEY = "your-openai-api-key"
+```
+
+## Step 7: Run the Full LLM Pipeline or Interactive Demo
+
+Run the production CLI with LLM candidate generation, scoring, explanations, optional label rewriting / SHACL / SPARQL suggestions, and validation:
+
+```bash
+python scripts/run_pipeline.py \
+    --source data/ontologies/source_test.ttl \
+    --target data/ontologies/target_test.ttl \
+    --output data/mappings/llm_mappings.sssom.tsv \
+    --min-confidence 0.5 \
+    --rewrite-labels \
+    --suggest-shapes \
+    --suggest-sparql
+```
+
+Or run the 10-step demonstration walkthrough (pass `--no-interactive` to skip pauses between steps):
+
+```bash
+python scripts/demo_pipeline.py \
+    --source data/ontologies/source_test.ttl \
+    --target data/ontologies/target_test.ttl \
+    --output data/mappings/ \
+    --no-interactive
 ```
 
 ## Troubleshooting
 
-### Import Errors
+### Import Errors (`ModuleNotFoundError`)
 
-If you see `ModuleNotFoundError`, make sure you're running from the project root:
+Make sure your working directory is the project root:
 
 ```bash
-cd ontology-mapping-pipeline
-python scripts/run_pipeline.py ...
+cd projects/project-6/assignment/ontology-mapping-pipeline
+python scripts/test_installation.py
 ```
 
 ### API Key Issues
 
-If you see authentication errors:
+Verify that your environment variable is set in the active shell:
 
 ```bash
-# Check if env var is set
-echo $ANTHROPIC_API_KEY  # Linux/macOS
-echo %ANTHROPIC_API_KEY%  # Windows
-
-# Or hardcode in config (not recommended for production)
+# macOS / Linux
+echo "${ANTHROPIC_API_KEY:+set}"
 ```
+
+```powershell
+# Windows PowerShell
+Test-Path env:ANTHROPIC_API_KEY
+```
+
+### Java / OWL Reasoner Errors
+
+HermiT and Pellet run via `owlready2` and require `java` on `PATH` (Java 17+). Verify with `java -version`, or pass `--skip-reasoner` to `run_pipeline.py`, `validate_mappings.py`, or `demo_pipeline.py`.
 
 ### Missing Dependencies
 
 ```bash
-# Reinstall all dependencies
-pip install -r requirements.txt --force-reinstall
+pip install -r requirements.txt
 ```
 
 ## Next Steps
 
-1. **Try with real ontologies** - Download ontologies from sources like:
-   - [OBO Foundry](http://obofoundry.org/)
-   - [BioPortal](https://bioportal.bioontology.org/)
-
-2. **Customize the pipeline** - Edit `configs/pipeline_config.yaml` to adjust:
-   - Confidence thresholds
-   - Mapping predicates
-   - Validation settings
-
-3. **Evaluate results** - If you have gold standard mappings:
-   ```bash
-   python scripts/evaluate_mappings.py \
-       --predicted data/mappings/test_mappings.sssom.tsv \
-       --gold data/mappings/gold_standard.sssom.tsv
-   ```
-
-4. **Run validation only** - Check existing mappings:
-   ```bash
-   python -c "
-   from src.sparql.error_detector import ErrorDetector, run_qc_checks
-   from src.ontology.loader import load_ontology
-   
-   mappings = load_ontology('data/mappings/your_mappings.ttl')
-   errors = run_qc_checks(mappings)
-   
-   for e in errors:
-       print(f'{e.severity}: {e.query_name} - {len(e.results)} issues')
-   "
-   ```
+1. **Test on your own ontologies** — Pass any RDFLib-supported files (`.ttl`, `.owl`, `.rdf`, `.xml`, `.n3`, `.nt`, `.nq`, `.jsonld`) via `--source` and `--target`.
+2. **Repair incoherent mapping sets** — Run `validate_mappings.py --repair-output <out.sssom.tsv>` to automatically drop the lowest-confidence logical mappings causing unsatisfiable classes.
+3. **Explore the full API** — See [API.md](API.md) and [ontology-mapping-pipeline-docs.md](ontology-mapping-pipeline-docs.md) for Python module interfaces and architecture details.

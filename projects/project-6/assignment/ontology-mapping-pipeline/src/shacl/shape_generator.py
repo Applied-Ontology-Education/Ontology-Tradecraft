@@ -232,15 +232,67 @@ Statistics:
             domain_description, sample_mappings, common_issues
         )
         
+        mappings_str = self._format_sample_mappings(sample_mappings)
+        issues_str = "\n".join(f"- {issue}" for issue in (common_issues or []))
+        if not issues_str:
+            issues_str = (
+                "- Missing required metadata on mappings\n"
+                "- Invalid IRI formats\n"
+                "- Confidence scores out of range\n"
+                "- Inconsistent predicate usage"
+            )
+        base_prompt = format_prompt(
+            SHACL_SUGGESTION_PROMPT,
+            domain_description=domain_description,
+            sample_mappings=mappings_str,
+            common_issues=issues_str,
+        )
+        
         validated = []
         for shape in shapes:
-            is_valid, error = self.validate_generated_shape(shape.turtle)
+            current_shape = shape
+            is_valid, error = self.validate_generated_shape(current_shape.turtle)
             
             if is_valid:
-                validated.append(shape)
+                validated.append(current_shape)
+                continue
+            
+            for _ in range(max_retries):
+                retry_prompt = (
+                    f"{base_prompt}\n\n"
+                    f"## Previous Attempt Failed Turtle Parsing\n"
+                    f"Shape name: {current_shape.name}\n"
+                    f"Invalid Turtle:\n```turtle\n{current_shape.turtle}\n```\n"
+                    f"Parse error: {error}\n\n"
+                    f"Please fix the Turtle syntax error (including any missing @prefix declarations) "
+                    f"and return a valid JSON response with the corrected shape."
+                )
+                response = await self.llm.complete_with_system(
+                    system=SYSTEM_PROMPT,
+                    user=retry_prompt,
+                )
+                parsed = parse_shacl_response(response.content)
+                if not parsed.shapes:
+                    error = parsed.rationale or "No shapes returned in retry response"
+                    continue
+                
+                # Prefer shape matching the original name, otherwise take the first returned shape
+                candidate = next(
+                    (s for s in parsed.shapes if s.name == current_shape.name),
+                    parsed.shapes[0],
+                )
+                current_shape = GeneratedShape(
+                    name=candidate.name,
+                    description=candidate.description,
+                    turtle=candidate.turtle,
+                    rationale=parsed.rationale,
+                )
+                is_valid, error = self.validate_generated_shape(current_shape.turtle)
+                if is_valid:
+                    validated.append(current_shape)
+                    break
             else:
-                # Could implement retry logic here
-                print(f"Warning: Generated shape '{shape.name}' is invalid: {error}")
+                print(f"Warning: Generated shape '{current_shape.name}' is invalid: {error}")
         
         return validated
 
@@ -290,6 +342,7 @@ sssom:ConfidenceShape a sh:NodeShape ;
 """,
     
     "iri_pattern": """
+@prefix ex: <http://example.org/shapes#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .

@@ -6,6 +6,7 @@ Generates human-readable explanations and rationales for ontology mappings.
 
 import asyncio
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from src.llm.client import LLMClient, create_llm_client
@@ -29,14 +30,24 @@ class ExplanationGenerator:
     Generates human-readable explanations for mappings.
     """
     
-    def __init__(self, llm_client: Optional[LLMClient] = None):
+    def __init__(
+        self,
+        llm_client: Optional[LLMClient] = None,
+        config_path: Optional[str | Path] = None,
+    ):
         """
         Initialize the explanation generator.
         
         Args:
             llm_client: Optional LLM client
+            config_path: Optional path to LLM configuration file
         """
-        self.llm = llm_client or create_llm_client()
+        if llm_client is not None:
+            self.llm = llm_client
+        elif config_path is not None:
+            self.llm = create_llm_client(config_path)
+        else:
+            self.llm = create_llm_client()
     
     async def generate_explanations(
         self,

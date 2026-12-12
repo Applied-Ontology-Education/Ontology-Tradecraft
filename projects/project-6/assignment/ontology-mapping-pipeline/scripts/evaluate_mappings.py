@@ -12,7 +12,6 @@ Usage:
 import argparse
 import json
 import sys
-import os
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -98,6 +97,7 @@ class MappingEvaluator:
     EQUIVALENT_PREDICATES = {
         frozenset(["owl:equivalentClass", "skos:exactMatch"]),
         frozenset(["skos:closeMatch", "skos:relatedMatch"]),
+        frozenset(["skos:broadMatch", "rdfs:subClassOf"]),
     }
     
     def __init__(
@@ -128,36 +128,45 @@ class MappingEvaluator:
         path = Path(path)
         
         # Skip YAML header (lines starting with #)
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             lines = f.readlines()
         
         # Find where data starts
-        data_start = 0
+        data_start = None
         for i, line in enumerate(lines):
             if not line.startswith("#") and line.strip():
                 data_start = i
                 break
         
-        # Read as TSV
+        if data_start is None:
+            return []
+        
+        # Read as TSV without comment="#" so hash-IRIs (e.g. http://...#Class) are preserved
         df = pd.read_csv(
             path,
             sep="\t",
             skiprows=data_start,
-            comment="#",
+            encoding="utf-8",
+            dtype=str,
+            keep_default_na=False,
         )
         
         mappings = []
         for _, row in df.iterrows():
-            subject = row.get("subject_id", "")
-            obj = row.get("object_id", "")
-            predicate = row.get("predicate_id", "skos:exactMatch")
-            confidence = float(row.get("confidence", 1.0)) if pd.notna(row.get("confidence")) else 1.0
+            subject = str(row.get("subject_id", "")).strip()
+            obj = str(row.get("object_id", "")).strip()
+            predicate = str(row.get("predicate_id", "")).strip() or "skos:exactMatch"
+            raw_conf = str(row.get("confidence", "")).strip()
+            try:
+                confidence = float(raw_conf) if raw_conf else 1.0
+            except ValueError:
+                confidence = 1.0
             
             if subject and obj:
                 mappings.append(MappingPair(
-                    subject=str(subject),
-                    object=str(obj),
-                    predicate=str(predicate),
+                    subject=subject,
+                    object=obj,
+                    predicate=predicate,
                     confidence=confidence,
                 ))
         
@@ -230,20 +239,17 @@ class MappingEvaluator:
             keys.add(self._make_key(mapping))
         return keys
     
-    def _make_key(self, mapping: MappingPair) -> tuple:
+    def _make_key(self, mapping: MappingPair) -> tuple[str, str, str]:
         """Create a lookup key for a mapping."""
         subj, obj = mapping.subject, mapping.object
         
         # Normalize direction for symmetric predicates
-        if self.ignore_direction and mapping.predicate in [
+        if self.ignore_direction and mapping.predicate in (
             "owl:equivalentClass", "skos:exactMatch", "skos:closeMatch", "skos:relatedMatch"
-        ]:
+        ):
             subj, obj = tuple(sorted([subj, obj]))
         
-        if self.strict_predicate:
-            return (subj, obj, mapping.predicate)
-        else:
-            return (subj, obj)
+        return (subj, obj, mapping.predicate)
     
     def _is_match(self, key: tuple, mapping_set: set) -> bool:
         """Check if a key matches any mapping in the set."""
@@ -448,7 +454,7 @@ def main():
         if args.curve:
             results["curve"] = curve
         
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2)
         
         console.print(f"\n[green]Results saved to {args.output}[/green]")

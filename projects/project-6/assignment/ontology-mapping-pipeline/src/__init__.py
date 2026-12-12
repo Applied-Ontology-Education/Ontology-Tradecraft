@@ -5,7 +5,7 @@ A pipeline that uses LLMs to generate, evaluate, and validate ontology mappings.
 """
 
 __version__ = "0.1.0"
-__author__ = "Your Name"
+__author__ = "Cristian Keroles"
 
 # Note: Imports are intentionally not included here to avoid circular dependencies.
 # Import directly from submodules:

@@ -32,6 +32,11 @@ def print_status(message: str, success: bool):
     reset = "\033[0m"
     print(f"{color}{status}{reset} {message}")
 
+def print_warning(message: str):
+    """Print an optional/warning status message."""
+    print(f"\033[93m!\033[0m {message}")
+
+
 def test_imports():
     """Test that all modules can be imported."""
     print("\n=== Testing Imports ===\n")
@@ -59,6 +64,7 @@ def test_imports():
     internal_modules = [
         "src.ontology.loader",
         "src.ontology.extractor",
+        "src.mapping.rewriter",
         "src.mapping.candidate_generator",
         "src.mapping.scorer",
         "src.mapping.sssom_writer",
@@ -145,28 +151,31 @@ def test_llm_config():
     
     import os
     
-    # Check for API keys
+    # Check for API keys (optional: offline & validation modes work without them)
     anthropic_key = os.environ.get("ANTHROPIC_API_KEY")
     openai_key = os.environ.get("OPENAI_API_KEY")
     
     if anthropic_key:
         print_status("ANTHROPIC_API_KEY is set", True)
     else:
-        print_status("ANTHROPIC_API_KEY not set (set it or use config file)", False)
+        print_warning(
+            "ANTHROPIC_API_KEY not set (optional; needed only for online LLM steps, "
+            "offline/validation modes work without it)"
+        )
     
     if openai_key:
         print_status("OPENAI_API_KEY is set", True)
     else:
-        print_status("OPENAI_API_KEY not set (optional)", False)
+        print_warning("OPENAI_API_KEY not set (optional)")
     
     # Check config file
     config_path = PROJECT_ROOT / "configs" / "llm_config.yaml"
     if config_path.exists():
         print_status(f"Config file exists: {config_path}", True)
+        return True
     else:
         print_status(f"Config file not found: {config_path}", False)
-    
-    return anthropic_key is not None or openai_key is not None
+        return False
 
 def main():
     """Run all tests."""

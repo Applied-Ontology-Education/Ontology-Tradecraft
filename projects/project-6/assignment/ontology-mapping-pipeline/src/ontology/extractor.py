@@ -71,7 +71,6 @@ class ConceptExtractor:
     LABEL_PROPERTIES = [
         RDFS.label,
         SKOS.prefLabel,
-        URIRef("http://www.w3.org/2004/02/skos/core#prefLabel"),
     ]
     
     # Properties to check for definitions

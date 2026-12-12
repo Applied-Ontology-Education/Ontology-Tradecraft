@@ -7,11 +7,9 @@ Provides a unified interface for interacting with different LLM providers.
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Optional
-import asyncio
 import os
 from pathlib import Path
 
-from pydantic import BaseModel
 import yaml
 
 try:  # optional provider SDKs (module level so tests can patch them)
@@ -85,7 +83,7 @@ class ClaudeClient(LLMClient):
         if not api_key:
             raise ValueError("ANTHROPIC_API_KEY not found in config or environment")
         
-        self.client = AsyncAnthropic(api_key=api_key)
+        self.client = AsyncAnthropic(api_key=api_key, timeout=self.timeout)
     
     async def complete(self, prompt: str, **kwargs) -> LLMResponse:
         """Send a completion request to Claude."""
@@ -139,7 +137,7 @@ class OpenAIClient(LLMClient):
         if not api_key:
             raise ValueError("OPENAI_API_KEY not found in config or environment")
         
-        self.client = AsyncOpenAI(api_key=api_key)
+        self.client = AsyncOpenAI(api_key=api_key, timeout=self.timeout)
     
     async def complete(self, prompt: str, **kwargs) -> LLMResponse:
         """Send a completion request to OpenAI."""

@@ -15,7 +15,7 @@ Usage:
     python scripts/validate_mappings.py \
         --source data/ontologies/source_test.ttl \
         --target data/ontologies/target_test.ttl \
-        --mappings data/mappings/validated.sssom.tsv \
+        --mappings data/mappings/validated_mappings.sssom.tsv \
         [--report report.json] [--skip-reasoner]
         [--repair-output repaired.sssom.tsv]
 

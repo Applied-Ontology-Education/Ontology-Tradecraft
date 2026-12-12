@@ -5,12 +5,13 @@ Orchestrates end-to-end validation of ontology mappings.
 """
 
 from dataclasses import dataclass, field
+from decimal import Decimal
 from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import OWL, RDF, RDFS, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD
 
 from src.ontology.reasoner import OWLReasoner, ConsistencyResult
 from src.shacl.validator import SHACLValidator, SHACLValidationResult
@@ -18,6 +19,7 @@ from src.sparql.error_detector import ErrorDetector, SPARQLError
 
 
 DEFAULT_SHAPES_DIR = Path(__file__).resolve().parents[2] / "data" / "shacl_shapes"
+SSSOM = Namespace("https://w3id.org/sssom/")
 
 _PREDICATE_IRIS = {
     "owl:equivalentClass": OWL.equivalentClass,
@@ -32,16 +34,39 @@ _PREDICATE_IRIS = {
 def mappings_to_graph(mappings) -> Graph:
     """
     Build an RDF graph of mapping triples from MappingCandidate, ScoredMapping
-    or ExplainedMapping objects, keeping each mapping's own predicate.
+    or ExplainedMapping objects, keeping each mapping's own predicate and
+    emitting deterministic SSSOM reification nodes for metadata QC queries.
     """
     g = Graph()
     g.bind("skos", SKOS)
-    for m in mappings:
+    g.bind("sssom", SSSOM)
+    for idx, m in enumerate(mappings):
         c = getattr(m, "candidate", m)
         pred = _PREDICATE_IRIS.get(c.predicate)
         if pred is None:
             continue
-        g.add((URIRef(c.source_iri), pred, URIRef(c.target_iri)))
+        subj = URIRef(c.source_iri)
+        obj = URIRef(c.target_iri)
+        g.add((subj, pred, obj))
+
+        mapping_node = URIRef(f"http://example.org/mapping/{idx}")
+        g.add((mapping_node, RDF.type, SSSOM.Mapping))
+        g.add((mapping_node, SSSOM.subject_id, subj))
+        g.add((mapping_node, SSSOM.predicate_id, pred))
+        g.add((mapping_node, SSSOM.object_id, obj))
+
+        score = getattr(m, "combined_score", None)
+        confidence = score if score is not None else getattr(c, "confidence", None)
+        if confidence is not None:
+            g.add((
+                mapping_node,
+                SSSOM.confidence,
+                Literal(Decimal(str(confidence)), datatype=XSD.decimal),
+            ))
+
+        justification = getattr(c, "mapping_justification", None)
+        if justification:
+            g.add((mapping_node, SSSOM.mapping_justification, Literal(justification)))
     return g
 
 
@@ -67,7 +92,7 @@ def mapping_axioms(mapping_graph: Graph) -> Graph:
 
 
 def qc_context(source_graph: Graph, target_graph: Graph) -> Graph:
-    """Class declarations, labels and deprecation flags needed by SPARQL QC."""
+    """Class declarations, labels, deprecation flags and named subclass axioms needed by SPARQL QC."""
     ctx = Graph()
     for g in (source_graph, target_graph):
         for s in g.subjects(RDF.type, OWL.Class):
@@ -75,6 +100,9 @@ def qc_context(source_graph: Graph, target_graph: Graph) -> Graph:
         for pred in (RDFS.label, SKOS.prefLabel, OWL.deprecated):
             for triple in g.triples((None, pred, None)):
                 ctx.add(triple)
+        for s, o in g.subject_objects(RDFS.subClassOf):
+            if isinstance(s, URIRef) and isinstance(o, URIRef):
+                ctx.add((s, RDFS.subClassOf, o))
     return ctx
 
 
@@ -152,8 +180,8 @@ class PipelineValidator:
         run_sparql: bool = True,
         shacl_shapes_dir: Optional[str | Path] = DEFAULT_SHAPES_DIR,
         fail_on_inconsistency: bool = True,
-        fail_on_shacl_violation: bool = False,
-        max_violations_allowed: int = 10,
+        fail_on_shacl_violation: bool = True,
+        max_violations_allowed: int = 0,
     ):
         """
         Initialize the validator.
@@ -311,7 +339,8 @@ class PipelineValidator:
         logical = {"owl:equivalentClass", "skos:exactMatch", "skos:broadMatch", "skos:narrowMatch"}
         
         def conf(m):
-            return getattr(m, "combined_score", None) or getattr(m, "candidate", m).confidence
+            score = getattr(m, "combined_score", None)
+            return score if score is not None else getattr(m, "candidate", m).confidence
         
         reasoner = OWLReasoner()
         base = source_graph + target_graph

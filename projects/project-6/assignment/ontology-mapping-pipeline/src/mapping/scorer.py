@@ -6,6 +6,7 @@ Scores candidate mappings using multiple signals including LLM confidence.
 
 import asyncio
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from src.llm.client import LLMClient, create_llm_client
@@ -44,6 +45,7 @@ class MappingScorer:
         llm_client: Optional[LLMClient] = None,
         weights: Optional[dict[str, float]] = None,
         embedding_model: str = "all-MiniLM-L6-v2",
+        config_path: Optional[str | Path] = None,
     ):
         """
         Initialize the scorer.
@@ -52,8 +54,14 @@ class MappingScorer:
             llm_client: Optional LLM client
             weights: Custom scoring weights
             embedding_model: Model for semantic similarity
+            config_path: Optional path to LLM configuration file
         """
-        self.llm = llm_client or create_llm_client()
+        if llm_client is not None:
+            self.llm = llm_client
+        elif config_path is not None:
+            self.llm = create_llm_client(config_path)
+        else:
+            self.llm = create_llm_client()
         self.weights = weights or self.DEFAULT_WEIGHTS
         self.embedding_model = embedding_model
         self._embedder = None
@@ -176,7 +184,7 @@ class MappingScorer:
             import numpy as np
             
             # Run embedding in thread pool to not block
-            loop = asyncio.get_event_loop()
+            loop = asyncio.get_running_loop()
             embeddings = await loop.run_in_executor(
                 None,
                 lambda: embedder.encode([text1, text2])

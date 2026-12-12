@@ -33,6 +33,9 @@ class TestPipelineValidator:
         assert validator.run_reasoner is True
         assert validator.run_shacl is True
         assert validator.run_sparql is True
+        assert validator.fail_on_shacl_violation is True
+        assert validator.fail_on_inconsistency is True
+        assert validator.max_violations_allowed == 0
     
     def test_create_validator_custom_settings(self):
         """Test creating a validator with custom settings."""
@@ -173,4 +176,74 @@ class TestValidationReport:
         assert "error_count" in result
         assert result["is_valid"] is True
 
-        
+    def test_report_issue_counts(self):
+        """Test error_count and warning_count properties."""
+        from src.validation.pipeline_validator import ValidationIssue
+
+        report = ValidationReport(
+            is_valid=False,
+            issues=[
+                ValidationIssue(ValidationSeverity.ERROR, "shacl", "Violation 1"),
+                ValidationIssue(ValidationSeverity.WARNING, "sparql_qc", "Warning 1"),
+                ValidationIssue(ValidationSeverity.INFO, "sparql_qc", "Info 1"),
+            ],
+        )
+
+        assert report.error_count == 1
+        assert report.warning_count == 1
+        data = report.to_dict()
+        assert data["error_count"] == 1
+        assert data["warning_count"] == 1
+        assert len(data["issues"]) == 3
+
+
+class TestQCQueryLibraryHelpers:
+    """Tests for QC query library helper functions and ErrorDetector utilities."""
+
+    def test_qc_query_helpers(self):
+        from src.sparql.qc_queries import (
+            get_error_queries,
+            get_queries_by_category,
+            get_queries_by_severity,
+            get_query,
+            get_warning_queries,
+            list_all_queries,
+        )
+
+        all_names = list_all_queries()
+        assert "circular_equivalence" in all_names
+        assert get_query("circular_equivalence") is not None
+        assert get_query("nonexistent_query") is None
+        assert all(q.severity == "error" for q in get_error_queries())
+        assert all(q.severity == "warning" for q in get_warning_queries())
+        assert all(q.category == "consistency" for q in get_queries_by_category("consistency"))
+        assert len(get_queries_by_severity("info")) > 0
+
+    def test_error_detector_severity_filter_and_unknown_query(self):
+        g = Graph()
+        EX = Namespace("http://example.org/")
+        g.add((EX.A, SKOS.exactMatch, EX.A))
+        g.add((EX.A, RDF.type, OWL.Class))
+
+        detector = ErrorDetector()
+        with pytest.raises(ValueError, match="Unknown query"):
+            detector.run_query(g, "does_not_exist")
+
+        warnings_and_errors = detector.run_checks_by_severity(g, min_severity="warning")
+        assert all(e.severity in {"error", "warning"} for e in warnings_and_errors)
+        assert any(e.query_name == "reflexive_mapping" for e in warnings_and_errors)
+
+        errors_only = detector.run_checks_by_severity(g, min_severity="error")
+        assert all(e.severity == "error" for e in errors_only)
+
+        convenience = run_qc_checks(g)
+        assert any(e.query_name == "reflexive_mapping" for e in convenience)
+
+    def test_shacl_validator_empty_shapes_and_missing_file(self, tmp_path):
+        validator = SHACLValidator()
+        empty_res = validator.validate(Graph())
+        assert empty_res.conforms is True
+        assert empty_res.violations == []
+
+        with pytest.raises(FileNotFoundError):
+            validator.load_shapes(tmp_path / "missing_shapes.ttl")

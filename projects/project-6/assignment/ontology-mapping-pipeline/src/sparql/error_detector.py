@@ -177,11 +177,29 @@ class ErrorDetector:
         
         query_def = self.queries[query_name]
         
+        query_result = graph.query(query_def["sparql"])
+        var_names = [str(v) for v in (query_result.vars or [])]
         results = []
-        for row in graph.query(query_def["sparql"]):
-            result = {}
-            for i, var in enumerate(row):
-                result[f"var{i}"] = str(var) if var else None
+        for row in query_result:
+            if hasattr(row, "asdict"):
+                row_dict = row.asdict()
+                if var_names:
+                    result = {
+                        name: (str(row_dict[name]) if row_dict.get(name) is not None else None)
+                        for name in var_names
+                    }
+                else:
+                    result = {
+                        str(k): (str(v) if v is not None else None)
+                        for k, v in row_dict.items()
+                    }
+            else:
+                result = {
+                    (var_names[i] if i < len(var_names) else f"var{i}"): (
+                        str(val) if val is not None else None
+                    )
+                    for i, val in enumerate(row)
+                }
             results.append(result)
         
         return SPARQLError(

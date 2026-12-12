@@ -53,8 +53,6 @@ if str(PROJECT_ROOT) not in sys.path:
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
-from rich.markdown import Markdown
-from rich import print as rprint
 
 console = Console()
 
@@ -90,7 +88,7 @@ Examples:
         "--output", "-o",
         type=Path,
         default=None,
-        help="Output directory for results"
+        help="Output directory or .sssom.tsv file path for results"
     )
 
     parser.add_argument(
@@ -208,7 +206,7 @@ async def demo_2_generate_candidates(source_graph, target_graph, source_concepts
 
     console.print("[dim]Using Claude to analyze ontology concepts and suggest mappings...[/dim]\n")
 
-    from src.mapping.candidate_generator import CandidateGenerator, MappingCandidate
+    from src.mapping.candidate_generator import CandidateGenerator
 
     try:
         generator = CandidateGenerator(config_path=str(PROJECT_ROOT / "configs" / "llm_config.yaml"))
@@ -218,46 +216,51 @@ async def demo_2_generate_candidates(source_graph, target_graph, source_concepts
             target_graph,
             min_confidence=min_confidence,
             batch_size=5,
+            source_concepts=source_concepts,
+            target_concepts=target_concepts,
         )
 
         console.print(f"✓ Generated [green]{len(candidates)}[/green] candidate mappings\n")
 
-        if candidates:
-            table = Table(show_header=True, header_style="bold magenta")
-            table.add_column("Source", style="cyan")
-            table.add_column("Predicate", style="yellow")
-            table.add_column("Target", style="green")
-            table.add_column("Confidence", style="white")
-            table.add_column("Justification", style="dim", max_width=40)
-
-            for c in candidates[:15]:  # Show first 15
-                table.add_row(
-                    c.source_label,
-                    c.predicate.split(":")[-1],
-                    c.target_label,
-                    f"{c.confidence:.2f}",
-                    c.justification[:37] + "..." if len(c.justification) > 40 else c.justification
-                )
-
-            if len(candidates) > 15:
-                table.add_row("...", "", f"[dim]({len(candidates) - 15} more)[/dim]", "", "")
-
-            console.print(table)
-
-        return candidates
-
     except Exception as e:
         console.print(f"[red]Error generating candidates: {e}[/red]")
-        console.print("[yellow]LLM unavailable - falling back to lexical (label/synonym) matching...[/yellow]")
+        console.print("[yellow]LLM unavailable - falling back to lexical (label/synonym/definition) matching...[/yellow]")
 
         # Fallback: offline lexical matching (no LLM)
         from src.mapping.candidate_generator import LexicalCandidateGenerator
         candidates = LexicalCandidateGenerator().generate_candidates(
-            source_graph, target_graph, min_confidence=min_confidence
+            source_graph,
+            target_graph,
+            min_confidence=min_confidence,
+            source_concepts=source_concepts,
+            target_concepts=target_concepts,
         )
 
-        console.print(f"✓ Created [green]{len(candidates)}[/green] mappings based on label matching\n")
-        return candidates
+        console.print(f"✓ Created [green]{len(candidates)}[/green] mappings based on lexical matching\n")
+
+    if candidates:
+        table = Table(show_header=True, header_style="bold magenta")
+        table.add_column("Source", style="cyan")
+        table.add_column("Predicate", style="yellow")
+        table.add_column("Target", style="green")
+        table.add_column("Confidence", style="white")
+        table.add_column("Justification", style="dim", max_width=40)
+
+        for c in candidates[:15]:  # Show first 15
+            table.add_row(
+                c.source_label,
+                c.predicate.split(":")[-1],
+                c.target_label,
+                f"{c.confidence:.2f}",
+                c.justification[:37] + "..." if len(c.justification) > 40 else c.justification
+            )
+
+        if len(candidates) > 15:
+            table.add_row("...", "", f"[dim]({len(candidates) - 15} more)[/dim]", "", "")
+
+        console.print(table)
+
+    return candidates
 
 
 async def demo_3_rewrite_labels(source_concepts):
@@ -266,36 +269,25 @@ async def demo_3_rewrite_labels(source_concepts):
 
     console.print("[dim]Using LLM to normalize and enhance labels for better matching...[/dim]\n")
 
-    from src.llm.client import create_llm_client
-    from src.llm.prompts import LABEL_REWRITING_PROMPT, SYSTEM_PROMPT, format_prompt
-    from src.llm.parsers import parse_rewriting_response
+    from src.mapping.rewriter import ConceptRewriter
 
     try:
-        client = create_llm_client(str(PROJECT_ROOT / "configs" / "llm_config.yaml"))
+        rewriter = ConceptRewriter(config_path=PROJECT_ROOT / "configs" / "llm_config.yaml")
 
         # Rewrite first concept as example
         concept = source_concepts[0]
-
-        prompt = format_prompt(
-            LABEL_REWRITING_PROMPT,
-            label=concept.primary_label,
-            definition=concept.definition or "No definition available"
-        )
-
-        response = await client.complete_with_system(SYSTEM_PROMPT, prompt)
-        rewritten = parse_rewriting_response(response.content)
+        rewritten = await rewriter.rewrite_concept(concept)
 
         console.print(Panel(
             f"""[bold]Original:[/bold]
   Label: {concept.primary_label}
+  Synonyms: {', '.join(concept.synonyms) if concept.synonyms else 'None'}
   Definition: {concept.definition or 'N/A'}
 
 [bold]Rewritten:[/bold]
-  Normalized Label: {rewritten.normalized_label}
-  Simplified Definition: {rewritten.simplified_definition}
-  Key Terms: {', '.join(rewritten.key_terms)}
-  Suggested Synonyms: {', '.join(rewritten.suggested_synonyms)}
-  Domain Context: {rewritten.domain_context}""",
+  Labels: {', '.join(rewritten.labels)}
+  Expanded Synonyms: {', '.join(rewritten.synonyms) if rewritten.synonyms else 'None'}
+  Definition: {rewritten.definition or 'N/A'}""",
             title="Label Rewriting Example",
             border_style="green"
         ))
@@ -320,7 +312,7 @@ async def demo_4_score_mappings(candidates, source_concepts, target_concepts):
     target_defs = {c.iri: c.definition or "" for c in target_concepts}
 
     try:
-        scorer = MappingScorer()
+        scorer = MappingScorer(config_path=PROJECT_ROOT / "configs" / "llm_config.yaml")
         scored = await scorer.score_candidates(candidates[:5], source_defs, target_defs)
 
         console.print(f"✓ Scored [green]{len(scored)}[/green] mappings\n")
@@ -345,15 +337,16 @@ async def demo_4_score_mappings(candidates, source_concepts, target_concepts):
                 )
 
             console.print(table)
+            return list(scored) + list(candidates[len(scored):])
 
-        return scored
+        return candidates
 
     except Exception as e:
         console.print(f"[yellow]Scoring demo with limited output: {e}[/yellow]")
         return candidates
 
 
-async def demo_5_generate_explanations(candidates, source_concepts, target_concepts):
+async def demo_5_generate_explanations(mappings, source_concepts, target_concepts):
     """Demo Step 5: Generate mapping explanations."""
     print_section("STEP 5: Mapping Explanations & Rationales")
 
@@ -368,10 +361,16 @@ async def demo_5_generate_explanations(candidates, source_concepts, target_conce
     target_defs.update({c.primary_label: c.definition or "No definition available" for c in target_concepts})
 
     try:
-        explainer = ExplanationGenerator()
+        explainer = ExplanationGenerator(config_path=PROJECT_ROOT / "configs" / "llm_config.yaml")
 
-        if candidates:
-            candidate = candidates[0] if hasattr(candidates[0], 'source_label') else candidates[0].candidate
+        if mappings:
+            first = mappings[0]
+            if hasattr(first, "candidate"):
+                candidate = first.candidate
+                if hasattr(first, "combined_score"):
+                    candidate.confidence = first.combined_score
+            else:
+                candidate = first
 
             source_def = source_defs.get(candidate.source_iri) or source_defs.get(candidate.source_label, "No definition available")
             target_def = target_defs.get(candidate.target_iri) or target_defs.get(candidate.target_label, "No definition available")
@@ -402,11 +401,13 @@ async def demo_5_generate_explanations(candidates, source_concepts, target_conce
                 border_style="blue"
             ))
 
-            return explained
+            return [explained] + list(mappings[1:])
+
+        return mappings
 
     except Exception as e:
         console.print(f"[yellow]Explanation demo skipped: {e}[/yellow]")
-        return None
+        return mappings
 
 
 async def demo_6_sparql_qc(candidates, source_graph, target_graph):
@@ -559,8 +560,6 @@ async def demo_9_full_validation(candidates, source_path: Path, target_path: Pat
 
     from src.validation.pipeline_validator import PipelineValidator, mappings_to_graph
     from src.ontology.loader import load_ontology
-    from rdflib import Graph, URIRef
-    from rdflib.namespace import SKOS, OWL
 
     source = load_ontology(source_path)
     target = load_ontology(target_path)
@@ -571,6 +570,7 @@ async def demo_9_full_validation(candidates, source_path: Path, target_path: Pat
         run_reasoner=not skip_reasoner,
         run_shacl=True,
         run_sparql=True,
+        fail_on_shacl_violation=True,
     )
 
     report = validator.validate(source, target, mappings)
@@ -581,8 +581,9 @@ async def demo_9_full_validation(candidates, source_path: Path, target_path: Pat
         print_subsection("Reasoner-based repair")
         kept, removed = validator.repair(source, target, candidates)
         for m in removed:
-            console.print(f"  [yellow]Removed[/yellow] {m.source_label} {m.predicate} "
-                          f"{m.target_label} (confidence {m.confidence:.2f})")
+            c = getattr(m, "candidate", m)
+            console.print(f"  [yellow]Removed[/yellow] {c.source_label} {c.predicate} "
+                          f"{c.target_label} (confidence {c.confidence:.2f})")
         candidates[:] = kept  # SSSOM output in step 10 uses the repaired set
         report = validator.validate(source, target, mappings_to_graph(candidates))
 
@@ -651,11 +652,16 @@ async def main():
     # Set default paths if not provided
     source_path = args.source or (PROJECT_ROOT / "data" / "ontologies" / "source_test.ttl")
     target_path = args.target or (PROJECT_ROOT / "data" / "ontologies" / "target_test.ttl")
-    output_dir = args.output or (PROJECT_ROOT / "data" / "mappings")
 
-    # Generate output filename based on input files
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_file = output_dir / f"{source_path.stem}_to_{target_path.stem}_{timestamp}.sssom.tsv"
+    if args.output is None:
+        output_dir = PROJECT_ROOT / "data" / "mappings"
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_file = output_dir / f"{source_path.stem}_to_{target_path.stem}_{timestamp}.sssom.tsv"
+    elif args.output.suffix in {".tsv", ".sssom", ".csv"}:
+        output_file = args.output
+    else:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_file = args.output / f"{source_path.stem}_to_{target_path.stem}_{timestamp}.sssom.tsv"
 
     interactive = not args.no_interactive
 
@@ -699,38 +705,38 @@ with validation using SHACL, SPARQL QC, and OWL reasoning.[/white]
         wait_for_input(interactive)
 
         # Step 4: Score mappings
-        scored = await demo_4_score_mappings(candidates, source_concepts, target_concepts)
+        mappings = await demo_4_score_mappings(candidates, source_concepts, target_concepts)
         wait_for_input(interactive)
 
         # Step 5: Generate explanations
-        await demo_5_generate_explanations(candidates, source_concepts, target_concepts)
+        mappings = await demo_5_generate_explanations(mappings, source_concepts, target_concepts)
         wait_for_input(interactive)
 
         # Step 6: SPARQL QC
-        await demo_6_sparql_qc(candidates, source_graph, target_graph)
+        await demo_6_sparql_qc(mappings, source_graph, target_graph)
         wait_for_input(interactive)
 
         # Step 7: SHACL validation
-        await demo_7_shacl_validation(candidates, source_graph, target_graph)
+        await demo_7_shacl_validation(mappings, source_graph, target_graph)
         wait_for_input(interactive)
 
         # Step 8: OWL reasoning
-        await demo_8_owl_reasoning(candidates, source_path, target_path, args.skip_reasoner)
+        await demo_8_owl_reasoning(mappings, source_path, target_path, args.skip_reasoner)
         wait_for_input(interactive)
 
         # Step 9: Full validation
-        report = await demo_9_full_validation(candidates, source_path, target_path, args.skip_reasoner)
+        report = await demo_9_full_validation(mappings, source_path, target_path, args.skip_reasoner)
         wait_for_input(interactive)
 
         # Step 10: SSSOM output
-        await demo_10_output_sssom(candidates, output_file, source_path, target_path)
+        await demo_10_output_sssom(mappings, output_file, source_path, target_path)
 
         print_section("DEMO COMPLETE")
         console.print(Panel(
             f"""{'[bold green]Pipeline finished and the mapping set passed validation.[/bold green]' if report.is_valid else '[bold red]Pipeline finished, but the mapping set FAILED validation (see step 9).[/bold red]'}
 
 [bold]Results:[/bold]
-  • Candidates Generated: {len(candidates)}
+  • Mappings Output: {len(mappings)}
   • Output File: {output_file}
 
 [bold]Key Features Demonstrated:[/bold]

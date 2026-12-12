@@ -1,914 +1,462 @@
-# Ontology Mapping Pipeline Documentation
+# Ontology Mapping Pipeline Technical Reference
 
-A comprehensive guide to the LLM-assisted ontology mapping system.
+Module-by-module technical documentation for the LLM-assisted ontology mapping and symbolic validation pipeline.
 
 ---
 
 ## Table of Contents
 
-1. [Response Parsers (`parsers.py`)](#1-response-parsers)
-2. [Prompt Templates (`prompts.py`)](#2-prompt-templates)
-3. [Candidate Mapping Generator (`candidate_generator.py`)](#3-candidate-mapping-generator)
-4. [Mapping Explanation Generator (`explainer.py`)](#4-mapping-explanation-generator)
-5. [Mapping Plausibility Scorer (`scorer.py`)](#5-mapping-plausibility-scorer)
-6. [SSSOM Format Writer (`sssom_writer.py`)](#6-sssom-format-writer)
-7. [Ontology Concept Extractor (`extractor.py`)](#7-ontology-concept-extractor)
-8. [Ontology Loader (`loader.py`)](#8-ontology-loader)
-9. [OWL Reasoner Integration (`reasoner.py`)](#9-owl-reasoner-integration)
-10. [SHACL Shape Generator (`shape_generator.py`)](#10-shacl-shape-generator)
-11. [SHACL Validator (`validator.py`)](#11-shacl-validator)
-12. [SPARQL QC Error Detector (`error_detector.py`)](#12-sparql-qc-error-detector)
-13. [SPARQL QC Queries Library (`queries.py`)](#13-sparql-qc-queries-library)
-14. [Pipeline Validator (`pipeline_validator.py`)](#14-pipeline-validator)
+1. [LLM Client (`src/llm/client.py`)](#1-llm-client)
+2. [Response Parsers (`src/llm/parsers.py`)](#2-response-parsers)
+3. [Prompt Templates (`src/llm/prompts.py`)](#3-prompt-templates)
+4. [Concept Rewriter (`src/mapping/rewriter.py`)](#4-concept-rewriter)
+5. [Candidate Mapping Generator (`src/mapping/candidate_generator.py`)](#5-candidate-mapping-generator)
+6. [Mapping Plausibility Scorer (`src/mapping/scorer.py`)](#6-mapping-plausibility-scorer)
+7. [Mapping Explanation Generator (`src/mapping/explainer.py`)](#7-mapping-explanation-generator)
+8. [SSSOM Format Writer (`src/mapping/sssom_writer.py`)](#8-sssom-format-writer)
+9. [Ontology Loader (`src/ontology/loader.py`)](#9-ontology-loader)
+10. [Ontology Concept Extractor (`src/ontology/extractor.py`)](#10-ontology-concept-extractor)
+11. [OWL Reasoner Integration (`src/ontology/reasoner.py`)](#11-owl-reasoner-integration)
+12. [SHACL Shape Generator (`src/shacl/shape_generator.py`)](#12-shacl-shape-generator)
+13. [SHACL Validator (`src/shacl/validator.py`)](#13-shacl-validator)
+14. [SPARQL QC Queries Library (`src/sparql/qc_queries.py`)](#14-sparql-qc-queries-library)
+15. [SPARQL QC Error Detector (`src/sparql/error_detector.py`)](#15-sparql-qc-error-detector)
+16. [SPARQL QC Query Generator (`src/sparql/query_generator.py`)](#16-sparql-qc-query-generator)
+17. [Pipeline Validator (`src/validation/pipeline_validator.py`)](#17-pipeline-validator)
+18. [Architecture Overview](#architecture-overview)
 
 ---
 
-## 1. Response Parsers
+## 1. LLM Client
+
+**File:** `src/llm/client.py`
+
+Provides the asynchronous provider abstraction used by all LLM-backed pipeline stages.
+
+### Key Components
+
+- **`LLMResponse`**: dataclass holding `content`, `model`, `usage` (`input_tokens`, `output_tokens`), and `raw_response`.
+- **`LLMClient`**: abstract base class defining `async complete(prompt, **kwargs)` and `async complete_with_system(system, user, **kwargs)`.
+- **`ClaudeClient`**: Anthropic implementation using `AsyncAnthropic` (default model `claude-sonnet-5-5`). Omits `temperature` for compatibility with current Claude models. Helper `_claude_text()` iterates content blocks to skip non-text blocks (such as thinking blocks) and raises `RuntimeError` if `stop_reason == "refusal"`.
+- **`OpenAIClient`**: OpenAI implementation using `AsyncOpenAI` (default model `gpt-4o`), forwarding `temperature`, `max_tokens`, and `timeout`.
+- **`create_llm_client(config_path=DEFAULT_CONFIG_PATH)`**: loads `configs/llm_config.yaml`, expands `${ANTHROPIC_API_KEY}` / `${OPENAI_API_KEY}` environment variables, and instantiates the configured provider client.
+
+---
+
+## 2. Response Parsers
 
 **File:** `src/llm/parsers.py`
 
-This Python module provides **response parsers for structured LLM (Large Language Model) outputs** in what appears to be an ontology mapping or semantic web application.
-
-### Core Purpose
-
-It defines **Pydantic models** (data validation classes) and **parsing functions** to convert raw LLM text responses into validated, typed Python objects.
+Defines Pydantic v2 schemas and JSON extraction functions that convert raw LLM text outputs into typed Python objects.
 
 ### Data Models
 
-The module defines several response types for different LLM tasks:
-
 | Model | Purpose |
 |-------|---------|
-| `CandidateMapping` / `CandidateGenerationResponse` | Mapping suggestions between ontology concepts (with confidence scores and justifications) |
-| `RewrittenLabel` | Normalized/simplified versions of ontology labels with synonyms and domain context |
-| `MappingExplanation` | Human-readable explanations of why a mapping was chosen, including rejected alternatives |
-| `ScoringResponse` / `ScoreBreakdown` | Multi-dimensional scores (lexical, semantic, structural) for evaluating mappings |
-| `SHACLSuggestionResponse` | Suggested SHACL shapes (RDF validation constraints) |
-| `SPARQLQCResponse` | Quality control SPARQL queries |
+| `CandidateMapping` / `CandidateGenerationResponse` | Candidate target IRIs, mapping predicates, confidence scores (`0.0`–`1.0`), and justifications |
+| `RewrittenLabel` | Normalized label, simplified definition, key terms, suggested synonyms, and domain context |
+| `AlternativeConsidered` / `MappingExplanation` | Summary, evidence points, caveats, and rejected alternative concepts |
+| `ScoreBreakdown` / `ScoringResponse` | Four-axis scores (`lexical`, `semantic`, `structural`, `predicate_fit`), `overall_score`, optional `recommended_predicate`, and reasoning |
+| `SHACLShape` / `SHACLSuggestionResponse` | Named SHACL shapes in Turtle syntax plus rationale |
+| `SPARQLQuery` / `SPARQLQCResponse` | Named SPARQL QC queries with severity (`error`, `warning`, `info`) |
 
 ### Key Functions
 
-1. **`extract_json(text)`** — Extracts JSON from LLM output that might be wrapped in markdown code blocks or mixed with other text.
-
-2. **`parse_*_response(text)`** — Six parsing functions that extract JSON, validate it against the appropriate Pydantic model, and return typed objects. Most handle errors gracefully by returning empty/default responses rather than crashing.
-
-### Context
-
-This is clearly part of a larger system for **LLM-assisted ontology alignment** — using language models to suggest mappings between concepts in different ontologies, score them, explain decisions, and generate validation rules.
+1. **`extract_json(text)`** — Extracts JSON from fenced markdown code blocks or raw JSON objects.
+2. **`parse_*_response(text)`** — Six parser functions (`parse_candidate_response`, `parse_rewriting_response`, `parse_explanation_response`, `parse_scoring_response`, `parse_shacl_response`, `parse_sparql_response`). Candidate, explanation, SHACL, and SPARQL parsers return empty or minimal fallback objects on parse failure; rewriting and scoring parsers raise `ValueError`.
 
 ---
 
-## 2. Prompt Templates
+## 3. Prompt Templates
 
 **File:** `src/llm/prompts.py`
 
-This module contains **prompt templates for LLM-assisted ontology mapping tasks**. It's the companion to the parser module — this one creates the prompts, and the parser handles the responses.
-
-### What It Defines
-
-**A system prompt** that establishes the LLM's persona as an expert ontology engineer with knowledge of OWL, RDF, SKOS, and semantic web standards.
-
-**Six task-specific prompt templates:**
+Centralizes `SYSTEM_PROMPT`, six task-specific JSON-only prompt templates aligned to the schemas in `src/llm/parsers.py`, and `format_prompt()`.
 
 | Template | Purpose |
 |----------|---------|
-| `CANDIDATE_GENERATION_PROMPT` | Given a source concept, find matching concepts in a target ontology with predicates like `skos:exactMatch`, `skos:broadMatch`, etc. |
-| `LABEL_REWRITING_PROMPT` | Normalize labels, expand abbreviations, extract synonyms to improve matching |
-| `EXPLANATION_PROMPT` | Generate human-readable justifications for why a mapping was chosen |
-| `SCORING_PROMPT` | Evaluate mappings on four dimensions: lexical, semantic, structural, and predicate fit |
-| `SHACL_SUGGESTION_PROMPT` | Generate SHACL validation shapes to enforce mapping quality constraints |
-| `SPARQL_QC_PROMPT` | Create SPARQL queries to detect mapping errors (circular mappings, conflicts, etc.) |
+| `CANDIDATE_GENERATION_PROMPT` | Propose target mappings with valid SKOS/OWL predicates, confidence scores, and justifications |
+| `LABEL_REWRITING_PROMPT` | Normalize labels, simplify definitions, and suggest synonyms |
+| `EXPLANATION_PROMPT` | Produce human-readable summaries, evidence, caveats, and considered alternatives |
+| `SCORING_PROMPT` | Score mappings on lexical match, semantic match, structural fit, and predicate appropriateness |
+| `SHACL_SUGGESTION_PROMPT` | Suggest SHACL validation shapes in Turtle syntax for the domain |
+| `SPARQL_QC_PROMPT` | Suggest custom SPARQL `SELECT` QC queries for mapping error patterns |
 
-**A helper function** `format_prompt()` that fills in template placeholders and handles missing optional fields.
-
-### Key Design Patterns
-
-1. **Structured output** — Every prompt ends with "Respond ONLY with valid JSON" and specifies the exact JSON schema expected, which aligns with the Pydantic models in the parser module.
-
-2. **Rich context** — Templates accept IRIs, labels, definitions, synonyms, parent classes, etc., giving the LLM enough information to make informed decisions.
-
-3. **Explicit criteria** — The scoring prompt, for example, defines exactly what "lexical match" and "semantic match" mean.
-
-This is essentially a well-organized prompt engineering library for a semantic mapping pipeline.
+`format_prompt(template, **kwargs)` fills template placeholders and defaults missing optional keys (`source_synonyms`, `source_parents`, `target_parents`) to `"None provided"`.
 
 ---
 
-## 3. Candidate Mapping Generator
+## 4. Concept Rewriter
+
+**File:** `src/mapping/rewriter.py`
+
+Normalizes ontology concept labels, expands synonyms, and clarifies definitions via LLM assistance prior to candidate generation without mutating input `OntologyConcept` instances.
+
+### Key Methods (`ConceptRewriter`)
+
+| Method | Purpose |
+|--------|---------|
+| `rewrite_concept(concept)` | Calls `LABEL_REWRITING_PROMPT` and returns a new enriched `OntologyConcept` with deduplicated labels/synonyms and clarified definition |
+| `rewrite_concepts(concepts, max_concurrent=5)` | Rewrites a list of concepts concurrently using an `asyncio.Semaphore`; falls back to a copy of the original concept if any individual call fails |
+
+Enabled in `scripts/run_pipeline.py` via `--rewrite-labels` and demonstrated in Step 3 of `scripts/demo_pipeline.py`.
+
+---
+
+## 5. Candidate Mapping Generator
 
 **File:** `src/mapping/candidate_generator.py`
 
-This module is the **core candidate mapping generator** — it ties together the prompts and parsers to actually generate ontology mappings using an LLM.
-
-### What It Does
-
-The `CandidateGenerator` class takes two RDF ontology graphs and uses an LLM to find potential mappings between concepts in the source and target ontologies.
+Generates candidate mappings between source and target ontology concepts in both online (LLM) and offline (lexical) modes.
 
 ### Workflow
 
 ```
-Source Ontology ─┬─→ Extract Concepts ─→ For each concept:
-                 │                        1. Format prompt with concept details
-Target Ontology ─┴─→ Extract Vocabulary ─→ 2. Send to LLM
-                                          3. Parse JSON response
-                                          4. Filter by confidence & valid predicates
-                                          ↓
-                                    List[MappingCandidate]
+Source Ontology ─┬─→ ConceptExtractor (or pre-rewritten concepts) ─→ For each concept:
+                 │                                                    1. Format prompt (or lexical features)
+Target Ontology ─┴─→ Target Vocabulary (up to 500 concepts) ────────→ 2. Query LLM / lexical scorer
+                                                                      3. Validate predicate & target IRI
+                                                                      4. Filter by min_confidence
+                                                                      ↓
+                                                                list[MappingCandidate]
 ```
 
 ### Key Components
 
-**`MappingCandidate`** — A dataclass holding the complete mapping result: source/target IRIs and labels, the predicate (e.g., `skos:exactMatch`), confidence score, and justification.
-
-**`CandidateGenerator`** — The main class with these methods:
-
-| Method | Purpose |
-|--------|---------|
-| `generate_candidates()` | Process all source concepts in batches, returns candidates above a confidence threshold |
-| `_generate_for_concept()` | Handle a single concept: build prompt → call LLM → parse response → validate |
-| `generate_single()` | Convenience method for mapping just one concept |
-
-**`generate_candidates_sync()`** — A synchronous wrapper for code that isn't using async/await.
-
-### Notable Design Choices
-
-- **Batched async processing** — Processes concepts in parallel batches (default 10) for efficiency
-- **Predicate validation** — Only accepts the six standard SKOS/OWL mapping predicates
-- **Confidence filtering** — Discards low-confidence mappings (default threshold 0.5)
-- **Error resilience** — Catches exceptions per-concept so one failure doesn't stop the whole batch
-- **Target vocabulary limit** — Caps at 500 target concepts to fit within LLM context windows
+- **`MappingCandidate`**: dataclass holding `source_iri`, `source_label`, `target_iri`, `target_label`, `predicate`, `confidence`, `justification`, and `mapping_justification` (default `"semapv:CompositeMatching"`).
+- **`CandidateGenerator`**:
+  - `generate_candidates(source_graph, target_graph, min_confidence=0.5, batch_size=10, source_concepts=None, target_concepts=None)` processes concepts in concurrent batches, accepts only `VALID_PREDICATES`, and drops any LLM-proposed target IRI not present in the target ontology.
+  - `generate_single(source_concept, target_graph)` maps a single concept.
+- **`LexicalCandidateGenerator`**: offline (no-LLM) generator used by `run_pipeline.py --offline` and as a fallback in `demo_pipeline.py`. Scores exact normalized label matches (`skos:exactMatch`, `0.95`), shared label/synonym matches (`skos:closeMatch`, `0.85`), label token Jaccard overlap, and label+definition token overlap. Tags output with `mapping_justification="semapv:LexicalMatching"`.
+- **`generate_candidates_sync()`**: synchronous wrapper around `CandidateGenerator.generate_candidates()`.
 
 ---
 
-## 4. Mapping Explanation Generator
-
-**File:** `src/mapping/explainer.py`
-
-This module **generates human-readable explanations for ontology mappings** — essentially adding interpretability to the mapping candidates produced by the previous module.
-
-### Purpose
-
-While the candidate generator produces mappings with brief justifications, this module creates richer explanations that include evidence, caveats, and alternatives that were considered. This is useful for documentation, auditing, or helping domain experts review automated mappings.
-
-### Data Flow
-
-```
-MappingCandidate ─────────────────────────┐
-                                          ▼
-Source Context (definitions, parents) ──→ Format EXPLANATION_PROMPT
-                                          │
-Target Context (definitions, parents) ──→ │
-                                          ▼
-                                     LLM Call
-                                          │
-                                          ▼
-                                   ExplainedMapping
-                                   ├─ summary
-                                   ├─ evidence[]
-                                   ├─ caveats[]
-                                   └─ alternatives_considered[]
-```
-
-### Key Components
-
-**`ExplainedMapping`** — A dataclass wrapping the original candidate with:
-- A one-sentence summary
-- Evidence points supporting the mapping
-- Caveats or limitations
-- Rejected alternatives with reasons
-
-**`ExplanationGenerator`** — The main class:
-
-| Method | Purpose |
-|--------|---------|
-| `generate_explanations()` | Batch process multiple candidates with async parallelism |
-| `_generate_explanation()` | Handle one candidate: gather context → build prompt → call LLM → parse |
-| `generate_single()` | Convenience method for explaining a single mapping |
-
-**`explain_mapping_sync()`** — Synchronous wrapper.
-
-### Design Patterns
-
-- **Same architecture** as the candidate generator: batched async, error handling per-item, sync wrapper
-- **Graceful degradation** — On error, returns a minimal explanation using the original justification rather than failing entirely
-- **Context enrichment** — Takes dictionaries of source/target context so definitions and hierarchy can inform the explanation
-
----
-
-## 5. Mapping Plausibility Scorer
+## 6. Mapping Plausibility Scorer
 
 **File:** `src/mapping/scorer.py`
 
-This module **scores mapping candidates using multiple signals** — combining traditional NLP techniques with LLM-based evaluation to produce a composite confidence score.
-
-### Purpose
-
-While the candidate generator produces initial confidence scores, this module provides a more rigorous, multi-dimensional evaluation that can be used to rank and filter mappings.
+Scores candidate mappings across four signals and returns `ScoredMapping` objects sorted by `combined_score` descending.
 
 ### Scoring Dimensions
 
-The scorer evaluates mappings on four axes:
-
-| Dimension | Method | Weight |
-|-----------|--------|--------|
-| **Lexical** | Jaccard similarity (token overlap) between labels | 0.2 |
-| **Semantic** | Cosine similarity of sentence embeddings (definitions) | 0.3 |
-| **Structural** | LLM assessment of hierarchical compatibility | 0.2 |
-| **LLM** | LLM's overall plausibility judgment | 0.3 |
-
-The final `combined_score` is a weighted sum of these four.
-
-### Architecture
-
-```
-MappingCandidate
-      │
-      ├──→ _lexical_similarity()  ───→ Jaccard score
-      │
-      ├──→ _semantic_similarity() ───→ Embedding cosine similarity
-      │                                (SentenceTransformer)
-      │
-      └──→ _llm_score() ─────────────→ LLM evaluates structural fit,
-                                        predicate appropriateness,
-                                        overall score
-                    │
-                    ▼
-            ScoredMapping (with combined_score)
-```
+| Dimension | Method | Default Weight |
+|-----------|--------|----------------|
+| **Lexical** | Token Jaccard overlap between source and target labels | `0.2` |
+| **Semantic** | Cosine similarity of definition embeddings (`all-MiniLM-L6-v2` via `sentence-transformers`; falls back to `0.5` if unavailable) | `0.3` |
+| **Structural** | LLM structural fit score from `SCORING_PROMPT` | `0.2` |
+| **LLM** | LLM overall plausibility score from `SCORING_PROMPT` | `0.3` |
 
 ### Key Components
 
-**`ScoredMapping`** — Dataclass with all four individual scores, the combined score, an optional recommended predicate (if the LLM suggests a different one), and reasoning.
-
-**`MappingScorer`** — Main class with:
-- Configurable weights
-- Lazy-loaded sentence transformer for embeddings
-- Async methods that run embeddings in a thread pool to avoid blocking
-
-### Notable Design Choices
-
-- **Hybrid approach** — Combines fast heuristics (lexical) with embeddings (semantic) and LLM judgment
-- **Graceful fallbacks** — Returns 0.5 if embeddings unavailable, continues on errors
-- **Sorted output** — Results returned sorted by combined score (highest first)
-- **Customizable weights** — Can adjust the balance between signals
+- **`ScoredMapping`**: wraps `candidate` with all four component scores, `combined_score`, optional `recommended_predicate`, and `reasoning`.
+- **`MappingScorer`**: lazy-loads `SentenceTransformer` and runs embedding inference via `loop.run_in_executor()` to avoid blocking the event loop.
+- **`score_mappings_sync()`**: synchronous wrapper around `MappingScorer.score_candidates()`.
 
 ---
 
-## 6. SSSOM Format Writer
+## 7. Mapping Explanation Generator
+
+**File:** `src/mapping/explainer.py`
+
+Produces structured explanations for mappings to support expert review and auditing.
+
+### Key Components
+
+- **`ExplainedMapping`**: dataclass wrapping `candidate` with `summary`, `evidence: list[str]`, `caveats: list[str]`, and `alternatives_considered: list[tuple[str, str]]`.
+- **`ExplanationGenerator`**:
+  - `generate_explanations(candidates, source_context, target_context, batch_size=10)` processes candidates concurrently in batches and falls back to a minimal explanation on per-item errors.
+  - `generate_single(candidate, source_definition="", source_parents=None, target_definition="", target_parents=None)` explains a single mapping.
+- **`explain_mapping_sync()`**: synchronous wrapper around `generate_single()`.
+
+---
+
+## 8. SSSOM Format Writer
 
 **File:** `src/mapping/sssom_writer.py`
 
-This module **outputs mappings in SSSOM format** — the Simple Standard for Sharing Ontology Mappings, which is a community standard for exchanging ontology mappings in a TSV format with YAML metadata.
+Serializes mappings in the Simple Standard for Sharing Ontology Mappings (SSSOM) TSV format with a `#`-prefixed YAML metadata header.
 
-### Purpose
-
-This is the **serialization layer** that takes the internal mapping representations and writes them to a standardized, interoperable file format that other tools and ontology repositories can consume.
-
-### SSSOM Format Structure
-
-The output file looks like:
+### Output Structure
 
 ```yaml
-# mapping_set_id: urn:uuid:20240115123456
-# mapping_set_title: Generated Mappings
+# mapping_set_id: urn:uuid:20261207001237
+# mapping_set_title: Reasoner-repaired mappings from source_test_to_target_test_20251215_101229.sssom.tsv
 # mapping_tool: ontology-mapping-pipeline
+# mapping_tool_version: 0.1.0
+# mapping_date: '2026-12-07'
 # license: https://creativecommons.org/publicdomain/zero/1.0/
-# ...
 
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	comment
-http://source/A	Label A	skos:exactMatch	http://target/B	Label B	semapv:LexicalMatching	0.95	Reasoning...
+http://example.org/source-ontology#Medication	Medication	skos:exactMatch	http://example.org/target-ontology#TherapeuticAgent	Therapeutic Agent	semapv:CompositeMatching	0.95	Both concepts represent material substances used for therapeutic purposes...
 ```
 
-### Key Components
+### Key Components & Behavior
 
-**`SSSOMMetadata`** — Dataclass for file-level metadata (tool name, version, license, sources, date, etc.)
-
-**`SSSOMWriter`** — Main class that:
-- Writes the YAML header (commented lines)
-- Writes TSV column headers
-- Converts each mapping to a row
-- Handles deduplication during write
-
-**Helper functions:**
-
-| Function | Purpose |
-|----------|---------|
-| `deduplicate_mappings()` | Remove duplicates, keeping highest confidence |
-| `write_sssom()` | Convenience wrapper with sensible defaults |
-
-### Notable Design Choices
-
-- **Polymorphic input** — Accepts `MappingCandidate`, `ScoredMapping`, or `ExplainedMapping` and extracts the appropriate fields from each
-- **Automatic deduplication** — Removes duplicate (subject, predicate, object) triples, keeping the highest-confidence one
-- **TSV escaping** — Strips tabs/newlines from comments to prevent format corruption
-- **Standard predicates** — Maps internal predicate names to SSSOM-standard IRIs
-- **Default justification** — Uses `semapv:LexicalMatching` as a placeholder (could be enhanced to reflect actual method used)
+- **`SSSOMMetadata`**: file-level header metadata (`mapping_set_id`, `mapping_set_title`, `mapping_tool`, `mapping_tool_version`, `creator_id`, `license`, `subject_source`, `object_source`, `mapping_date`).
+- **`SSSOMWriter`**: writes header + TSV body, accepts `MappingCandidate`, `ScoredMapping`, or `ExplainedMapping` polymorphically, escapes tabs/newlines in comments, and deduplicates `(subject_id, predicate_id, object_id)` rows.
+- **`deduplicate_mappings()`**: removes duplicate `(source_iri, predicate, target_iri)` entries, retaining the highest-confidence mapping.
+- **`write_sssom()`**: high-level helper with `deduplicate=True` by default.
+- **`mapping_justification` provenance**: records `candidate.mapping_justification` directly:
+  - `semapv:CompositeMatching` — LLM-generated and scored candidates (`CandidateGenerator`, `validated_mappings.sssom.tsv`)
+  - `semapv:LexicalMatching` — offline lexical fallback candidates (`LexicalCandidateGenerator`)
+  - `semapv:ManualMappingCuration` — manually curated gold standard (`data/mappings/gold_standard.sssom.tsv`)
 
 ---
 
-## 7. Ontology Concept Extractor
-
-**File:** `src/ontology/extractor.py`
-
-This module **extracts structured concept information from RDF/OWL ontologies** — it's the foundational data layer that feeds into the mapping pipeline.
-
-### Purpose
-
-Takes an RDF graph and extracts all the metadata needed for mapping: labels, definitions, synonyms, and hierarchical relationships. This information then gets formatted into prompts for the LLM.
-
-### Data Model
-
-**`OntologyConcept`** — A dataclass representing everything known about a concept:
-
-```
-OntologyConcept
-├─ iri: str
-├─ labels: list[str]
-├─ definition: Optional[str]
-├─ synonyms: list[str]
-├─ parents: list[str]      (superclasses)
-├─ children: list[str]     (subclasses)
-├─ related: list[tuple]
-├─ deprecated: bool
-└─ helper properties:
-   ├─ primary_label → first label or IRI local name
-   ├─ all_labels → labels + synonyms
-   └─ to_context_string() → formatted text for LLM prompts
-```
-
-### Supported Vocabularies
-
-The extractor handles multiple ontology conventions:
-
-| Property Type | Sources Checked |
-|---------------|-----------------|
-| **Labels** | `rdfs:label`, `skos:prefLabel` |
-| **Definitions** | `rdfs:comment`, `skos:definition`, `IAO_0000115` (OBO standard), `dcterms:description` |
-| **Synonyms** | `skos:altLabel`, OBO synonym properties (exact, related, broad, narrow) |
-| **Hierarchy** | `rdfs:subClassOf` |
-| **Deprecation** | `owl:deprecated` |
-
-### Key Components
-
-**`ConceptExtractor`** — Main class with:
-
-| Method | Purpose |
-|--------|---------|
-| `extract_all_concepts()` | Get all OWL/RDFS classes from the graph |
-| `extract_concept(iri)` | Extract full metadata for a single concept |
-| `get_concept_vocabulary()` | Format concepts as a string for LLM context |
-
-### Notable Design Choices
-
-- **Multi-vocabulary support** — Handles OWL, RDFS, SKOS, and OBO conventions in a single extractor
-- **Deprecation filtering** — Can exclude deprecated concepts (default behavior)
-- **Fallback labels** — Extracts local name from IRI if no label property exists
-- **Definition truncation** — `get_concept_vocabulary()` truncates long definitions to 200 chars to fit LLM context windows
-- **Deduplication** — Avoids adding duplicate labels/synonyms
-
----
-
-## 8. Ontology Loader
+## 9. Ontology Loader
 
 **File:** `src/ontology/loader.py`
 
-This module **loads RDF/OWL ontology files into rdflib Graph objects** — it's the entry point for getting ontology data into the pipeline.
-
-### Purpose
-
-A thin wrapper around rdflib's parsing capabilities that adds format detection, common namespace bindings, and multi-graph management.
+Wraps RDFLib parsing with automatic format detection, named graph caching, graph merging, and standard prefix bindings (`owl`, `rdf`, `rdfs`, `skos`, `obo`, `oboInOwl`).
 
 ### Supported Formats
 
-| Extension | Format |
-|-----------|--------|
-| `.owl`, `.rdf`, `.xml` | RDF/XML |
-| `.ttl` | Turtle |
-| `.n3` | Notation3 |
-| `.nt` | N-Triples |
-| `.nq` | N-Quads |
-| `.jsonld` | JSON-LD |
+| Extension | RDFLib Format |
+|-----------|---------------|
+| `.owl`, `.rdf`, `.xml` | `xml` (RDF/XML) |
+| `.ttl` | `turtle` |
+| `.n3` | `n3` |
+| `.nt` | `nt` |
+| `.nq` | `nquads` |
+| `.jsonld` | `json-ld` |
 
-### Key Components
+### Key Interfaces
 
-**`OntologyLoader`** — Main class with:
-
-| Method | Purpose |
-|--------|---------|
-| `load(path)` | Load from a local file, auto-detecting format from extension |
-| `load_from_url(url)` | Load from a URL |
-| `merge(graphs)` | Combine multiple graphs into one (with namespace preservation) |
-| `get_graph(name)` | Retrieve a previously loaded graph by name |
-
-**`load_ontology()`** — Convenience function for simple one-off loading.
-
-### Features
-
-- **Auto-format detection** — Infers format from file extension
-- **Named graph storage** — Can store loaded graphs by name for later retrieval
-- **Prefix binding** — Automatically binds common prefixes (owl, rdf, rdfs, skos, obo, oboInOwl) for cleaner SPARQL queries and serialization
-- **Graph merging** — Combines multiple ontologies while preserving namespace bindings
-
-### Usage in the Pipeline
-
-```
-ontology file (.owl, .ttl, etc.)
-        │
-        ▼
-   OntologyLoader.load()
-        │
-        ▼
-   rdflib.Graph ──→ ConceptExtractor ──→ CandidateGenerator ──→ ...
-```
-
-This is a straightforward utility module — nothing fancy, just reliable file handling with sensible defaults.
+- `OntologyLoader.load(path, name=None, format=None) -> Graph`
+- `OntologyLoader.load_from_url(url, name=None, format=None) -> Graph`
+- `OntologyLoader.merge(graphs) -> Graph`
+- `OntologyLoader.get_graph(name) -> Graph`
+- `load_ontology(path, format=None) -> Graph`
 
 ---
 
-## 9. OWL Reasoner Integration
+## 10. Ontology Concept Extractor
+
+**File:** `src/ontology/extractor.py`
+
+Extracts structured class metadata from RDFLib graphs in deterministic IRI order.
+
+### Supported Vocabularies
+
+| Property Type | RDF Properties Checked |
+|---------------|------------------------|
+| **Labels** | `rdfs:label`, `skos:prefLabel` |
+| **Definitions** | `rdfs:comment`, `skos:definition`, `obo:IAO_0000115`, `dcterms:description` |
+| **Synonyms** | `skos:altLabel`, `oboInOwl:hasExactSynonym`, `hasRelatedSynonym`, `hasBroadSynonym`, `hasNarrowSynonym` |
+| **Hierarchy** | Direct `rdfs:subClassOf` parents and children |
+| **Deprecation** | `owl:deprecated` (excluded unless `include_deprecated=True`) |
+
+### Key Components
+
+- **`OntologyConcept`**: dataclass with `primary_label`, `all_labels`, and `to_context_string()`.
+- **`ConceptExtractor`**: `extract_all_concepts(include_deprecated=False)`, `extract_concept(iri)`, and `get_concept_vocabulary(max_concepts=None)` (truncates definitions to 200 characters for prompt budgets).
+- **`extract_concepts(graph)`**: convenience function.
+
+---
+
+## 11. OWL Reasoner Integration
 
 **File:** `src/ontology/reasoner.py`
 
-This module **integrates OWL reasoning capabilities** — providing consistency checking and classification/inference for ontologies using the HermiT reasoner via owlready2.
+Provides consistency checking, classification, and entailment testing via `owlready2` (Java 17+).
 
-### Purpose
+### Offline Import Resolution
 
-Allows the pipeline to verify that ontologies (and potentially mappings added to them) are logically consistent, and to compute inferred class hierarchies.
+`IMPORT_CATALOG` maps BFO 2020 IRIs (`http://purl.obolibrary.org/obo/bfo.owl`, `http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl`) to the local file `data/ontologies/bfo-core.ttl`. `resolve_imports(graph)` copies the input graph, recursively merges any cataloged imports, and removes `owl:imports` triples so reasoning runs offline without network requests.
 
-### Key Components
+### Supported Reasoners
 
-**`ReasonerType`** — Enum of supported reasoners (HermiT, Pellet, ELK), though currently only HermiT is implemented.
+- **`ReasonerType.HERMIT`** (default) — runs `owlready2.sync_reasoner_hermit`
+- **`ReasonerType.PELLET`** — runs `owlready2.sync_reasoner_pellet`
+- **`ReasonerType.ELK`** — raises `NotImplementedError` (ELK is not supported via `owlready2`)
 
-**Result dataclasses:**
+### Execution Model
 
-| Class | Contents |
-|-------|----------|
-| `ConsistencyResult` | `is_consistent`, list of unsatisfiable classes, error message |
-| `InferenceResult` | Inferred graph, count of new axioms, reasoning time |
+```
+rdflib.Graph ─→ resolve_imports() ─→ BytesIO (RDF/XML)
+                                            │
+                                            ▼
+                                isolated owlready2.World
+                                            │
+                                            ▼
+                                   HermiT / Pellet
+                                            │
+                                            ▼
+                          ConsistencyResult / ClassificationResult
+                                 (world.close() in finally)
+```
 
-**`OWLReasoner`** — Main class with:
+Using in-memory `BytesIO` buffers and fresh `owlready2.World` instances avoids Windows temp-file locking issues and guarantees no state leaks between reasoning calls.
+
+### Key Methods (`OWLReasoner`)
 
 | Method | Purpose |
 |--------|---------|
-| `check_consistency()` | Verify the ontology has no logical contradictions |
-| `classify()` | Run the reasoner to compute inferred subclass relationships |
-| `test_entailment()` | Check if a specific axiom is logically implied by the ontology |
-
-### How It Works
-
-```
-rdflib.Graph ──→ serialize to temp .owl file
-                        │
-                        ▼
-              owlready2 loads ontology
-                        │
-                        ▼
-              HermiT reasoner runs
-                        │
-                        ▼
-              Results extracted back to rdflib.Graph
-```
-
-The module bridges between rdflib (used throughout the pipeline) and owlready2 (which provides the reasoner interface) via temporary files.
-
-### Consistency Checking Details
-
-The reasoner detects:
-- **Unsatisfiable classes** — Classes equivalent to `owl:Nothing` (can have no instances)
-- **Inconsistency** — When `owl:Nothing` has instances, meaning a contradiction exists
-
-### Use Cases in the Pipeline
-
-1. **Pre-mapping validation** — Ensure source/target ontologies are consistent before mapping
-2. **Post-mapping validation** — Verify that adding mappings (especially `owl:equivalentClass`) doesn't introduce inconsistencies
-3. **Inference** — Compute the full inferred hierarchy for more complete mapping coverage
-
-### Notable Design
-
-- **Temp file cleanup** — Uses `finally` blocks to ensure temp files are deleted
-- **Error resilience** — Returns result objects with error messages rather than throwing exceptions
-- **Timing** — Tracks reasoning time in milliseconds for performance monitoring
+| `check_consistency(graph)` | Returns `ConsistencyResult(is_consistent, unsatisfiable_classes, error_message)` |
+| `classify(graph)` | Returns `ClassificationResult` (alias of `InferenceResult`) containing `inferred_graph`, `new_axioms_count`, `reasoning_time_ms`, `inferred_subclasses`, and `inferred_equivalences`, with full transitive closure and equivalence groups materialized |
+| `test_entailment(graph, axiom_graph)` | Classifies only `graph` (never merging `axiom_graph`) and verifies every triple in `axiom_graph`, handling `rdfs:subClassOf`, `owl:equivalentClass`, `owl:disjointWith` (via a fresh satisfiability probe class), `rdf:type`, and general triples |
 
 ---
 
-## 10. SHACL Shape Generator
+## 12. SHACL Shape Generator
 
 **File:** `src/shacl/shape_generator.py`
 
-This module **generates SHACL validation shapes using LLM assistance** — it creates constraints that can be used to validate ontology mappings for quality and correctness.
-
-### Purpose
-
-SHACL (Shapes Constraint Language) defines rules for validating RDF data. This module uses an LLM to suggest appropriate validation shapes based on the domain and mapping patterns, helping ensure mapping quality.
+Uses the LLM (`SHACL_SUGGESTION_PROMPT`) to propose domain-specific SHACL shapes and verifies generated Turtle syntax with RDFLib.
 
 ### Key Components
 
-**`GeneratedShape`** — Dataclass holding:
-- Name and description
-- Turtle syntax for the SHACL shape
-- Rationale for why this shape is useful
-
-**`ShapeGenerator`** — Main class with:
-
-| Method | Purpose |
-|--------|---------|
-| `generate_shapes()` | Generate shapes from domain description and sample mappings |
-| `generate_shapes_for_ontology()` | Analyze an ontology graph to auto-extract domain info |
-| `validate_generated_shape()` | Check if generated Turtle parses correctly |
-| `generate_and_validate()` | Generate + validate, filtering out invalid shapes |
-
-**`SHAPE_TEMPLATES`** — Predefined shapes for common patterns:
-
-| Template | Validates |
-|----------|-----------|
-| `mapping_metadata` | Required fields (subject_id, object_id, predicate_id) |
-| `confidence_range` | Confidence scores are between 0.0 and 1.0 |
-| `iri_pattern` | Mapping subjects are valid HTTP(S) IRIs |
-
-### Workflow
-
-```
-Domain description ───┐
-                      │
-Sample mappings ──────┼──→ Format prompt ──→ LLM ──→ Parse response
-                      │                              │
-Common issues ────────┘                              ▼
-                                              Validate Turtle
-                                                     │
-                                                     ▼
-                                            List[GeneratedShape]
-```
-
-### Domain Analysis
-
-When given an ontology graph, `_extract_domain_info()` pulls:
-- Ontology description from `rdfs:comment` or `dcterms:description`
-- Class and property counts for context
-
-### Validation
-
-Generated shapes are parsed with rdflib to verify syntactic correctness before being returned — this catches LLM hallucinations that produce invalid Turtle syntax.
-
-### Use Cases
-
-1. **Automated QA** — Generate validation rules to catch common mapping errors
-2. **Domain-specific constraints** — LLM can suggest constraints appropriate to biomedical, geographic, or other domains
-3. **Template starting points** — Use predefined templates for common patterns, customize with LLM for specifics
+- **`GeneratedShape`**: dataclass holding `name`, `description`, `turtle`, and `rationale`.
+- **`ShapeGenerator`**:
+  - `generate_shapes(domain_description, sample_mappings, common_issues=None)`
+  - `generate_shapes_for_ontology(ontology_graph, mapping_graph=None)` extracts ontology comments/descriptions, class/property counts, and up to 5 sample mappings automatically.
+  - `validate_generated_shape(turtle) -> tuple[bool, str]` checks Turtle syntax with RDFLib.
+  - `generate_and_validate(..., max_retries=2)` retries malformed Turtle shapes by sending the RDFLib parse error back to the LLM.
+- **`SHAPE_TEMPLATES`** / **`get_template_shape()`**: predefined Turtle templates (`mapping_metadata`, `confidence_range`, `iri_pattern`).
 
 ---
 
-## 11. SHACL Validator
+## 13. SHACL Validator
 
 **File:** `src/shacl/validator.py`
 
-This module **validates RDF graphs against SHACL shape constraints** — it's the execution counterpart to the shape generator, actually running the validation.
-
-### Purpose
-
-Takes SHACL shapes (either generated by the previous module or loaded from files) and validates mapping data against them using pySHACL.
+Validates RDF graphs against SHACL shapes using `pyshacl`.
 
 ### Key Components
 
-**`SHACLViolation`** — Dataclass for a single validation failure:
-- `focus_node` — The node that failed validation
-- `result_path` — The property path that was checked
-- `message` — Human-readable error message
-- `source_constraint` — Which SHACL constraint was violated
-- `severity` — Violation, Warning, or Info
+- **`SHACLViolation`**: dataclass capturing `focus_node`, `result_path`, `message`, `source_constraint`, and `severity` (`Violation`, `Warning`, or `Info`).
+- **`SHACLValidationResult`**: holds `conforms`, `violations`, and `results_graph`.
+- **`SHACLValidator`**: `load_shapes(path)`, `load_shapes_from_string(ttl)`, `validate(data_graph)`.
+- **`DEFAULT_MAPPING_SHAPES`** / **`validate_mappings()`**: built-in IRI checks and convenience wrapper.
 
-**`SHACLValidationResult`** — Overall result:
-- `conforms` — Boolean pass/fail
-- `violations` — List of all violations found
-- `results_graph` — Raw SHACL results graph for detailed inspection
-
-**`SHACLValidator`** — Main class:
-
-| Method | Purpose |
-|--------|---------|
-| `load_shapes()` | Load shapes from a Turtle file |
-| `load_shapes_from_string()` | Load shapes from a string |
-| `validate()` | Run validation against loaded shapes |
-
-### Default Shapes
-
-The module includes `DEFAULT_MAPPING_SHAPES` that validate:
-- Mapping subjects are valid IRIs
-- Mapping objects are valid IRIs
-
-These catch common errors like malformed URIs or accidentally using literals where IRIs are expected.
-
-### Workflow
-
-```
-SHACL Shapes (Turtle) ──→ SHACLValidator.load_shapes()
-                                    │
-                                    ▼
-Mapping Graph ─────────→ SHACLValidator.validate()
-                                    │
-                                    ▼
-                         SHACLValidationResult
-                         ├─ conforms: bool
-                         └─ violations: [SHACLViolation, ...]
-```
-
-### Convenience Function
-
-```python
-result = validate_mappings(mapping_graph, use_defaults=True)
-if not result.conforms:
-    for v in result.violations:
-        print(f"{v.focus_node}: {v.message}")
-```
-
-### Use Cases in the Pipeline
-
-1. **Post-generation QC** — Validate that generated mappings meet basic structural requirements
-2. **Custom constraints** — Load domain-specific shapes from the shape generator
-3. **CI/CD integration** — Automated quality gates for mapping outputs
+Project-level shapes live in `data/shacl_shapes/mapping_shapes.ttl` and validate mapping subjects/objects as declared `owl:Class` IRIs, warn on multiple `skos:exactMatch` targets, and forbid conflicting predicate pairs (`exactMatch` vs `close/broad/narrow/relatedMatch`, `broadMatch` vs `narrowMatch`).
 
 ---
 
-## 12. SPARQL QC Error Detector
+## 14. SPARQL QC Queries Library
+
+**File:** `src/sparql/qc_queries.py`
+
+Defines `QCQuery` and `QC_QUERY_LIBRARY` containing **17 structured SPARQL QC queries** across 4 categories, each with severity (`error`, `warning`, `info`) and a `fix_suggestion`.
+
+### Query Breakdown (17 Library Queries)
+
+| Category | Count | Queries |
+|----------|-------|---------|
+| **consistency** | 5 | `circular_equivalence` (error), `reflexive_mapping` (warning), `conflicting_exact_and_close` (error), `conflicting_broad_narrow` (error), `equivalence_with_hierarchical` (warning) |
+| **completeness** | 2 | `unmapped_classes` (info), `missing_inverse_broad_narrow` (info) |
+| **quality** | 6 | `deprecated_mapping_target` (warning), `deprecated_mapping_source` (info), `multiple_exact_matches` (warning), `unlabeled_mapping_participant` (info), `missing_mapping_justification` (info), `low_confidence_mappings` (info) |
+| **structure** | 4 | `blank_node_in_mapping` (error), `literal_in_mapping` (error), `cross_ontology_subclass` (warning), `undeclared_mapping_participant` (error) |
+
+### Helper Functions
+
+- `get_query(name)`, `get_queries_by_category(category)`, `get_queries_by_severity(severity)`, `get_error_queries()`, `get_warning_queries()`, `list_all_queries()`, and `QUERIES` (name → SPARQL string dictionary).
+
+---
+
+## 15. SPARQL QC Error Detector
 
 **File:** `src/sparql/error_detector.py`
 
-This module **detects mapping quality issues using SPARQL queries** — it's a rule-based QC layer that catches logical problems in mappings.
+Executes the SPARQL QC suite against a mapping + context RDF graph and returns `SPARQLError` results sorted by severity (`error`, `warning`, `info`).
 
-### Purpose
+### Query Set Executed
 
-Complements SHACL validation (which checks structural constraints) with semantic/logical checks that catch issues like circular mappings, conflicting predicates, and mappings to deprecated concepts.
+`ErrorDetector` imports all **17 queries** from `QC_QUERY_LIBRARY` and retains 6 legacy definitions in `QC_QUERIES` (`circular_mappings`, `reflexive_mappings`, `conflicting_predicates`, `broad_narrow_conflict`, `deprecated_targets`, `missing_inverse_broad`) for direct lookup via `run_query()`.
 
-### Built-in QC Queries
+`run_all_checks(graph)` executes **18 default checks**: all 17 `QC_QUERY_LIBRARY` queries plus the non-duplicated legacy `conflicting_predicates` check (and any user-provided `custom_queries`). Only checks that return matching rows are included in the output.
 
-| Query Name | Severity | Detects |
-|------------|----------|---------|
-| `circular_mappings` | error | A↔B equivalence loops |
-| `reflexive_mappings` | warning | A→A self-mappings |
-| `conflicting_predicates` | warning | Same pair with incompatible predicates (e.g., exactMatch + broadMatch) |
-| `broad_narrow_conflict` | error | Same pair has both broadMatch and narrowMatch |
-| `deprecated_targets` | warning | Mappings pointing to deprecated concepts |
-| `missing_inverse_broad` | info | broadMatch without corresponding narrowMatch |
+### Key Methods
 
-### Key Components
-
-**`SPARQLError`** — Dataclass for detected issues:
-- `query_name` — Which check found this
-- `description` — Human-readable explanation
-- `severity` — error/warning/info
-- `results` — List of matching rows from the query
-
-**`ErrorDetector`** — Main class:
-
-| Method | Purpose |
-|--------|---------|
-| `run_query()` | Execute a single named query |
-| `run_all_checks()` | Run all queries, return only those with results |
-| `run_checks_by_severity()` | Filter by minimum severity level |
-
-### Example Output
-
-```python
-errors = run_qc_checks(mapping_graph)
-for e in errors:
-    print(f"[{e.severity}] {e.description}")
-    for r in e.results:
-        print(f"  - {r}")
-```
-
-Might produce:
-```
-[error] Detect circular equivalence mappings
-  - {'var0': 'http://ont1/A', 'var1': 'http://ont2/B'}
-[warning] Detect mappings to deprecated concepts
-  - {'var0': 'http://ont1/X', 'var1': 'http://ont2/OldTerm'}
-```
-
-### Design Notes
-
-- **Results sorted by severity** — Errors first, then warnings, then info
-- **Extensible** — Pass `custom_queries` to add domain-specific checks
-- **Fail-safe** — Individual query failures are logged but don't stop other checks
-- **Efficient** — Only returns queries that found issues (non-empty results)
-
-### Use in Pipeline
-
-This slots in as a post-processing validation step:
-
-```
-Generated Mappings
-       │
-       ▼
-  SHACL Validation (structural)
-       │
-       ▼
-  SPARQL QC (logical) ← this module
-       │
-       ▼
-  SSSOM Output (if passes)
-```
+- `ErrorDetector.run_query(graph, query_name) -> SPARQLError`
+- `ErrorDetector.run_all_checks(graph) -> list[SPARQLError]`
+- `ErrorDetector.run_checks_by_severity(graph, min_severity="warning") -> list[SPARQLError]`
+- `run_qc_checks(graph) -> list[SPARQLError]`
 
 ---
 
-## 13. SPARQL QC Queries Library
+## 16. SPARQL QC Query Generator
 
-**File:** `src/sparql/queries.py`
+**File:** `src/sparql/query_generator.py`
 
-This module is an **expanded SPARQL QC query library** — a more comprehensive and better-organized version of the queries in the previous error detector module.
+Uses the LLM (`SPARQL_QC_PROMPT`) to propose domain-tailored SPARQL QC queries and validates every returned query with RDFLib's `prepareQuery()`.
 
-### Purpose
+### Key Method (`SPARQLQueryGenerator`)
 
-Provides a rich collection of quality control queries organized by category, with metadata like fix suggestions to help users remediate issues.
+`async suggest_queries(source_summary, target_summary, mapping_summary) -> list[dict]` returns a list of dictionaries containing `name`, `description`, `severity`, `sparql`, `valid` (`bool`), and `error` (`None` or parse exception string). Invoked via `run_pipeline.py --suggest-sparql`.
 
-### Query Categories
+---
 
-| Category | Purpose | Query Count |
-|----------|---------|-------------|
-| **consistency** | Logical contradictions and conflicts | 5 queries |
-| **completeness** | Missing mappings or inverses | 2 queries |
-| **quality** | Best practice violations | 5 queries |
-| **structure** | Invalid RDF patterns | 3 queries |
+## 17. Pipeline Validator
 
-### Sample Queries
+**File:** `src/validation/pipeline_validator.py`
 
-**Consistency:**
-- `circular_equivalence` — A↔B loops
-- `conflicting_exact_and_close` — Same pair with exactMatch AND closeMatch
-- `conflicting_broad_narrow` — Same pair with broadMatch AND narrowMatch
-
-**Quality:**
-- `deprecated_mapping_target` — Pointing to deprecated concepts
-- `multiple_exact_matches` — One source with multiple exactMatches (suspicious)
-- `unlabeled_mapping_participant` — Missing rdfs:label/skos:prefLabel
-
-**Structure:**
-- `blank_node_in_mapping` — Blank nodes where IRIs are expected
-- `literal_in_mapping` — Literals used as mapping objects (invalid)
-- `cross_ontology_subclass` — Using rdfs:subClassOf across namespaces (should use skos:broadMatch)
-
-### Data Model
-
-**`QCQuery`** — Richer than the previous module:
-
-```python
-@dataclass
-class QCQuery:
-    name: str
-    description: str
-    severity: str           # error/warning/info
-    category: str           # consistency/completeness/quality/structure
-    sparql: str
-    fix_suggestion: str     # How to remediate
-```
+Orchestrates symbolic validation (OWL reasoner + SHACL + SPARQL QC) and reasoner-guided alignment repair.
 
 ### Helper Functions
 
 | Function | Purpose |
 |----------|---------|
-| `get_query(name)` | Get a single query by name |
-| `get_queries_by_category(cat)` | All queries in a category |
-| `get_queries_by_severity(sev)` | All queries at a severity level |
-| `get_error_queries()` | Just the error-level queries |
-| `list_all_queries()` | All query names |
+| `mappings_to_graph(mappings)` | Converts `MappingCandidate`, `ScoredMapping`, or `ExplainedMapping` objects into an RDF graph with direct mapping triples and deterministic `sssom:Mapping` reification nodes (`sssom:subject_id`, `sssom:predicate_id`, `sssom:object_id`, `sssom:confidence`, `sssom:mapping_justification`) |
+| `mapping_axioms(mapping_graph)` | Translates logical mapping predicates into OWL axioms (`owl:equivalentClass` / `skos:exactMatch` → `owl:equivalentClass`; `skos:broadMatch` → `s rdfs:subClassOf o`; `skos:narrowMatch` → `o rdfs:subClassOf s`; `closeMatch` / `relatedMatch` carry no logical commitment) |
+| `qc_context(source_graph, target_graph)` | Extracts `owl:Class` declarations, `rdfs:label`, `skos:prefLabel`, `owl:deprecated`, and named `rdfs:subClassOf` triples required by SHACL and SPARQL QC |
 
-### Relationship to Previous Module
-
-This is a **library module** — it defines the queries. The `ErrorDetector` class in `error_detector.py` would consume these queries to actually run them. The `QUERIES` dict at the bottom provides backward compatibility.
-
----
-
-## 14. Pipeline Validator
-
-**File:** `src/validation/pipeline_validator.py`
-
-This module is the **validation orchestrator** — it combines all the validation components (OWL reasoning, SHACL, SPARQL QC) into a single pipeline that produces a unified report.
-
-### Purpose
-
-Provides a single entry point to run all quality checks on mappings and get a consolidated pass/fail result with detailed issues.
-
-### Validation Pipeline
-
-```
-Source Ontology ─┐
-                 │
-Target Ontology ─┼──→ Merge ──→ OWL Reasoner ──→ Consistency check
-                 │                  │
-Mapping Graph ───┘                  ▼
-       │                    SHACL Validator ──→ Shape conformance
-       │                            │
-       │                            ▼
-       └───────────────────→ SPARQL QC ──→ Logical error detection
-                                    │
-                                    ▼
-                            ValidationReport
-                            ├─ is_valid: bool
-                            ├─ consistency_result
-                            ├─ shacl_result
-                            ├─ sparql_errors
-                            └─ issues[]
-```
-
-### Key Components
-
-**`ValidationSeverity`** — Enum: ERROR, WARNING, INFO
-
-**`ValidationIssue`** — Individual problem found:
-- Severity level
-- Category (consistency, shacl, sparql_qc)
-- Human-readable message
-- Affected mappings/concepts
-
-**`ValidationReport`** — Aggregated results:
-- Overall `is_valid` flag
-- Raw results from each validator
-- Unified `issues` list
-- Helper properties (`error_count`, `warning_count`)
-- `to_dict()` for JSON serialization
-
-**`PipelineValidator`** — Orchestrator class with configurable options:
+### `PipelineValidator` Configuration Defaults
 
 | Option | Default | Purpose |
 |--------|---------|---------|
-| `run_reasoner` | True | Enable OWL consistency checking |
-| `run_shacl` | True | Enable SHACL validation |
-| `run_sparql` | True | Enable SPARQL QC queries |
-| `fail_on_inconsistency` | True | Fail if ontology is inconsistent |
-| `fail_on_shacl_violation` | False | Fail on SHACL violations |
-| `max_violations_allowed` | 10 | SPARQL error threshold for failure |
+| `run_reasoner` | `True` | Run HermiT consistency/satisfiability check over `source + target + mapping_axioms` |
+| `run_shacl` | `True` | Validate `mapping_graph + qc_context` against `*.ttl` shapes in `shacl_shapes_dir` |
+| `run_sparql` | `True` | Run all 18 `ErrorDetector` checks over `mapping_graph + qc_context` |
+| `shacl_shapes_dir` | `data/shacl_shapes` | Directory containing SHACL `.ttl` shape files (`DEFAULT_SHAPES_DIR`) |
+| `fail_on_inconsistency` | `True` | Fail validation when the reasoner reports inconsistency or unsatisfiable classes |
+| `fail_on_shacl_violation` | `True` | Fail validation on hard SHACL `Violation` results (SHACL `Warning` results do not fail) |
+| `max_violations_allowed` | `0` | Maximum error-level SPARQL QC result rows allowed before failing |
 
-### Validation Logic
+### Reasoner-Based Repair (`repair()`)
 
-The `is_valid` flag is set to `False` if:
-1. OWL reasoner finds inconsistency (and `fail_on_inconsistency=True`)
-2. SHACL finds violations (and `fail_on_shacl_violation=True`)
-3. SPARQL QC finds more than `max_violations_allowed` errors
-
-### Usage
-
-```python
-validator = PipelineValidator(
-    shacl_shapes_dir="./shapes",
-    fail_on_inconsistency=True,
-)
-
-report = validator.validate(source_graph, target_graph, mapping_graph)
-
-if not report.is_valid:
-    print(f"Validation failed: {report.error_count} errors")
-    for issue in report.issues:
-        print(f"  [{issue.severity.value}] {issue.message}")
-```
-
-### Design Notes
-
-- **Configurable strictness** — Can tune what causes overall failure
-- **All validators optional** — Can disable any check
-- **Unified issue format** — Normalizes results from different validators into a consistent structure
-- **File-based convenience** — `validate_from_files()` handles loading
+`PipelineValidator.repair(source_graph, target_graph, mappings, max_iterations=50)` iteratively checks `source_graph + target_graph + mapping_axioms(mappings_to_graph(kept))` with HermiT. While unsatisfiable classes remain, it removes the lowest-confidence logical mapping (`owl:equivalentClass`, `skos:exactMatch`, `skos:broadMatch`, or `skos:narrowMatch`) whose subject or object is unsatisfiable, returning `(kept, removed)`. Non-logical predicates (`skos:closeMatch`, `skos:relatedMatch`) are never removed.
 
 ---
 
 ## Architecture Overview
 
-The complete pipeline flows as follows:
-
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           ONTOLOGY LOADING                                   │
-│  loader.py ──→ extractor.py ──→ OntologyConcept objects                     │
+│                           ONTOLOGY LOADING                                  │
+│  loader.py ──→ extractor.py ──→ OntologyConcept[]                           │
+│                                      │ (optional --rewrite-labels)          │
+│                                      ▼                                      │
+│                                 rewriter.py                                 │
 └─────────────────────────────────────────────────────────────────────────────┘
-                                    │
-                                    ▼
+                                       │
+                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                         CANDIDATE GENERATION                                 │
-│  prompts.py ──→ candidate_generator.py ──→ LLM ──→ parsers.py               │
-│                         │                                                    │
-│                         ▼                                                    │
-│                  MappingCandidate[]                                          │
+│                         CANDIDATE GENERATION                                │
+│  Online:  prompts.py ──→ candidate_generator.py ──→ LLM ──→ parsers.py      │
+│  Offline: LexicalCandidateGenerator (--offline)                             │
+│                                      │                                      │
+│                                      ▼                                      │
+│                             MappingCandidate[]                              │
 └─────────────────────────────────────────────────────────────────────────────┘
-                                    │
-                    ┌───────────────┼───────────────┐
-                    ▼               ▼               ▼
-┌──────────────────────┐ ┌──────────────────┐ ┌──────────────────────┐
-│      SCORING         │ │   EXPLANATION    │ │     VALIDATION       │
-│    scorer.py         │ │   explainer.py   │ │  pipeline_validator  │
-│         │            │ │        │         │ │         │            │
-│         ▼            │ │        ▼         │ │    ┌────┴────┐       │
-│  ScoredMapping[]     │ │ ExplainedMapping │ │    ▼    ▼    ▼       │
-└──────────────────────┘ └──────────────────┘ │  OWL SHACL SPARQL    │
-                    │               │         │    │    │      │     │
-                    └───────────────┼─────────│────┘    │      │     │
-                                    ▼         │         │      │     │
-┌─────────────────────────────────────────────│─────────┴──────┴─────┤
-│                          OUTPUT             │                      │
-│  sssom_writer.py ──→ SSSOM TSV file         │  ValidationReport    │
-└─────────────────────────────────────────────┴──────────────────────┘
+                                       │
+                 ┌─────────────────────┼─────────────────────┐
+                 ▼                     ▼                     ▼
+┌────────────────────────┐ ┌────────────────────┐ ┌───────────────────────────┐
+│        SCORING         │ │    EXPLANATION     │ │        VALIDATION         │
+│       scorer.py        │ │    explainer.py    │ │   pipeline_validator.py   │
+│           │            │ │         │          │ │    (validate + repair)    │
+│           ▼            │ │         ▼          │ │   ┌─────────┼─────────┐   │
+│    ScoredMapping[]     │ │ ExplainedMapping[] │ │   ▼         ▼         ▼   │
+└────────────────────────┘ └────────────────────┘ │ HermiT    SHACL    SPARQL │
+                 │                     │          │ (BFO)   (pyshacl) (18 QC) │
+                 └──────────┬──────────┘          └─────────────┬─────────────┘
+                            ▼                                   ▼
+┌───────────────────────────────────────────┐ ┌───────────────────────────────┐
+│                  OUTPUT                   │ │      REPORTS & ARTIFACTS      │
+│  sssom_writer.py ──→ *.sssom.tsv          │ │  ValidationReport (JSON)      │
+│                      *.rejected.tsv       │ │  *.suggested_shapes.ttl       │
+│                                           │ │  *.suggested_sparql.json      │
+└───────────────────────────────────────────┘ └───────────────────────────────┘
 ```
-
-### Dependencies
-
-- **rdflib** — RDF graph manipulation
-- **pydantic** — Data validation and parsing
-- **owlready2** — OWL reasoning
-- **pyshacl** — SHACL validation
-- **sentence-transformers** — Semantic similarity (optional)
-- **LLM client** — For candidate generation, explanation, scoring, and shape generation

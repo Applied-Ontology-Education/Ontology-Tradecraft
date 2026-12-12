@@ -146,7 +146,18 @@ class SSSOMWriter:
         elif isinstance(mapping, ExplainedMapping):
             candidate = mapping.candidate
             confidence = candidate.confidence
-            comment = mapping.summary
+            comment_parts = []
+            if mapping.summary:
+                comment_parts.append(mapping.summary)
+            if mapping.evidence:
+                evidence_str = "; ".join(e.strip() for e in mapping.evidence if e and e.strip())
+                if evidence_str:
+                    comment_parts.append(f"Evidence: {evidence_str}")
+            if mapping.caveats:
+                caveats_str = "; ".join(c.strip() for c in mapping.caveats if c and c.strip())
+                if caveats_str:
+                    comment_parts.append(f"Caveats: {caveats_str}")
+            comment = " | ".join(comment_parts)
         else:
             candidate = mapping
             confidence = candidate.confidence
@@ -172,8 +183,8 @@ class SSSOMWriter:
         """Escape text for TSV format."""
         if not text:
             return ""
-        # Replace tabs and newlines
-        return text.replace("\t", " ").replace("\n", " ").strip()
+        # Replace tabs and newlines and normalize whitespace for clean single-line TSV
+        return " ".join(text.replace("\t", " ").replace("\r", " ").replace("\n", " ").split())
 
 
 def deduplicate_mappings(
