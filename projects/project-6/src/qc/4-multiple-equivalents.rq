@@ -1,0 +1,15 @@
+# severity: error
+# A FIBO term equivalent to more than one CCO term, or a CCO term equivalent to more than one FIBO term.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?term (COUNT(DISTINCT ?other) AS ?equivalents) WHERE {
+  VALUES ?eq { owl:equivalentClass owl:equivalentProperty }
+  { ?f ?eq ?c } UNION { ?c ?eq ?f }
+  FILTER (STRSTARTS(STR(?f), "https://spec.edmcouncil.org/fibo/") &&
+          (STRSTARTS(STR(?c), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?c), "http://purl.obolibrary.org/obo/BFO_")))
+  VALUES ?side { 1 2 }
+  BIND (IF(?side = 1, ?f, ?c) AS ?term)
+  BIND (IF(?side = 1, ?c, ?f) AS ?other)
+}
+GROUP BY ?term
+HAVING (COUNT(DISTINCT ?other) > 1)

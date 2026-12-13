@@ -1,0 +1,31 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <https://example.org/ontology-tradecraft/project-6/shapes/> .
+
+# Every "X subClassOf/subPropertyOf Y" in this file: X is a CCO/BFO term, Y is a FIBO term.
+ex:CcoUnderFibo a sh:NodeShape ;
+    sh:targetSubjectsOf rdfs:subClassOf, rdfs:subPropertyOf ;
+    sh:pattern "^(https://www\\.commoncoreontologies\\.org/|http://purl\\.obolibrary\\.org/obo/BFO_)" ;
+    sh:message "bridge-cco-to-fibo: the subject of subClassOf/subPropertyOf must be a CCO/BFO term" ;
+    sh:property [ sh:path rdfs:subClassOf ; sh:pattern "^https://spec\\.edmcouncil\\.org/fibo/" ;
+                  sh:message "bridge-cco-to-fibo: subClassOf must point to a FIBO class" ] ;
+    sh:property [ sh:path rdfs:subPropertyOf ; sh:pattern "^https://spec\\.edmcouncil\\.org/fibo/" ;
+                  sh:message "bridge-cco-to-fibo: subPropertyOf must point to a FIBO property" ] .
+
+# Equivalences are written FIBO term -> CCO term.
+ex:FiboEquivalentCco a sh:NodeShape ;
+    sh:targetSubjectsOf owl:equivalentClass, owl:equivalentProperty ;
+    sh:pattern "^https://spec\\.edmcouncil\\.org/fibo/" ;
+    sh:message "bridge-cco-to-fibo: an equivalence must start from a FIBO term" ;
+    sh:property [ sh:path owl:equivalentClass ; sh:pattern "^(https://www\\.commoncoreontologies\\.org/|http://purl\\.obolibrary\\.org/obo/BFO_)" ;
+                  sh:message "bridge-cco-to-fibo: equivalentClass must point to a CCO/BFO class" ] ;
+    sh:property [ sh:path owl:equivalentProperty ; sh:pattern "^(https://www\\.commoncoreontologies\\.org/|http://purl\\.obolibrary\\.org/obo/BFO_)" ;
+                  sh:message "bridge-cco-to-fibo: equivalentProperty must point to a CCO property" ] .
+
+ex:Declared a sh:NodeShape ;
+    sh:targetSubjectsOf rdfs:subClassOf, rdfs:subPropertyOf, owl:equivalentClass, owl:equivalentProperty ;
+    sh:targetObjectsOf rdfs:subClassOf, rdfs:subPropertyOf, owl:equivalentClass, owl:equivalentProperty ;
+    sh:property [ sh:path rdf:type ; sh:minCount 1 ;
+                  sh:message "every mapped term needs a type declaration (owl:Class, owl:ObjectProperty, ...)" ] .

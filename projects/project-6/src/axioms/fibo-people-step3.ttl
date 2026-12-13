@@ -1,0 +1,42 @@
+@prefix cmns-dsg: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix cmns-id: <https://www.omg.org/spec/Commons/Identifiers/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-dt-fd: <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/ontology-tradecraft/project-6/fibo-people-step3> a owl:Ontology ;
+    rdfs:label "FIBO People: Step 3 axioms"@en ;
+    rdfs:comment "Axioms written by Claude from Aristotelian rewrites of FIBO People definitions. Use together with fibo-people-merged.ttl; the original files are unchanged."@en .
+
+fibo-fnd-aap-ppl:Adult rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-aap-ppl:hasAgeOfMajority ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:AgeOfMajority ] .
+
+fibo-fnd-aap-ppl:LegalWorkingAgePerson rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-aap-ppl:hasMinimumLegalWorkingAge ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:LegalWorkingAge ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-dt-fd:hasAge ;
+            owl:someValuesFrom fibo-fnd-dt-fd:Age ] .
+
+fibo-fnd-aap-ppl:Minor rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-dt-fd:hasAge ;
+            owl:someValuesFrom fibo-fnd-dt-fd:Age ] .
+
+fibo-fnd-aap-ppl:NationalIdentificationNumberScheme rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-dsg:defines ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:NationalIdentificationNumber ] .
+
+fibo-fnd-aap-ppl:PassportNumberIdentificationScheme rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-dsg:defines ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:PassportNumber ] .
+
+fibo-fnd-aap-ppl:PersonName rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-dsg:isNameOf ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:Person ] .
+
+fibo-fnd-aap-ppl:PassportNumber rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cmns-id:identifies ;
+            owl:someValuesFrom fibo-fnd-aap-ppl:Passport ] .
+

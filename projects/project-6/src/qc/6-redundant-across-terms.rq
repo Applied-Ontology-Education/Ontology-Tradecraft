@@ -1,0 +1,14 @@
+# severity: warning
+# FIBO A under CCO C, when A is under FIBO B and B is already mapped to C (or to something under C).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?f ?c ?via WHERE {
+  VALUES ?up  { rdfs:subClassOf rdfs:subPropertyOf }
+  VALUES ?up2 { rdfs:subClassOf rdfs:subPropertyOf owl:equivalentClass owl:equivalentProperty }
+  ?f ?up ?c .
+  FILTER (STRSTARTS(STR(?f), "https://spec.edmcouncil.org/fibo/") && (STRSTARTS(STR(?c), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?c), "http://purl.obolibrary.org/obo/BFO_")))
+  ?f (rdfs:subClassOf|rdfs:subPropertyOf)+ ?via .
+  FILTER STRSTARTS(STR(?via), "https://spec.edmcouncil.org/fibo/")
+  ?via ?up2 ?mapped .
+  FILTER (?mapped = ?c || EXISTS { ?mapped (rdfs:subClassOf|rdfs:subPropertyOf)+ ?c })
+}

@@ -1,0 +1,13 @@
+# severity: error
+# One FIBO term mapped up to two CCO terms where one is already under the other in CCO.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?f ?specific ?c WHERE {
+  VALUES ?up  { rdfs:subClassOf rdfs:subPropertyOf owl:equivalentClass owl:equivalentProperty }
+  VALUES ?up2 { rdfs:subClassOf rdfs:subPropertyOf }
+  ?f ?up2 ?c .
+  FILTER (STRSTARTS(STR(?f), "https://spec.edmcouncil.org/fibo/") && (STRSTARTS(STR(?c), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?c), "http://purl.obolibrary.org/obo/BFO_")))
+  ?f ?up ?specific .
+  FILTER (?specific != ?c && (STRSTARTS(STR(?specific), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?specific), "http://purl.obolibrary.org/obo/BFO_")))
+  ?specific (rdfs:subClassOf|rdfs:subPropertyOf)+ ?c .
+}

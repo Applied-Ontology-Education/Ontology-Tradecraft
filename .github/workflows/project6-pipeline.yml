@@ -1,0 +1,91 @@
+name: Project 6 – FIBO People → CCO mapping pipeline
+
+on:
+  push:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project6-pipeline.yml"
+  workflow_dispatch:          # also allows a manual run from the Actions tab
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: projects/project-6
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Committed files have LF line endings; Python's csv module writes CRLF.
+      # "input" makes git compare them as LF, so only real changes count as differences.
+      - name: Compare files by content, not line endings
+        run: git config core.autocrlf input
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: projects/project-6/requirements.txt
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Set up Java (for ROBOT)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download ROBOT (pinned version)
+        run: curl -sSL -o robot.jar https://github.com/ontodev/robot/releases/download/v1.9.11/robot.jar
+
+      # Steps 2-6 re-run from the committed answer caches, so no API key is needed.
+      - name: "Step 2: extract terms"
+        run: python src/extract_terms.py
+      - name: "Step 3: Aristotelian definitions and axioms (from cache)"
+        run: python src/step3_axioms.py
+      - name: "Step 4: rule fingerprints"
+        run: python src/step4_shapes.py
+      - name: "Step 5: candidate matches (from cache)"
+        run: python src/step5_text.py
+      - name: "Step 6: verdicts and bridge files (from cache)"
+        run: python src/step6_bridges.py
+
+      - name: Reproducibility check (regenerated outputs must match the committed ones)
+        run: git diff --stat --exit-code -- src
+
+      # ROBOT exits 0 even when it drops triples it can't parse, so the log is checked too.
+      - name: "Step 7, run 1: HermiT on FIBO + CCO + Step 3 + bridge-fibo-to-cco"
+        run: |
+          java -jar robot.jar merge \
+            -i src/ontologies/fibo/fibo-people-merged.ttl -i src/ontologies/cco/cco_merged.ttl \
+            -i src/axioms/fibo-people-step3.ttl -i src/bridges/bridge-fibo-to-cco.ttl \
+            reason --reasoner hermit 2>&1 | tee run1.log
+          test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "could not be parsed" run1.log
+      - name: "Step 7, run 2: add bridge-cco-to-fibo"
+        run: |
+          java -jar robot.jar merge \
+            -i src/ontologies/fibo/fibo-people-merged.ttl -i src/ontologies/cco/cco_merged.ttl \
+            -i src/axioms/fibo-people-step3.ttl -i src/bridges/bridge-fibo-to-cco.ttl \
+            -i src/bridges/bridge-cco-to-fibo.ttl \
+            reason --reasoner hermit 2>&1 | tee run2.log
+          test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "could not be parsed" run2.log
+
+      - name: "Step 8: SPARQL QC and SHACL"
+        run: python src/step8_qc.py
+
+      - name: Upload QC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: step8-qc-report
+          path: |
+            projects/project-6/src/data/step8_qc_report.csv
+            projects/project-6/run*.log

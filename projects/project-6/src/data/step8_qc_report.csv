@@ -1,0 +1,9 @@
+check,type,severity,problems,result,examples,purpose
+1-missing-iris,SPARQL,error,0,pass,,"Bridge axioms that point to an IRI with no label in FIBO or CCO (a typo, or a term that doesn't exist)."
+2-redundant-same-term,SPARQL,error,0,pass,,One FIBO term mapped up to two CCO terms where one is already under the other in CCO.
+3-kind-mismatch,SPARQL,error,0,pass,,"A bridge axiom joining two different kinds of term (class with property, datatype with object property)."
+4-multiple-equivalents,SPARQL,error,0,pass,,"A FIBO term equivalent to more than one CCO term, or a CCO term equivalent to more than one FIBO term."
+5-unmapped-fibo-terms,SPARQL,warning,26,WARNING,AgeOfMajority age of majority | DateOfBirth date of birth | DateOfDeath date of death | DriversLicenseIdentificationScheme driver's license identification scheme | LegalAge legal age | LegalWorkingAge legal working age | hasAgeOfMajority has age of majority | hasCitizenship has citizenship | hasDateOfBirth has date of birth | hasDateOfDeath has date of death,FIBO People terms with no bridge axiom at all (CCO may simply have no counterpart).
+6-redundant-across-terms,SPARQL,warning,12,WARNING,PassportNumber ont00000649 NationalIdentificationNumber | EmancipatedMinor ont00001262 Minor | IncapacitatedAdult ont00001262 Adult | LegallyCapableAdult ont00001262 Adult | Passport ont00000798 IdentityDocument | DriversLicense ont00000798 IdentityDocument | LegalWorkingAgePerson ont00001262 Person | LegallyCapableAdult ont00001262 Person | Minor ont00001262 Person | IncapacitatedAdult ont00001262 Person,"FIBO A under CCO C, when A is under FIBO B and B is already mapped to C (or to something under C)."
+shapes: bridge-fibo-to-cco,SHACL,error,0,pass,,bridge-fibo-to-cco.ttl has the right shape
+shapes: bridge-cco-to-fibo,SHACL,error,0,pass,,bridge-cco-to-fibo.ttl has the right shape

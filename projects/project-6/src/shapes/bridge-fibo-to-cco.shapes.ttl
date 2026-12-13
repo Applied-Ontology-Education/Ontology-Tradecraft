@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <https://example.org/ontology-tradecraft/project-6/shapes/> .
+
+# Every "X subClassOf/subPropertyOf Y" in this file: X is a FIBO term, Y is a CCO/BFO term.
+ex:FiboUnderCco a sh:NodeShape ;
+    sh:targetSubjectsOf rdfs:subClassOf, rdfs:subPropertyOf ;
+    sh:pattern "^https://spec\\.edmcouncil\\.org/fibo/" ;
+    sh:message "bridge-fibo-to-cco: the subject must be a FIBO term" ;
+    sh:property [ sh:path rdfs:subClassOf ; sh:pattern "^(https://www\\.commoncoreontologies\\.org/|http://purl\\.obolibrary\\.org/obo/BFO_)" ;
+                  sh:message "bridge-fibo-to-cco: subClassOf must point to a CCO/BFO class" ] ;
+    sh:property [ sh:path rdfs:subPropertyOf ; sh:pattern "^(https://www\\.commoncoreontologies\\.org/|http://purl\\.obolibrary\\.org/obo/BFO_)" ;
+                  sh:message "bridge-fibo-to-cco: subPropertyOf must point to a CCO property" ] .
+
+# Equivalences add meaning to CCO terms, so they belong in the other file.
+ex:NoEquivalences a sh:NodeShape ;
+    sh:targetSubjectsOf owl:equivalentClass, owl:equivalentProperty ;
+    sh:property [ sh:path owl:equivalentClass ; sh:maxCount 0 ;
+                  sh:message "bridge-fibo-to-cco: equivalences belong in bridge-cco-to-fibo" ] ;
+    sh:property [ sh:path owl:equivalentProperty ; sh:maxCount 0 ;
+                  sh:message "bridge-fibo-to-cco: equivalences belong in bridge-cco-to-fibo" ] .
+
+# Every term used must be declared (rdf:type), so tools can read the file on its own.
+ex:Declared a sh:NodeShape ;
+    sh:targetSubjectsOf rdfs:subClassOf, rdfs:subPropertyOf ;
+    sh:targetObjectsOf rdfs:subClassOf, rdfs:subPropertyOf ;
+    sh:property [ sh:path rdf:type ; sh:minCount 1 ;
+                  sh:message "every mapped term needs a type declaration (owl:Class, owl:ObjectProperty, ...)" ] .

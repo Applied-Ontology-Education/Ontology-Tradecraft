@@ -1,0 +1,12 @@
+# severity: error
+# Bridge axioms that point to an IRI with no label in FIBO or CCO (a typo, or a term that doesn't exist).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?term WHERE {
+  VALUES ?link { rdfs:subClassOf rdfs:subPropertyOf owl:equivalentClass owl:equivalentProperty }
+  { ?f ?link ?c } UNION { ?c ?link ?f }
+  FILTER (STRSTARTS(STR(?f), "https://spec.edmcouncil.org/fibo/") && (STRSTARTS(STR(?c), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?c), "http://purl.obolibrary.org/obo/BFO_")))
+  VALUES ?side { 1 2 }
+  BIND (IF(?side = 1, ?f, ?c) AS ?term)
+  FILTER NOT EXISTS { ?term rdfs:label ?label }
+}

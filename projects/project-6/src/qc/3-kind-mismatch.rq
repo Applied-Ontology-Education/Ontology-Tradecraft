@@ -1,0 +1,17 @@
+# severity: error
+# A bridge axiom joining two different kinds of term (class with property, datatype with object property).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?x ?y ?xKind ?yKind WHERE {
+  ?x rdfs:subClassOf|rdfs:subPropertyOf|owl:equivalentClass|owl:equivalentProperty ?y .
+  ?x a ?xKind .
+  ?y a ?yKind .
+  FILTER (?xKind IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty))
+  FILTER (?yKind IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty))
+  FILTER (?xKind != ?yKind)
+  BIND (STRSTARTS(STR(?x), "https://spec.edmcouncil.org/fibo/") AS ?xFibo)
+  BIND (STRSTARTS(STR(?y), "https://spec.edmcouncil.org/fibo/") AS ?yFibo)
+  BIND (STRSTARTS(STR(?x), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?x), "http://purl.obolibrary.org/obo/BFO_") AS ?xCco)
+  BIND (STRSTARTS(STR(?y), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?y), "http://purl.obolibrary.org/obo/BFO_") AS ?yCco)
+  FILTER ((?xFibo && ?yCco) || (?xCco && ?yFibo))
+}

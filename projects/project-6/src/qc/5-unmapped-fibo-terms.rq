@@ -1,0 +1,15 @@
+# severity: warning
+# FIBO People terms with no bridge axiom at all (CCO may simply have no counterpart).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?f (SAMPLE(?l) AS ?label) WHERE {
+  VALUES ?kind { owl:Class owl:ObjectProperty owl:DatatypeProperty }
+  ?f a ?kind ; rdfs:label ?l .
+  FILTER STRSTARTS(STR(?f), "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/")
+  FILTER NOT EXISTS {
+    VALUES ?link { rdfs:subClassOf rdfs:subPropertyOf owl:equivalentClass owl:equivalentProperty }
+    { ?f ?link ?c } UNION { ?c ?link ?f }
+    FILTER (STRSTARTS(STR(?c), "https://www.commoncoreontologies.org/") || STRSTARTS(STR(?c), "http://purl.obolibrary.org/obo/BFO_"))
+  }
+}
+GROUP BY ?f
