@@ -1,6 +1,32 @@
-# Core
-mowl==1.0.2
-JPype1==1.6.0
+# Install in TWO steps (see why below):
+#   pip install -r requirements.txt
+#   pip install --no-deps mowl-borg==1.0.2
+#
+# Why: the PyPI package for MOWL is "mowl-borg" (there is no "mowl" package), and every
+# mowl-borg release declares a dependency on a package called "temp" that does not exist
+# on PyPI, so a normal install fails. Nothing in mowl-borg actually imports "temp"
+# (checked against the 1.0.2 wheel), so we install its real dependencies here and
+# add mowl-borg itself with --no-deps.
+
+# mowl-borg 1.0.2 real dependencies
+class-resolver==0.5.4
+click
+deprecated
+gensim>=4.3.0
+JPype1==1.5.1            # mowl-borg 1.0.2 pins exactly this (JPype1 1.6.0 conflicts)
+matplotlib
+networkx
+pykeen==1.11.0
+pyyaml
+requests
+scikit-learn
+scipy<1.16.0
+tqdm
+urllib3
 torch>=2.2,<3
+numpy<2                  # torch 2.2.x (last build for Intel Macs) is incompatible with NumPy 2
+
+# project
 rdflib==7.0.0
 pandas==2.2.2
+anthropic>=0.40
