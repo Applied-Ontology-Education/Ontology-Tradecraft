@@ -1,6 +1,5 @@
 use std::{
     collections::{BTreeMap, BTreeSet},
-    error::Error,
     fs::File,
 };
 
@@ -8,10 +7,7 @@ use clap::{Parser, Subcommand};
 use csv::Writer;
 use regex::Regex;
 use tabld::{
-    model::{
-        ANNOTATION_PROPERTY, CLASS, Graph, IndexedMemoryGraph, OBJECT_PROPERTY, ONTOLOGY, Object,
-        Objects, SUBCLASS_OF, Subject,
-    },
+    model::{CLASS, Graph, IndexedMemoryGraph, OBJECT_PROPERTY, Object, SUBCLASS_OF, Subject},
     rdfxml,
 };
 
@@ -41,38 +37,6 @@ enum Commands {
         namespace: String,
 
         // A path for the resulting TSV
-        #[arg(short = 'o', long = "output")]
-        output: String,
-    },
-    // Inserts axioms in output of Find command back into file
-    Insert {
-        // A path to a TSV of classes and axioms created by the Find command
-        #[arg(short = 'i', long = "input")]
-        input: String,
-
-        // The namespace of terms in the OWL file
-        #[arg(short = 'n', long = "namespace")]
-        namespace: String,
-
-        // A path for the resulting OWL file
-        #[arg(short = 'o', long = "output")]
-        output: String,
-    },
-    // Do Find command and then do Insert command
-    All {
-        // A path to an OWL file
-        #[arg(short = 'i', long = "input")]
-        input: String,
-
-        // The namespace of terms in the OWL file
-        #[arg(short = 'n', long = "namespace")]
-        namespace: String,
-
-        // A path for the resulting TSV
-        #[arg(short = 't', long = "tsv-output")]
-        tsv_output: String,
-
-        // A path for the resulting OWL file
         #[arg(short = 'o', long = "output")]
         output: String,
     },
@@ -339,16 +303,5 @@ fn main() {
         } => {
             find_axioms(input, namespace, output);
         }
-        Commands::Insert {
-            input,
-            namespace,
-            output,
-        } => todo!(),
-        Commands::All {
-            input,
-            namespace,
-            tsv_output,
-            output,
-        } => todo!(),
     }
 }
