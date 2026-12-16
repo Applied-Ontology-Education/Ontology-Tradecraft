@@ -1,0 +1,30 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Negative cross-ontology tests: each row returned is an entailment the
+# merged ontology must NOT have. The test passes when this query returns
+# zero rows. The path follows subClassOf and equivalentClass in both
+# directions, so a collapse of two classes into one is caught too.
+
+SELECT ?test ?class ?superclass
+WHERE {
+    VALUES (?test ?class ?superclass) {
+        (
+            "CPO Affective Representation must not become a CPO Cognitive Representation"
+            <http://www.ontologyrepository.com/CommonCoreOntologies/AffectiveRepresentation>
+            <http://www.ontologyrepository.com/CommonCoreOntologies/CognitiveRepresentation>
+        )
+        (
+            "MF mental disposition must not become a mental process"
+            <http://purl.obolibrary.org/obo/MF_0000033>
+            <http://purl.obolibrary.org/obo/MF_0000020>
+        )
+        (
+            "CPO Representational Mental Process must not collapse into CPO Cognitive Process"
+            <http://www.ontologyrepository.com/CommonCoreOntologies/RepresentationalMentalProcess>
+            <http://www.ontologyrepository.com/CommonCoreOntologies/CognitiveProcess>
+        )
+    }
+
+    ?class (rdfs:subClassOf|owl:equivalentClass|^owl:equivalentClass)+ ?superclass .
+}

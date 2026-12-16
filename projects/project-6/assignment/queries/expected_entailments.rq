@@ -1,0 +1,19 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?test ?class ?superclass
+WHERE {
+    VALUES (?test ?class ?superclass) {
+        (
+            "CPO Cognitive Process inherits MFO mental process"
+            <http://www.ontologyrepository.com/CommonCoreOntologies/CognitiveProcess>
+            <http://purl.obolibrary.org/obo/MF_0000020>
+        )
+        (
+            "MFO cognitive process inherits CPO Representational Mental Process"
+            <http://purl.obolibrary.org/obo/MF_0000008>
+            <http://www.ontologyrepository.com/CommonCoreOntologies/RepresentationalMentalProcess>
+        )
+    }
+
+    ?class rdfs:subClassOf+ ?superclass .
+}

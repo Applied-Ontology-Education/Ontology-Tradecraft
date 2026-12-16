@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "sparql",
+    "name": "same_namespace_mapping_check",
+    "purpose": "Detects mapping axioms where both the source and target classes belong to the same ontology namespace.",
+    "code": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?axiom ?entity\nWHERE {\n    ?axiom rdf:type owl:Axiom ;\n           owl:annotatedSource ?source ;\n           owl:annotatedTarget ?target .\n    \n    # Check if both share the CommonCoreOntologies namespace\n    FILTER(\n        (CONTAINS(STR(?source), \"CommonCoreOntologies\") && CONTAINS(STR(?target), \"CommonCoreOntologies\")) ||\n        (CONTAINS(STR(?source), \"obo/MF_\") && CONTAINS(STR(?target), \"obo/MF_\")) ||\n        (CONTAINS(STR(?source), \"obo/MFOEM_\") && CONTAINS(STR(?target), \"obo/MFOEM_\"))\n    )\n    BIND(?axiom AS ?entity)\n}",
+    "test": {
+      "parses": true,
+      "runs": true,
+      "problems_found": 0,
+      "examples": []
+    }
+  },
+  {
+    "kind": "sparql",
+    "name": "many_to_one_equivalence_check",
+    "purpose": "Catches cases where a single source class is mapped via owl:equivalentClass to multiple distinct target classes.",
+    "code": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?source ?entity\nWHERE {\n    ?axiom1 rdf:type owl:Axiom ;\n            owl:annotatedProperty owl:equivalentClass ;\n            owl:annotatedSource ?source ;\n            owl:annotatedTarget ?target1 .\n            \n    ?axiom2 rdf:type owl:Axiom ;\n            owl:annotatedProperty owl:equivalentClass ;\n            owl:annotatedSource ?source ;\n            owl:annotatedTarget ?target2 .\n            \n    FILTER(?target1 != ?target2)\n    BIND(?source AS ?entity)\n}",
+    "test": {
+      "parses": true,
+      "runs": true,
+      "problems_found": 0,
+      "examples": []
+    }
+  },
+  {
+    "kind": "sparql",
+    "name": "cyclic_subclass_mapping_check",
+    "purpose": "Detects reciprocal subClassOf mappings asserted between the same pair of classes in opposite directions.",
+    "code": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?axiom1 ?entity\nWHERE {\n    ?axiom1 rdf:type owl:Axiom ;\n            owl:annotatedProperty rdfs:subClassOf ;\n            owl:annotatedSource ?classA ;\n            owl:annotatedTarget ?classB .\n            \n    ?axiom2 rdf:type owl:Axiom ;\n            owl:annotatedProperty rdfs:subClassOf ;\n            owl:annotatedSource ?classB ;\n            owl:annotatedTarget ?classA .\n            \n    BIND(?classA AS ?entity)\n}",
+    "test": {
+      "parses": true,
+      "runs": true,
+      "problems_found": 0,
+      "examples": []
+    }
+  },
+  {
+    "kind": "sparql",
+    "name": "unreified_triple_mapping_check",
+    "purpose": "Finds graph mapping triples (equivalentClass or subClassOf) that lack a corresponding reified owl:Axiom annotation wrapper.",
+    "code": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT ?source ?entity\nWHERE {\n    {\n        ?source owl:equivalentClass ?target .\n    }\n    UNION\n    {\n        ?source rdfs:subClassOf ?target .\n    }\n    FILTER(isIRI(?source) && isIRI(?target))\n    \n    FILTER NOT EXISTS {\n        ?axiom rdf:type owl:Axiom ;\n               owl:annotatedSource ?source ;\n               owl:annotatedTarget ?target .\n    }\n    \n    BIND(?source AS ?entity)\n}",
+    "test": {
+      "parses": true,
+      "runs": true,
+      "problems_found": 0,
+      "examples": []
+    }
+  }
+]

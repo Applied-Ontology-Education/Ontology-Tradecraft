@@ -1,0 +1,60 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mapping: <urn:ontology-tradecraft:project-6:mapping#> .
+
+mapping:MappingAxiomShape
+    a sh:NodeShape ;
+    sh:targetClass owl:Axiom ;
+
+    sh:property [
+        sh:path owl:annotatedSource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Every mapping must identify exactly one source class IRI."
+    ] ;
+
+    sh:property [
+        sh:path owl:annotatedTarget ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Every mapping must identify exactly one target class IRI."
+    ] ;
+
+    sh:property [
+        sh:path owl:annotatedProperty ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( owl:equivalentClass rdfs:subClassOf ) ;
+        sh:message "Mapping relation must be equivalentClass or subClassOf."
+    ] ;
+
+    sh:property [
+        sh:path mapping:plausibilityScore ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:double ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Plausibility score must be a single xsd:double between 0 and 1."
+    ] ;
+
+    sh:property [
+        sh:path mapping:mappingRationale ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:Literal ;
+        sh:minLength 20 ;
+        sh:message "Every mapping must have a substantive textual rationale."
+    ] ;
+
+    sh:property [
+        sh:path mapping:mappingSource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:Literal ;
+        sh:message "Every mapping must identify its provenance source."
+    ] .

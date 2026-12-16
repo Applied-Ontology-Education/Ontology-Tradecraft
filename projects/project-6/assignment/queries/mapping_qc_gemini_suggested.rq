@@ -1,0 +1,81 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Mapping QC checks suggested by Gemini (scripts/generate_qc_llm.py),
+# tested with planted errors and adopted or adapted by human review.
+# See reports/gemini_qc_suggestions_review.md for the original suggestions.
+# Each block is self-contained; one row per problem.
+
+SELECT ?axiom ?issue
+WHERE {
+    {
+        # Adapted from Gemini #1 (same_namespace_mapping_check).
+        # MF_ and MFOEM_ are both MFO-EM, so ontologies are compared,
+        # not namespaces.
+        ?axiom rdf:type owl:Axiom ;
+               owl:annotatedSource ?s1 ;
+               owl:annotatedTarget ?t1 .
+        BIND(IF(CONTAINS(STR(?s1), "CommonCoreOntologies"), "CPO", "MFO-EM") AS ?ont1)
+        BIND(IF(CONTAINS(STR(?t1), "CommonCoreOntologies"), "CPO", "MFO-EM") AS ?ont2)
+        FILTER (?ont1 = ?ont2)
+        BIND("Source and target are in the same ontology" AS ?issue)
+    }
+    UNION
+    {
+        # Adapted from Gemini #2 (many_to_one_equivalence_check).
+        # Gemini's version checked only a shared source; a shared
+        # target (two CPO classes = one MF class) is checked too.
+        ?axiom rdf:type owl:Axiom ;
+               owl:annotatedProperty owl:equivalentClass ;
+               owl:annotatedSource ?s2 ;
+               owl:annotatedTarget ?t2 .
+        ?other rdf:type owl:Axiom ;
+               owl:annotatedProperty owl:equivalentClass ;
+               owl:annotatedSource ?s3 ;
+               owl:annotatedTarget ?t3 .
+        FILTER (?other != ?axiom)
+        FILTER ((?s2 = ?s3 && ?t2 != ?t3) || (?t2 = ?t3 && ?s2 != ?s3))
+        BIND("Class is equivalent to more than one class in the other ontology" AS ?issue)
+    }
+    UNION
+    {
+        # Adopted from Gemini #3 (cyclic_subclass_mapping_check).
+        ?axiom rdf:type owl:Axiom ;
+               owl:annotatedProperty rdfs:subClassOf ;
+               owl:annotatedSource ?a4 ;
+               owl:annotatedTarget ?b4 .
+        ?reverse rdf:type owl:Axiom ;
+                 owl:annotatedProperty rdfs:subClassOf ;
+                 owl:annotatedSource ?b4 ;
+                 owl:annotatedTarget ?a4 .
+        BIND("subClassOf mapped in both directions" AS ?issue)
+    }
+    UNION
+    {
+        # Adopted from Gemini #4 (unreified_triple_mapping_check):
+        # a mapping triple with no provenance record. ?axiom is the
+        # source class, since there is no record to name.
+        { ?axiom owl:equivalentClass ?t5 . }
+        UNION
+        { ?axiom rdfs:subClassOf ?t5 . }
+        FILTER (isIRI(?axiom) && isIRI(?t5))
+        FILTER NOT EXISTS {
+            ?record5 rdf:type owl:Axiom ;
+                     owl:annotatedSource ?axiom ;
+                     owl:annotatedTarget ?t5 .
+        }
+        BIND("Mapping axiom without a provenance record" AS ?issue)
+    }
+    UNION
+    {
+        # Added in review (the reverse of Gemini #4): a provenance
+        # record whose mapping axiom was never asserted.
+        ?axiom rdf:type owl:Axiom ;
+               owl:annotatedSource ?s6 ;
+               owl:annotatedProperty ?p6 ;
+               owl:annotatedTarget ?t6 .
+        FILTER NOT EXISTS { ?s6 ?p6 ?t6 . }
+        BIND("Provenance record without an asserted mapping axiom" AS ?issue)
+    }
+}

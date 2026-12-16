@@ -1,0 +1,67 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mapping: <urn:ontology-tradecraft:project-6:mapping#>
+
+SELECT ?axiom ?issue
+WHERE {
+    ?axiom rdf:type owl:Axiom .
+
+    {
+        FILTER NOT EXISTS {
+            ?axiom owl:annotatedSource ?source .
+        }
+        BIND("Missing annotated source" AS ?issue)
+    }
+    UNION
+    {
+        FILTER NOT EXISTS {
+            ?axiom owl:annotatedTarget ?target .
+        }
+        BIND("Missing annotated target" AS ?issue)
+    }
+    UNION
+    {
+        FILTER NOT EXISTS {
+            ?axiom owl:annotatedProperty ?relation .
+        }
+        BIND("Missing mapping relationship" AS ?issue)
+    }
+    UNION
+    {
+        ?axiom owl:annotatedProperty ?relation .
+        FILTER (
+            ?relation != owl:equivalentClass &&
+            ?relation != <http://www.w3.org/2000/01/rdf-schema#subClassOf>
+        )
+        BIND("Unsupported mapping relationship" AS ?issue)
+    }
+    UNION
+    {
+        FILTER NOT EXISTS {
+            ?axiom mapping:plausibilityScore ?score .
+        }
+        BIND("Missing plausibility score" AS ?issue)
+    }
+    UNION
+    {
+        ?axiom mapping:plausibilityScore ?score .
+        FILTER (
+            ?score < 0.0 || ?score > 1.0
+        )
+        BIND("Plausibility score outside 0-1 range" AS ?issue)
+    }
+    UNION
+    {
+        FILTER NOT EXISTS {
+            ?axiom mapping:mappingRationale ?rationale .
+        }
+        BIND("Missing mapping rationale" AS ?issue)
+    }
+    UNION
+    {
+        FILTER NOT EXISTS {
+            ?axiom mapping:mappingSource ?source .
+        }
+        BIND("Missing mapping provenance" AS ?issue)
+    }
+}

@@ -1,0 +1,56 @@
+name: Project 6 mapping validation
+
+# Runs the mapping pipeline in offline mode on every push or pull request
+# that touches Project 6. Gemini stages are skipped (CI has no API key);
+# their saved outputs in generated/ are used, and every symbolic check
+# (HermiT, cross-ontology entailment tests, SHACL, SPARQL) runs for real.
+
+on:
+  push:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project-6-mapping.yml"
+  pull_request:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project-6-mapping.yml"
+
+jobs:
+  validate-mappings:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/project-6/assignment
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download ROBOT 1.9.7
+        run: |
+          mkdir -p tools
+          curl -sSfL -o tools/robot.jar \
+            https://github.com/ontodev/robot/releases/download/v1.9.7/robot.jar
+
+      - name: Run pipeline (offline)
+        run: python scripts/run_all.py --offline
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-6-reports
+          path: |
+            projects/project-6/assignment/reports/
+            projects/project-6/assignment/generated/mappings_*.csv
