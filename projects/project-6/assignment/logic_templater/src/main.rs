@@ -340,6 +340,7 @@ fn get_annotation_value(obj: &Object) -> String {
         }
         Object::Map { .. } => {}
     }
+    output = output.replace("\t", "").replace("\n", "");
     output
 }
 
