@@ -1,0 +1,20 @@
+# NAME: cco_target_shared_by_distinct_ies_exact_matches
+# CHECKS: Finds pairs of different IES classes that are both exactMatch to the same CCO or BFO class.
+PREFIX map: <http://example.org/ies-cco-mapping#>
+
+SELECT ?mapping ?problem
+WHERE {
+    ?mapping a map:Mapping ;
+             map:relation "exactMatch" ;
+             map:iesClass ?ies ;
+             map:ccoClass ?cco .
+    ?other a map:Mapping ;
+           map:relation "exactMatch" ;
+           map:iesClass ?otherIes ;
+           map:ccoClass ?cco .
+    FILTER(?ies != ?otherIes)
+    FILTER(STR(?ies) < STR(?otherIes))
+    BIND(CONCAT("IES classes ", STR(?ies), " and ", STR(?otherIes),
+                " are both exactMatch to ", STR(?cco)) AS ?problem)
+}
+ORDER BY ?cco ?ies ?otherIes

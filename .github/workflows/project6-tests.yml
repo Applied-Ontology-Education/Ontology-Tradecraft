@@ -1,0 +1,61 @@
+name: Project 6 - Ontology Mapping Pipeline
+
+on:
+  push:
+    paths:
+      - "projects/project-6/**"
+      - ".github/workflows/project6-tests.yml"
+
+jobs:
+  mapping-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    defaults:
+      run:
+        working-directory: projects/project-6/assignment
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: projects/project-6/assignment/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip wheel
+          pip install -r requirements.txt
+
+      - name: Install ROBOT (reasoner front end)
+        run: |
+          mkdir -p "$HOME/robot"
+          curl -fsSL -o "$HOME/robot/robot.jar" https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar
+          curl -fsSL -o "$HOME/robot/robot" https://raw.githubusercontent.com/ontodev/robot/master/bin/robot
+          chmod +x "$HOME/robot/robot"
+          echo "$HOME/robot" >> "$GITHUB_PATH"
+
+      - name: Check ROBOT runs
+        run: robot --version
+
+      - name: Required inputs and committed LLM outputs exist
+        run: |
+          for f in src/ies.ttl src/cco_merged.ttl data/llm_mappings_v2.csv data/reviewer_overrides.csv \
+                   data/qc/generated_shapes.ttl reports/review_results.json reports/retrieval_fix.json; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          test -n "$(ls data/qc/queries/*.rq 2>/dev/null)" || { echo "No generated SPARQL queries"; exit 1; }
+
+      - name: Run the pipeline (no API key, LLM answers are the committed ones)
+        run: python scripts/run_all.py
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project6-reports
+          path: projects/project-6/assignment/reports/

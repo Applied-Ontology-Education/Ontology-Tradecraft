@@ -1,0 +1,20 @@
+# NAME: duplicate_mapping_records
+# CHECKS: Finds pairs of distinct mapping records that have the same iesClass, ccoClass and relation.
+PREFIX map: <http://example.org/ies-cco-mapping#>
+
+SELECT ?mapping ?problem
+WHERE {
+    ?mapping a map:Mapping ;
+             map:iesClass ?ies ;
+             map:ccoClass ?cco ;
+             map:relation ?rel .
+    ?other a map:Mapping ;
+           map:iesClass ?ies ;
+           map:ccoClass ?cco ;
+           map:relation ?rel .
+    FILTER(?mapping != ?other)
+    FILTER(STR(?mapping) < STR(?other))
+    BIND(CONCAT("Mapping records ", STR(?mapping), " and ", STR(?other),
+                " duplicate ", STR(?ies), " ", STR(?rel), " ", STR(?cco)) AS ?problem)
+}
+ORDER BY ?ies ?cco ?rel ?mapping

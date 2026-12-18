@@ -1,0 +1,20 @@
+# NAME: ies_class_with_multiple_mappings
+# CHECKS: Finds every mapping record whose IES class is the subject of more than one mapping record.
+PREFIX map: <http://example.org/ies-cco-mapping#>
+
+SELECT ?mapping ?problem
+WHERE {
+    {
+        SELECT ?ies (COUNT(?m) AS ?n)
+        WHERE {
+            ?m a map:Mapping ;
+               map:iesClass ?ies .
+        }
+        GROUP BY ?ies
+        HAVING (COUNT(?m) > 1)
+    }
+    ?mapping a map:Mapping ;
+             map:iesClass ?ies .
+    BIND(CONCAT("IES class ", STR(?ies), " has ", STR(?n), " mapping records") AS ?problem)
+}
+ORDER BY ?ies ?mapping

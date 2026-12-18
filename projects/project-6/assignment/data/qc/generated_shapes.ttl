@@ -1,0 +1,142 @@
+@prefix map: <http://example.org/ies-cco-mapping#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<http://example.org/ies-cco-mapping/shapes> a owl:Ontology ;
+    sh:declare [ sh:prefix "map" ; sh:namespace "http://example.org/ies-cco-mapping#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] .
+
+map:MappingShape a sh:NodeShape ;
+    sh:targetClass map:Mapping ;
+
+    # Rule 1: exactly one IES class, an IRI in the IES namespace
+    sh:property [
+        sh:path map:iesClass ;
+        sh:name "IES class" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://ies\\.data\\.gov\\.uk/ontology/ies4#" ;
+        sh:message "map:iesClass must be exactly one IRI in the IES namespace http://ies.data.gov.uk/ontology/ies4#."
+    ] ;
+
+    # Rule 2: exactly one CCO or BFO class, not in the IES namespace
+    sh:property [
+        sh:path map:ccoClass ;
+        sh:name "CCO or BFO class" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or (
+            [ sh:pattern "^https://www\\.commoncoreontologies\\.org/" ]
+            [ sh:pattern "^http://purl\\.obolibrary\\.org/obo/BFO_" ]
+        ) ;
+        sh:not [ sh:pattern "^http://ies\\.data\\.gov\\.uk/ontology/ies4#" ] ;
+        sh:message "map:ccoClass must be exactly one IRI in the CCO (https://www.commoncoreontologies.org/) or BFO (http://purl.obolibrary.org/obo/BFO_) namespace, and must not be an IES IRI."
+    ] ;
+
+    # Rule 3: exactly one relation from the four allowed strings
+    sh:property [
+        sh:path map:relation ;
+        sh:name "relation" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "exactMatch" "narrower" "broader" "related" ) ;
+        sh:message "map:relation must be exactly one of: exactMatch, narrower, broader, related."
+    ] ;
+
+    # Rule 4: exactly one confidence, xsd:decimal in [0, 1]
+    sh:property [
+        sh:path map:confidence ;
+        sh:name "confidence" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "map:confidence must be exactly one xsd:decimal between 0 and 1 inclusive."
+    ] ;
+
+    # Rule 5: exactly one non-empty rationale
+    sh:property [
+        sh:path map:rationale ;
+        sh:name "rationale" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:pattern "\\S" ;
+        sh:message "map:rationale must be exactly one non-empty xsd:string."
+    ] ;
+
+    # Rule 6: exactly one origin from the allowed values
+    sh:property [
+        sh:path map:origin ;
+        sh:name "origin" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "llm" "reviewer_override" ) ;
+        sh:message "map:origin must be exactly one of: llm, reviewer_override."
+    ] ;
+
+    # Rule 6 (continued): overrideReason, when present, is exactly one non-empty string
+    sh:property [
+        sh:path map:overrideReason ;
+        sh:name "override reason" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:pattern "\\S" ;
+        sh:message "map:overrideReason, when present, must be exactly one non-empty xsd:string."
+    ] ;
+
+    # Rule 6 (continued): overrideReason is required when origin is reviewer_override
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <http://example.org/ies-cco-mapping/shapes> ;
+        sh:message "map:overrideReason is required when map:origin is reviewer_override." ;
+        sh:select """
+            SELECT $this ?o
+            WHERE {
+                $this map:origin ?o .
+                FILTER(?o = "reviewer_override")
+                FILTER NOT EXISTS { $this map:overrideReason ?r . }
+            }
+        """
+    ] ;
+
+    # Rule 6 (continued): overrideReason is forbidden unless origin is reviewer_override
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <http://example.org/ies-cco-mapping/shapes> ;
+        sh:message "map:overrideReason must only be present when map:origin is reviewer_override." ;
+        sh:select """
+            SELECT $this ?r
+            WHERE {
+                $this map:overrideReason ?r .
+                $this map:origin ?o .
+                FILTER(?o != "reviewer_override")
+            }
+        """
+    ] ;
+
+    # Rules 1 and 2: iesClass and ccoClass must be IRIs declared as owl:Class
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <http://example.org/ies-cco-mapping/shapes> ;
+        sh:message "map:iesClass and map:ccoClass must be IRIs declared as owl:Class in the data graph." ;
+        sh:select """
+            SELECT $this ?value
+            WHERE {
+                { $this map:iesClass ?value . }
+                UNION
+                { $this map:ccoClass ?value . }
+                FILTER NOT EXISTS { ?value a owl:Class . }
+            }
+        """
+    ] .
