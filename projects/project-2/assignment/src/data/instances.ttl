@@ -1,0 +1,242 @@
+@prefix : <http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15/> .
+
+<http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15/instances> rdf:type owl:Ontology ;
+    owl:imports <http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15> .
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A320Neo
+:A320Neo rdf:type owl:NamedIndividual ,
+                  :FixedWingAircraft ;
+         :HasContinuantPart :A320NeoEngine1 ,
+                            :A320NeoEngine2 ;
+         :HasManufacturer :Airbus ;
+         :HasLengthFt 123.30 ;
+         :HasModelBADA "Airbus A320-271N" ;
+         :HasModelFAA "Airbus A320 Neo" ;
+         :HasTailHeight 39.60 ;
+         rdfs:label "Airbus A320 Neo" ;
+         <http://www.w3.org/2004/02/skos/core#definition> "An A320 NEO fixed-wing jet aircraft" .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A320NeoDesign
+:A320NeoDesign rdf:type owl:NamedIndividual ,
+                        :ArtifactDesign ;
+               :IsAbout :A320Neo ;
+               :isOutputOf :AerospaceEngineeringAct ;
+               rdfs:label "Airbus A320 Neo design" ;
+               <http://www.w3.org/2004/02/skos/core#definition> "Aircraft design for A320 Neo" .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A320NeoEngine1
+:A320NeoEngine1 rdf:type owl:NamedIndividual ,
+                         :JetEngine ;
+                rdfs:label "Airbus A320 Neo Engine 1" ;
+                <http://www.w3.org/2004/02/skos/core#definition> "One of the two engines on this A320 Neo aircraft." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A320NeoEngine2
+:A320NeoEngine2 rdf:type owl:NamedIndividual ,
+                         :JetEngine ;
+                rdfs:label "Airbus A320 Neo Engine 2" ;
+                <http://www.w3.org/2004/02/skos/core#definition> "One of the two engines on this A320 Neo aircraft." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A321MaxApproachSpeedSpec
+:A321MaxApproachSpeedSpec rdf:type owl:NamedIndividual ;
+                          :hasValue 142 ;
+                          rdfs:label "A321-111 maximum approach speed" ;
+                          <http://www.w3.org/2004/02/skos/core#definition> "The maximum approach speed that the A321-111 design specifies." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#A321TestProcess
+:A321TestProcess rdf:type owl:NamedIndividual ,
+                          :TestProcess ;
+                 rdfs:label "A321-111 Test Process" ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "A test in which an A321-111 flies five approaches so its approach speed can be measured." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#AerospaceEngineerPopulation
+:AerospaceEngineerPopulation rdf:type owl:NamedIndividual ,
+                                      <http://purl.obolibrary.org/obo/BFO_0000027> ;
+                             rdfs:label "aerospace engineer population" ;
+                             <http://www.w3.org/2004/02/skos/core#definition> "The group of people employed as aerospace engineers in the United States." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#AerospaceEngineerPopulationSize
+:AerospaceEngineerPopulationSize rdf:type owl:NamedIndividual ,
+                                          <http://purl.obolibrary.org/obo/BFO_0000019> ;
+                                 :inheresIn :AerospaceEngineerPopulation ;
+                                 rdfs:label "aerospace engineer population size" ;
+                                 <http://www.w3.org/2004/02/skos/core#definition> "The number of people in the aerospace engineer population." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#AerospaceEngineeringAct
+:AerospaceEngineeringAct rdf:type owl:NamedIndividual ,
+                                  :ActOfAircraftProcessing ;
+                         :realizes :MaterialsAdaptabilityEvaluation ;
+                         rdfs:label "aerospace engineering act" ;
+                         <http://www.w3.org/2004/02/skos/core#definition> "An act of designing, constructing, or testing aircraft carried out by an aerospace engineer." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Airbus
+:Airbus rdf:type owl:NamedIndividual ;
+        rdfs:label "Airbus" ;
+        <http://www.w3.org/2004/02/skos/core#definition> "European aerospace company" .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#AirbusA321-111
+:AirbusA321-111 rdf:type owl:NamedIndividual ,
+                         :ArtifactDesign ;
+                :prescribes :A321MaxApproachSpeedSpec ;
+                rdfs:label "Airbus A321-111" ;
+                <http://www.w3.org/2004/02/skos/core#definition> "The design specification for the Airbus A321-111 aircraft." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Approach1
+:Approach1 rdf:type owl:NamedIndividual ,
+                    <http://purl.obolibrary.org/obo/BFO_0000015> ;
+           :isTemporalPartOf :A321TestProcess ;
+           :hasValue 137 ;
+           rdfs:label "Approach 1" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "One approach flown during the A321-111 test process." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Approach2
+:Approach2 rdf:type owl:NamedIndividual ,
+                    <http://purl.obolibrary.org/obo/BFO_0000015> ;
+           :isTemporalPartOf :A321TestProcess ;
+           :hasValue 138 ;
+           rdfs:label "Approach 2" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "One approach flown during the A321-111 test process." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Approach3
+:Approach3 rdf:type owl:NamedIndividual ,
+                    <http://purl.obolibrary.org/obo/BFO_0000015> ;
+           :isTemporalPartOf :A321TestProcess ;
+           :hasValue 139 ;
+           rdfs:label "Approach 3" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "One approach flown during the A321-111 test process." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Approach4
+:Approach4 rdf:type owl:NamedIndividual ,
+                    <http://purl.obolibrary.org/obo/BFO_0000015> ;
+           :isTemporalPartOf :A321TestProcess ;
+           :hasValue 140 ;
+           rdfs:label "Approach 4" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "One approach flown during the A321-111 test process." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Approach5
+:Approach5 rdf:type owl:NamedIndividual ,
+                    <http://purl.obolibrary.org/obo/BFO_0000015> ;
+           :isTemporalPartOf :A321TestProcess ;
+           :hasValue 141 ;
+           rdfs:label "Approach 5" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "One approach flown during the A321-111 test process." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#ArtifactDesign
+:ArtifactDesign rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#EmploymentSurveyAct
+:EmploymentSurveyAct rdf:type owl:NamedIndividual ,
+                              :ActOfMeasuring ;
+                     rdfs:label "employment survey act" ;
+                     <http://www.w3.org/2004/02/skos/core#definition> "The May 2024 survey that estimated how many people work in each occupation." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Engineer1
+:Engineer1 rdf:type owl:NamedIndividual ;
+           rdfs:label "engineer 1" ;
+           <http://www.w3.org/2004/02/skos/core#definition> "An aerospace engineer who carries out the engineering act." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#Knot
+:Knot rdf:type owl:NamedIndividual ,
+               :MeasurementUnit ;
+      :isMeasurementUnitOf :A321MaxApproachSpeedSpec ;
+      rdfs:label "knot" ;
+      <http://www.w3.org/2004/02/skos/core#definition> "A unit of speed equal to one nautical mile per hour." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#MaterialsAdaptabilityEvaluation
+:MaterialsAdaptabilityEvaluation rdf:type owl:NamedIndividual ,
+                                          :AdaptabilityEvaluation ;
+                                 :inheresIn :Engineer1 ;
+                                 rdfs:label "materials adaptability evaluation" ;
+                                 <http://www.w3.org/2004/02/skos/core#definition> "The evaluation of how well materials and equipment suit an aircraft design." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#OCC17-2010
+:OCC17-2010 rdf:type owl:NamedIndividual ,
+                     <http://purl.obolibrary.org/obo/BFO_0000031> ;
+            :IsAbout :AerospaceEngineerPopulation ;
+            :hasArea "99" ;
+            :oGroup "broad" ;
+            :ownCode "1235" ;
+            rdfs:label "OCC: 17-2010 Aerospace Engineers" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "The broad occupation entry for aerospace engineers in the May 2024 employment and wage data." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#OCC17-2011
+:OCC17-2011 rdf:type owl:NamedIndividual ,
+                     <http://purl.obolibrary.org/obo/BFO_0000031> ;
+            :IsAbout :AerospaceEngineerPopulation ;
+            :hasArea "99" ;
+            :oGroup "detailed" ;
+            :ownCode "1235" ;
+            rdfs:label "OCC: 17-2011 Aerospace Engineers" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "The detailed occupation entry for aerospace engineers in the May 2024 employment and wage data." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#OCC17-3021
+:OCC17-3021 rdf:type owl:NamedIndividual ,
+                     <http://purl.obolibrary.org/obo/BFO_0000031> ;
+            :hasArea "99" ;
+            :oGroup "detailed" ;
+            :ownCode "1235" ;
+            rdfs:label "OCC: 17-3021 Aerospace Engineering and Operations Technologists and Technicians" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "The detailed occupation entry for aerospace engineering and operations technologists and technicians in the May 2024 employment and wage data." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#SOC17-2010
+:SOC17-2010 rdf:type owl:NamedIndividual ;
+            rdfs:label "SOC: 17-2010 Aerospace Engineers" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "The broad SOC occupation group for aerospace engineers." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#SOC17-2011
+:SOC17-2011 rdf:type owl:NamedIndividual ;
+            :IsAbout :ArtifactDesign ;
+            rdfs:label "SOC: 17-2011 Aerospace Engineers" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "Perform engineering duties in designing, constructing, and testing aircraft, missiles, and spacecraft. May conduct basic and applied research to evaluate adaptability of materials and equipment to aircraft design and manufacture. May recommend improvements in testing equipment and techniques." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#SOC17-3021
+:SOC17-3021 rdf:type owl:NamedIndividual ;
+            rdfs:label "SOC: 17-3021 Aerospace Engineering and Operations Technologists and Technicians" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "Operate, install, adjust, and maintain integrated computer/communications systems, consoles, simulators, and other data acquisition, test, and measurement instruments and equipment, which are used to launch, track, position, and evaluate air and space vehicles. May record and interpret test data." .
+
+
+###  http://www.semanticweb.org/kmccormick/ontologies/2026/11/untitled-ontology-15#TotalEmployment
+:TotalEmployment rdf:type owl:NamedIndividual ,
+                          <http://purl.obolibrary.org/obo/BFO_0000031> ;
+                 :IsAbout :AerospaceEngineerPopulationSize ;
+                 :isOutputOf :EmploymentSurveyAct ;
+                 :hasValue 68440 ;
+                 rdfs:label "Total Employment" ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "The estimated number of people employed as aerospace engineers, rounded to the nearest 10." .
+
+
