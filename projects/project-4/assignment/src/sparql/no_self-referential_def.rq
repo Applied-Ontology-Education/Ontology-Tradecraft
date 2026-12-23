@@ -4,3 +4,23 @@
 #    No class definition should be self-referential. 
 # Severity:  
 #    Error
+
+# A valid ontology should return ZERO rows.
+# Reading used here: a class definition is self-referential if it contains
+# the class's own label (ignoring upper and lower case).
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?class ?label ?definition ?error
+WHERE {
+  ?class rdf:type owl:Class ;
+         rdfs:label ?label ;
+         skos:definition ?definition .
+  FILTER (!isBlank(?class))
+  FILTER (CONTAINS(LCASE(STR(?definition)), LCASE(STR(?label))))
+  BIND (CONCAT("ERROR: definition of ", STR(?class), " contains its own label") AS ?error)
+}
+ORDER BY ?class

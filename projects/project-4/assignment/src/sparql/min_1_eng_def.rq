@@ -5,3 +5,25 @@
 # Severity:
 #     Warning
 
+# A valid ontology should return ZERO rows.
+# A class or object property passes if it has at least one skos:definition
+# that is tagged as English and is not empty.
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?element ?error
+WHERE {
+  VALUES ?type { owl:Class owl:ObjectProperty }
+  ?element rdf:type ?type .
+  FILTER (!isBlank(?element))
+  FILTER NOT EXISTS {
+    ?element skos:definition ?definition .
+    FILTER (LANGMATCHES(LANG(?definition), "en"))
+    FILTER (STRLEN(REPLACE(STR(?definition), "\\s", "")) > 0)
+  }
+  BIND (CONCAT("WARNING: no non-empty English definition on ", STR(?element)) AS ?error)
+}
+ORDER BY ?element
