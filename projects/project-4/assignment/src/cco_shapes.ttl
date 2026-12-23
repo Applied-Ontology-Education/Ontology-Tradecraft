@@ -1,0 +1,269 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix ex:   <http://example.org/shapes/> .
+
+# Identifiers used below (the current BFO and CCO IRIs, as in measure_cco.ttl):
+#   cco:ont00000995  Artifact
+#   obo:BFO_0000020  specifically dependent continuant (SDC)
+#   cco:ont00001163  Measurement Information Content Entity (MICE)
+#   cco:ont00000120  Measurement Unit
+#   obo:BFO_0000196  bearer of
+#   cco:ont00001966  is a measurement of
+#   cco:ont00001863  uses measurement unit
+#   cco:ont00001769  has decimal value
+#   cco:ont00000345  Act of Measuring
+#   cco:ont00001816  is output of
+#   obo:BFO_0000199  occupies temporal region
+#   obo:BFO_0000203  temporal instant
+#   cco:ont00000540  Temporal Instant Identifier
+#   cco:ont00001916  designates
+#   cco:ont00001767  has datetime value
+
+ex: a <http://www.w3.org/2002/07/owl#Ontology> ;
+  sh:declare [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+             [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+             [ sh:prefix "obo"  ; sh:namespace "http://purl.obolibrary.org/obo/"^^xsd:anyURI ] ,
+             [ sh:prefix "cco"  ; sh:namespace "https://www.commoncoreontologies.org/"^^xsd:anyURI ] .
+
+#################################################################
+# 1) Artifact bears at least one SDC (cardinality);
+#################################################################
+ex:ArtifactHasSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000995 ;
+  sh:property [
+    sh:path obo:BFO_0000196 ;
+    sh:minCount 1 ;
+    sh:class obo:BFO_0000020 ;
+    sh:message "Every Artifact must bear at least one SDC (Specifically Dependent Continuant)." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 2) SDC is measured by at least one MICE (coverage via inverse)
+#################################################################
+ex:SDCIsMeasuredShape
+  a sh:NodeShape ;
+  sh:targetClass obo:BFO_0000020 ;
+  sh:property [
+    sh:path [ sh:inversePath cco:ont00001966 ] ;
+    sh:minCount 1 ;
+    sh:class cco:ont00001163 ;
+    sh:message "Every SDC must be measured by at least one MICE." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 3) MICE measures exactly one SDC (functional)
+#################################################################
+ex:MICEMeasuresOneSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path cco:ont00001966 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class obo:BFO_0000020 ;
+    sh:message "Every MICE must be a measurement of exactly one SDC." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 4) MICE must have one unit and one numeric value (completeness)
+#################################################################
+ex:MICEHasUnitAndValueShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path cco:ont00001863 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000120 ;
+    sh:message "Every MICE must use exactly one Measurement Unit." ;
+    sh:severity sh:Violation
+  ] ;
+  sh:property [
+    sh:path cco:ont00001769 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:message "Every MICE must have exactly one decimal value." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 5) No empty values in literals
+#################################################################
+ex:NoEmptyLiteralsShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf rdfs:label ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minLength 1 ;
+    sh:pattern "\\S" ;
+    sh:message "A label must not be empty or made only of spaces." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 6) Unit must match SDC being measured
+#################################################################
+# The design pattern types every quality as a plain SDC, so the kind of
+# quality (temperature, pressure, ...) is read from the SDC's label, and
+# the unit from the unit's abbreviation (its skos:altLabel). Fahrenheit and Celsius are both accepted
+# for temperature, and psi and kPa for pressure: the sensors report in
+# different units, and that is not an error.
+ex:UnitMatchesSDCShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes ex: ;
+    sh:message "The unit of this MICE does not match the kind of SDC it measures." ;
+    sh:severity sh:Violation ;
+    sh:select """
+      SELECT $this ?sdcLabel ?unitLabel
+      WHERE {
+        $this cco:ont00001966 ?sdc ;
+              cco:ont00001863 ?unit .
+        ?sdc  rdfs:label ?sdcLabel .
+        ?unit skos:altLabel ?unitLabel .
+        BIND (LCASE(STRBEFORE(STR(?sdcLabel), " of ")) AS ?kind)
+        BIND (STR(?unitLabel) AS ?u)
+        FILTER (!(
+          (?kind = "temperature" && ?u IN ("F", "C", "K")) ||
+          (?kind = "pressure"    && ?u IN ("psi", "kPa", "Pa", "bar")) ||
+          (?kind = "voltage"     && ?u IN ("V", "mV")) ||
+          (?kind = "resistance"  && ?u IN ("ohm"))
+        ))
+      }
+    """
+  ] .
+
+#################################################################
+# 7) No duplicate MICE
+#################################################################
+# Two different MICE are duplicates if they measure the same SDC, with the
+# same value and the same unit, at the same instant.
+ex:NoDuplicateMICEShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes ex: ;
+    sh:message "This MICE duplicates another MICE (same SDC, value, unit, and instant)." ;
+    sh:severity sh:Violation ;
+    sh:select """
+      SELECT $this ?other
+      WHERE {
+        $this  cco:ont00001966 ?sdc ; cco:ont00001863 ?unit ; cco:ont00001769 ?value ;
+               cco:ont00001816 ?act .
+        ?act   obo:BFO_0000199 ?instant .
+        ?other cco:ont00001966 ?sdc ; cco:ont00001863 ?unit ; cco:ont00001769 ?value ;
+               cco:ont00001816 ?act2 .
+        ?act2  obo:BFO_0000199 ?instant .
+        FILTER ($this != ?other)
+      }
+    """
+  ] .
+
+#################################################################
+# 8) No dangling/mistyped nodes
+#################################################################
+# Whatever a pattern relation points at must have the right type...
+ex:BearerOfTargetIsSDCShape
+  a sh:NodeShape ;
+  sh:targetObjectsOf obo:BFO_0000196 ;
+  sh:class obo:BFO_0000020 ;
+  sh:message "Whatever an Artifact bears here must be typed as an SDC." ;
+  sh:severity sh:Violation .
+
+ex:MeasureOfTargetIsSDCShape
+  a sh:NodeShape ;
+  sh:targetObjectsOf cco:ont00001966 ;
+  sh:class obo:BFO_0000020 ;
+  sh:message "Whatever a MICE measures must be typed as an SDC." ;
+  sh:severity sh:Violation .
+
+ex:UsesUnitTargetIsUnitShape
+  a sh:NodeShape ;
+  sh:targetObjectsOf cco:ont00001863 ;
+  sh:class cco:ont00000120 ;
+  sh:message "Whatever a MICE uses as its unit must be typed as a Measurement Unit." ;
+  sh:severity sh:Violation .
+
+# ...and nothing is left unattached.
+ex:SDCHasBearerShape
+  a sh:NodeShape ;
+  sh:targetClass obo:BFO_0000020 ;
+  sh:property [
+    sh:path [ sh:inversePath obo:BFO_0000196 ] ;
+    sh:minCount 1 ;
+    sh:class cco:ont00000995 ;
+    sh:message "Every SDC must be borne by an Artifact." ;
+    sh:severity sh:Violation
+  ] .
+
+ex:UnitIsUsedShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000120 ;
+  sh:property [
+    sh:path [ sh:inversePath cco:ont00001863 ] ;
+    sh:minCount 1 ;
+    sh:message "Every Measurement Unit must be used by at least one MICE." ;
+    sh:severity sh:Violation
+  ] .
+
+#################################################################
+# 9) Extra: every MICE has one real time (beyond the design pattern)
+#################################################################
+# MICE --is output of--> Act of Measuring --occupies temporal region-->
+# temporal instant <--designates-- Temporal Instant Identifier
+# --has datetime value--> xsd:dateTime
+ex:MICEHasOneActShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00001163 ;
+  sh:property [
+    sh:path cco:ont00001816 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000345 ;
+    sh:message "Every MICE must be the output of exactly one Act of Measuring." ;
+    sh:severity sh:Violation
+  ] .
+
+ex:ActHasOneInstantShape
+  a sh:NodeShape ;
+  sh:targetClass cco:ont00000345 ;
+  sh:property [
+    sh:path obo:BFO_0000199 ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class obo:BFO_0000203 ;
+    sh:message "Every Act of Measuring must occupy exactly one temporal instant." ;
+    sh:severity sh:Violation
+  ] .
+
+ex:InstantHasOneDateTimeShape
+  a sh:NodeShape ;
+  sh:targetClass obo:BFO_0000203 ;
+  sh:property [
+    sh:path [ sh:inversePath cco:ont00001916 ] ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class cco:ont00000540 ;
+    sh:message "Every temporal instant must be designated by exactly one Temporal Instant Identifier." ;
+    sh:severity sh:Violation
+  ] ;
+  sh:property [
+    sh:path ( [ sh:inversePath cco:ont00001916 ] cco:ont00001767 ) ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:dateTime ;
+    sh:message "Every temporal instant must have exactly one xsd:dateTime value." ;
+    sh:severity sh:Violation
+  ] .

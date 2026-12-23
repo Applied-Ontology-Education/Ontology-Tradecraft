@@ -4,3 +4,23 @@
 #     All classes must have a BFO superclass.
 # Severity:
 #     Error
+
+# A valid ontology should return ZERO rows.
+# A class passes if it is a BFO class or has a BFO class somewhere above it.
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?class ?error
+WHERE {
+  ?class rdf:type owl:Class .
+  FILTER (!isBlank(?class))
+  FILTER NOT EXISTS {
+    ?class rdfs:subClassOf* ?ancestor .
+    FILTER (STRSTARTS(STR(?ancestor), "http://purl.obolibrary.org/obo/BFO_"))
+  }
+  BIND (CONCAT("ERROR: class has no BFO superclass: ", STR(?class)) AS ?error)
+}
+ORDER BY ?class

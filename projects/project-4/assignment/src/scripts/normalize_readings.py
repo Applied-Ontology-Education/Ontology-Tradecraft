@@ -195,7 +195,13 @@ def main():
     print("[paths] C:", IN_C)
     df_a = load_sensor_a(IN_A)
     df_b = load_sensor_b(IN_B)
-    df_c = load_sensor_a(IN_C)
+    # Sensor C arrives later (it is the "new dataset" that triggers the
+    # workflow), so it is read only once it is in src/data/.
+    if IN_C.exists():
+        df_c = load_sensor_a(IN_C)
+    else:
+        print("[normalize_readings] Sensor C not in src/data/ yet; skipping it.")
+        df_c = pd.DataFrame(columns=df_a.columns)
 
     print(f"[normalize_readings] Input A rows: {len(df_a)}")
     print(f"[normalize_readings] Input B rows: {len(df_b)}")
